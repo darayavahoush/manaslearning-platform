@@ -49,7 +49,7 @@ export default function Consult() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     if (q.get('embed')) { const h = document.querySelector('header') as HTMLElement | null; if (h) h.style.display = 'none' }
-    const iepAllowed = q.get('type') === 'iep-consultation' || q.get('iep') === 'true' || q.get('from') === 'dashboard' || q.get('assessment') === 'paid'
+    const iepAllowed = (q.get('from') === 'dashboard' && q.get('assessment') === 'paid') || q.get('iep') === 'true'
 
     fetch('/api/types').then((r) => r.json()).then((list: T[]) => {
       const td = ist(Date.now())
@@ -180,10 +180,10 @@ export default function Consult() {
                 </div>
               </div>
               <a
-                href="https://www.manaslearning.com/login"
+                href="/my/consultations"
                 className="shrink-0 inline-flex items-center justify-center rounded-full bg-emerald-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-800 shadow-sm"
               >
-                Parent Login →
+                Parent Dashboard →
               </a>
             </div>
           )}
@@ -197,7 +197,7 @@ export default function Consult() {
                   <b>Fee: ₹{t.priceINR}.</b> {t.payOnline ? 'After you confirm your details you’ll be taken to a secure Paytm page to pay. Your time is held for 30 minutes while you pay.' : 'You are not charged on this page. Online payment is not switched on yet, so our team will contact you to arrange payment before your session.'}
                 </div>
               )}
-              <p className="-mt-2 mb-4 text-sm text-brown-light">All times are India time (IST).</p>
+              <p className="-mt-2 mb-4 text-sm text-brown-light">All times are India time (IST). <a href="/booking-policy" className="font-semibold text-primary underline">Flexible booking &amp; rebooking policy</a>.</p>
               <div className="grid gap-6 md:grid-cols-[1.2fr_1fr]">
                 <div>
                   <div className="mb-3 flex items-center justify-between">

@@ -1106,12 +1106,10 @@ function AboutBlock() {
       <div>
         <h3>About In Their World</h3>
         <p>
-          Reading a checklist about autism, ADHD, dyslexia, or a speech/language difference tells you
-          the facts — it doesn't tell you what your child's morning actually feels like. In Their World
-          is four short simulations, one per condition, that put you inside that experience for a few
-          minutes: sounds you can't tune out, focus that keeps slipping, letters that won't sit still,
-          words that won't come out in time. Most parents and teachers don't get long before they need
-          to understand — this is a five-minute way in.
+          Reading a checklist about a learning difference tells you facts — it doesn't tell you what
+          your child's morning actually feels like. <b>In Their World</b> is a collection of short, hands-on
+          experiences that let you feel a small part of it in 2 minutes: sounds you can't tune out,
+          attention pulled in ten directions, letters that won't sit still, or words stuck on the tip of the tongue.
         </p>
         <p>
           The data behind each module is deliberately Indian, not imported. Most awareness material
@@ -1398,12 +1396,297 @@ function FactsConveyor({ facts, onComplete }) {
   );
 }
 
-function FactsGrid({ facts, note, onComplete }) {
+function FactsGrid({ facts, note }) {
   return (
-    <>
-      <FactsConveyor facts={facts} onComplete={onComplete} />
+    <div className="itw-facts-wrap">
+      <div className="itw-facts-grid">
+        {facts.map((f, i) => (
+          <article className="itw-fact-card" key={`${f.num}-${i}`}>
+            <div>
+              <div className="itw-num">{f.num}</div>
+              <p className="itw-lbl">{f.label}</p>
+            </div>
+            {f.src && <div className="itw-src">{f.src}</div>}
+          </article>
+        ))}
+      </div>
       {note && <p className="itw-fact-note">{note}</p>}
-    </>
+    </div>
+  );
+}
+
+/* ---------------- Unified streamlined module shell (matches Dyslexia clarity) ---------------- */
+
+function StreamlinedExperienceModule({
+  accent,
+  name,
+  kicker,
+  title,
+  lead,
+  feelLabel = "1. Try It (Feel It)",
+  supportLabel = "2. Try With Support",
+  helpsLabel = "3. Facts & What Helps",
+  feelControls = null,
+  renderFeelSim,
+  feelDoneSummary,
+  supportChoices = [],
+  chosenSupport,
+  onSelectSupport,
+  renderSupportSim,
+  supportDoneSummary,
+  afterSupportExtra = null,
+  whatHelpsArt,
+  whatHelpsAlt,
+  whyTitle,
+  whyBody,
+  helpsExtra = null,
+  facts,
+  factsNote,
+  homeStrategies,
+  classroomStrategies,
+  onBack,
+  onNavigate,
+  initialTab = "feel",
+}) {
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [feelRun, setFeelRun] = useState(0);
+  const [supportRun, setSupportRun] = useState(0);
+  const [feelResult, setFeelResult] = useState(null);
+  const [supportResult, setSupportResult] = useState(null);
+  const more = MODULES.filter((m) => m.key !== accent);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <section className="itw-view itw-module itw-flow" data-accent={accent}>
+      <FlowCrumbs name={name} onBack={onBack} />
+
+      <div className="itw-dys-hero-header itw-simple-header">
+        <span className="itw-kicker">{kicker}</span>
+        <h2 className="itw-dys-hero-title">{title}</h2>
+        <p className="itw-dys-hero-lead">{lead}</p>
+      </div>
+
+      <div className="itw-dys-container">
+        <div className="itw-dys-tabs itw-simple-tabs" role="tablist" aria-label={`${name} sections`}>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "feel"}
+            className={`itw-dys-tab-btn${activeTab === "feel" ? " itw-active" : ""}`}
+            onClick={() => handleTabChange("feel")}
+          >
+            <span>{feelLabel}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "support"}
+            className={`itw-dys-tab-btn${activeTab === "support" ? " itw-active" : ""}`}
+            onClick={() => handleTabChange("support")}
+          >
+            <span>{supportLabel}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "helps"}
+            className={`itw-dys-tab-btn${activeTab === "helps" ? " itw-active" : ""}`}
+            onClick={() => handleTabChange("helps")}
+          >
+            <span>{helpsLabel}</span>
+          </button>
+        </div>
+
+        {activeTab === "feel" && (
+          <div className="itw-dys-card" key="tab-feel">
+            {feelControls && <div className="itw-simple-toolbar">{feelControls}</div>}
+
+            {renderFeelSim({
+              runKey: feelRun,
+              onComplete: (res) => setFeelResult(res),
+              onRestart: () => {
+                setFeelResult(null);
+                setFeelRun((k) => k + 1);
+              },
+            })}
+
+            {feelResult && (
+              <div className="itw-simple-result">
+                <div className="itw-simple-result-stats">
+                  {feelDoneSummary ? feelDoneSummary(feelResult) : (
+                    <div className="itw-simple-stat">
+                      <span>Completed</span>
+                      <strong>{feelResult.time ? `${feelResult.time.toFixed(1)}s` : "Done"}</strong>
+                    </div>
+                  )}
+                </div>
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="itw-cta itw-cta-line"
+                    onClick={() => {
+                      setFeelResult(null);
+                      setFeelRun((k) => k + 1);
+                    }}
+                  >
+                    Try Again
+                  </button>
+                  <button
+                    type="button"
+                    className="itw-cta itw-cta-dark"
+                    onClick={() => handleTabChange("support")}
+                  >
+                    Compare With Support →
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === "support" && (
+          <div className="itw-dys-card" key="tab-support">
+            {supportChoices.length > 0 && (
+              <div className="itw-simple-support-grid" role="radiogroup" aria-label="Choose a support">
+                {supportChoices.map((s) => {
+                  const selected = chosenSupport === s.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={`itw-simple-support-card${selected ? " itw-active" : ""}`}
+                      onClick={() => {
+                        onSelectSupport(s.id);
+                        setSupportResult(null);
+                        setSupportRun((k) => k + 1);
+                      }}
+                    >
+                      <div className="itw-simple-support-top">
+                        <span>{s.title}</span>
+                        {s.tag && <span className="itw-simple-support-tag">{s.tag}</span>}
+                      </div>
+                      <span className="itw-simple-support-desc">{s.subtitle || s.desc}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {renderSupportSim({
+              runKey: supportRun,
+              onComplete: (res) => setSupportResult(res),
+              onRestart: () => {
+                setSupportResult(null);
+                setSupportRun((k) => k + 1);
+              },
+            })}
+
+            {supportResult && (
+              <div className="itw-simple-result">
+                <div className="itw-simple-result-stats">
+                  {supportDoneSummary ? supportDoneSummary(supportResult, feelResult) : (
+                    <div className="itw-simple-stat">
+                      <span>With Support</span>
+                      <strong>{supportResult.time ? `${supportResult.time.toFixed(1)}s` : "Done"}</strong>
+                    </div>
+                  )}
+                </div>
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="itw-cta itw-cta-line"
+                    onClick={() => {
+                      setSupportResult(null);
+                      setSupportRun((k) => k + 1);
+                    }}
+                  >
+                    Replay
+                  </button>
+                  <button
+                    type="button"
+                    className="itw-cta itw-cta-dark"
+                    onClick={() => handleTabChange("helps")}
+                  >
+                    Facts &amp; What Helps →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {afterSupportExtra}
+          </div>
+        )}
+
+        {activeTab === "helps" && (
+          <div className="itw-dys-card" key="tab-helps">
+            <div className="itw-simple-why">
+              {whatHelpsArt && (
+                <Illustration
+                  artKey={whatHelpsArt}
+                  width={640}
+                  height={400}
+                  className="itw-simple-why-art"
+                  alt={whatHelpsAlt || `${name} supportive environment`}
+                />
+              )}
+              <div>
+                <h3>{whyTitle}</h3>
+                <p>{whyBody}</p>
+              </div>
+            </div>
+
+            {helpsExtra}
+
+            <div style={{ margin: "22px 0" }}>
+              <div className="itw-block-label" style={{ marginBottom: 10 }}>Key Numbers (India Context)</div>
+              <FactsGrid facts={facts} note={factsNote} />
+            </div>
+
+            <div style={{ margin: "26px 0" }}>
+              <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 12, color: "var(--itw-text)" }}>
+                Simple Ways to Help
+              </h3>
+              <StrategyTabs home={homeStrategies} classroom={classroomStrategies} />
+            </div>
+
+            <div className="itw-flow-nav" style={{ marginTop: 22 }}>
+              <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
+              <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
+            </div>
+
+            <div style={{ marginTop: 28 }}>
+              <h4 style={{ fontSize: 14, fontWeight: 800, color: "var(--itw-muted)", marginBottom: 10 }}>
+                Explore Other Experiences
+              </h4>
+              <div className="itw-flow-more">
+                {more.slice(0, 4).map((m) => (
+                  <button
+                    type="button"
+                    key={m.key}
+                    className="itw-flow-more-card"
+                    data-m={m.key}
+                    onClick={() => onNavigate(m.key)}
+                  >
+                    <b>{m.name}</b>
+                    <span>{m.tag}</span>
+                    <i aria-hidden="true">→</i>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <HelpFooter />
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -2187,462 +2470,149 @@ function SensoryBeforeAfterCompare({ scenario = "mall" }) {
 }
 
 function AutismModule({ onBack, onNavigate }) {
-  const { soundOn, setSoundOn } = useContext(SettingsContext);
-  const [step, setStep] = useState("intro"); // intro | scenario | run_unfiltered | reflect | support | run_supported | explain | next
+  const { setSoundOn } = useContext(SettingsContext);
   const [scenario, setScenario] = useState("mall");
   const [perspective, setPerspective] = useState("central");
   const [chosenSupport, setChosenSupport] = useState("ear_defenders");
-  const [reflectionAnswers, setReflectionAnswers] = useState(() => Array(AUTISM_REFLECT_QS.length).fill(null));
-  const [results, setResults] = useState({ unfiltered: null, supported: null });
 
   useEffect(() => {
     setSoundOn?.(true);
     audio.setEnabled(true);
   }, [setSoundOn]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [step]);
-
-  const handleUnfilteredComplete = (res) => {
-    setResults((prev) => ({ ...prev, unfiltered: res }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (res) => {
-    setResults((prev) => ({ ...prev, supported: res }));
-    setStep("explain");
-  };
-
-  const stepIndex = AUTISM_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "autism");
-
-  const perspectiveNote =
-    perspective === "peripheral"
-      ? "Using side vision — many autistic individuals find direct central focus too intense and naturally rely on peripheral vision, though fine details can be harder to resolve."
-      : "Looking directly at the scene — full detail, but direct gaze in a chaotic room can rapidly cause sensory fatigue.";
-
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="autism">
-      <FlowCrumbs name="Autism" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={AUTISM_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Autism</h2>
-            <div className="itw-flow-sub">The Room Doesn't Turn Down</div>
-            <p className="itw-flow-lead">
-              For many autistic people, sensory input doesn't fade into the background automatically. The hum of fluorescent
-              lights, a chair scraping, and conversations across the room can all arrive at full volume at once.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">•</span> Sound is off by default; you have full control</li>
-              <li><span aria-hidden="true">•</span> An empathy learning experience, not a diagnostic tool</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("scenario")}>
-              Begin the Journey →
-            </button>
-          </div>
-          <IntroVignette moduleKey="autism" />
-        </div>
-      )}
-
-      {step === "scenario" && (
-        <div className="itw-flow-page itw-flow-narrow" key="scenario">
-          <div className="itw-scene-plate">
-            <Illustration
-              artKey="autism-run-brief"
-              width={1200}
-              height={672}
-              className="itw-scene-plate-img"
-              alt="School central atrium sensory environment with bright skylights, granite reflections, and bustling student traffic"
-            />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • School Central Atrium & Cafeteria</span>
-              <p className="itw-scene-caption">Hard tile reflections, overlapping hallway echoes, and bright overhead skylights where sensory inputs arrive all at once.</p>
-            </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Choose an Everyday Setting</h2>
-          <p className="itw-flow-lead itw-center">
-            Pick a familiar environment to explore how competing sights and sounds interact. You can also compare direct central focus versus peripheral viewing.
-          </p>
-
-          <div className="itw-scenario-picker" style={{ margin: "24px 0" }}>
-            <div className="itw-picker-group">
-              <label className="itw-mono itw-picker-label">Setting</label>
-              <div className="itw-strat-tabs">
-                {Object.entries(SCENARIOS).map(([key, s]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`itw-btn-ghost${scenario === key ? " itw-active" : ""}`}
-                    onClick={() => setScenario(key)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-              <p className="itw-picker-desc">{SCENARIOS[scenario].desc}</p>
-            </div>
-
-            <div className="itw-picker-group">
-              <label className="itw-mono itw-picker-label">Vision Perspective</label>
-              <div className="itw-strat-tabs">
-                <button
-                  type="button"
-                  className={`itw-btn-ghost${perspective === "central" ? " itw-active" : ""}`}
-                  onClick={() => setPerspective("central")}
-                >
-                  Central Vision
-                </button>
-                <button
-                  type="button"
-                  className={`itw-btn-ghost${perspective === "peripheral" ? " itw-active" : ""}`}
-                  onClick={() => setPerspective("peripheral")}
-                >
-                  Peripheral Vision
-                </button>
-              </div>
-              <p className="itw-picker-desc">{perspectiveNote}</p>
-            </div>
-          </div>
-
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_unfiltered")}>
-              Start Run 1: Unfiltered →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_unfiltered" && (
-        <div className="itw-flow-page" key="run_unfiltered">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Unfiltered Sensory Observation</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              Spot the real target dot among competing visual and auditory cues across 3 short rounds.
-            </p>
-          </div>
-          <AutismSim
-            mode="unfiltered"
-            scenario={scenario}
-            perspective={perspective}
-            onComplete={handleUnfilteredComplete}
-            onAbort={() => setStep("scenario")}
-          />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">Observation Summary & Reflection</h2>
-          <p className="itw-flow-lead itw-center">
-            Here are the neutral metrics from your first run in the {SCENARIOS[scenario].label.toLowerCase()}:
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: 16,
-              margin: "24px 0",
-            }}
-          >
-            <div
-              style={{
-                background: "var(--itw-panel)",
-                border: "1px solid var(--itw-border)",
-                borderRadius: 18,
-                padding: "20px 18px",
-                textAlign: "center",
-              }}
-            >
-              <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Total Time
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-autism)", margin: "8px 0" }}>
-                {results.unfiltered ? `${results.unfiltered.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>Across 3 rounds</div>
-            </div>
-
-            <div
-              style={{
-                background: "var(--itw-panel)",
-                border: "1px solid var(--itw-border)",
-                borderRadius: 18,
-                padding: "20px 18px",
-                textAlign: "center",
-              }}
-            >
-              <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Decoy Interactions
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-autism)", margin: "8px 0" }}>
-                {results.unfiltered ? results.unfiltered.misses : 0}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.unfiltered?.misses === 0 ? "Target spotted cleanly" : "Distractor decoys clicked"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            In an unfiltered environment, the nervous system has to spend active mental energy sorting signal from noise. That continuous filtering demand accumulates as exhaustion throughout the school or work day.
-          </p>
-
-          <SensoryBeforeAfterCompare scenario={scenario} />
-
-          <FlowQuestions
-            questions={AUTISM_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_unfiltered")}>
-              Re-run Run 1
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try a Supportive Accommodation →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Change the Environment: Try a Support</h2>
-          <p className="itw-flow-lead itw-center">
-            Sensory comfort isn't about teaching someone to endure overwhelm — it's about shaping spaces that respect sensory boundaries. Choose an accommodation to test in Run 2:
-          </p>
-
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {AUTISM_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-autism)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(102, 128, 77, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="autism-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-
-          <SensoryBeforeAfterCompare scenario={scenario} />
-
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Supported by {AUTISM_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              Observe how adjusting sensory volume and visual competition frees up bandwidth for focus.
-            </p>
-          </div>
-          <AutismSim
-            mode="supported"
-            supportType={chosenSupport}
-            scenario={scenario}
-            perspective={perspective}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page" key="explain">
-          <div className="itw-flow-narrow" style={{ margin: "0 auto 36px" }}>
-            <Illustration
-              artKey="autism-what-helps"
-              width={1200}
-              height={672}
-              className="itw-art-what-helps"
-              alt="Calm quiet sanctuary in school with soft indirect light, cushioned nook, and ear defenders enabling peaceful participation"
-            />
-            <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-            <p className="itw-flow-lead itw-center">
-              Sensory overload is not a behavioural problem or a lack of self-control. It is a nervous system taking in more raw sensory input than it can sort through in real time.
-            </p>
-
-            <div
-              style={{
-                background: "rgba(102, 128, 77, 0.08)",
-                border: "1px solid var(--itw-autism)",
-                borderRadius: 18,
-                padding: "20px 24px",
-                margin: "24px 0",
-              }}
-            >
-              <h4 style={{ margin: "0 0 8px", fontSize: 16, fontWeight: 800, color: "var(--itw-autism)" }}>
-                The Takeaway: Accommodations change everything
-              </h4>
-              <p style={{ margin: "0 0 12px", fontSize: 14.5, lineHeight: 1.6, color: "var(--itw-text)" }}>
-                When environmental supports like noise-dampening headphones, dimmable lights, and quiet retreat zones are available, autistic individuals can participate fully without exhausting their nervous systems on baseline sensory survival.
-              </p>
-              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--itw-muted)" }}>
-                <b>Diverse Sensory Profiles:</b> Autistic sensory experiences are varied and personal. Some individuals are sensory-avoiding (sensitive to fluorescent flicker, sudden noise, or visual crowds), while others are sensory-seeking (seeking deep pressure, rhythmic movement, or tactile engagement). Support should be tailored to the individual rather than assumed to be identical for all.
-              </p>
-            </div>
-          </div>
-
-          <h3 className="itw-flow-h3">The Data: Indian Epidemiology</h3>
-          <FactsGrid
-            facts={[
-              {
-                num: "~1 in 89",
-                label: "estimated prevalence (~1.1%) among 3,964 children aged 2–9 years across five selected Indian study districts (fieldwork 2011–2012)",
-                src: "Arora et al. / INCLEN Study, PLOS Medicine (5-district cohort)",
-              },
-              {
-                num: "0.4%–1.8%",
-                label: "regional variation across the five study sites (e.g. rural Palwal to urban North Goa), demonstrating local population and diagnostic variance",
-                src: "INCLEN Study Group (Arora et al.)",
-              },
-              {
-                num: "Cohort Context",
-                label: "These findings represent the specific 5-region study sample and age band (2–9 years); they should not be interpreted as a current, nationally representative estimate",
-                src: "Indian Journal of Medical Research Autism Reviews",
-              },
-            ]}
-            note="An INCLEN population-based study across five selected Indian sites estimated autism prevalence at approximately 1 in 89 children aged 2–9, with variation across sites. These findings represent the study populations and should not be interpreted as a current, nationally representative estimate. Accommodations like quiet spaces, noise-dampening tools, and predictable transitions allow individuals to thrive."
-            onComplete={() => {}}
-          />
-
-          <section className="itw-block itw-help-block" style={{ marginTop: 40 }}>
-            <div className="itw-help-head">
-              <div className="itw-help-icon" aria-hidden="true">
-                <CueIcon name="headphones" size={20} />
-              </div>
-              <div>
-                <div className="itw-help-eyebrow">Practical accommodations</div>
-                <h3 className="itw-help-title">How you can help at home & in the classroom</h3>
-              </div>
-            </div>
-
-            <QuietCorner />
-
-            <StrategyTabs
-              home={[
-                "Build in a low-stimulation space the child can retreat to before overload turns into a meltdown, not after.",
-                "Give transitions a warning — “five more minutes” — instead of a sudden switch between activities.",
-                "Ask what specifically feels like “too much” (a sound, a fabric, a smell) instead of guessing.",
-                "Treat stimming (rocking, hand-flapping, fidgeting) as a regulation tool, not something to stop.",
-              ]}
-              classroom={[
-                "Offer noise-reducing headphones or a seat away from the door/window as a default option, not a special favor.",
-                "Post the day's schedule visually — unpredictability is often harder than the activities themselves.",
-                "Give instructions one step at a time, and check for understanding rather than assuming eye contact means engagement.",
-                "Build in movement or quiet breaks between high-stimulation activities like assemblies or fire drills.",
-              ]}
-            />
-            <HelpFooter />
-          </section>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("support")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>Next Steps →</button>
-          </div>
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Understanding creates a kinder world</h2>
-          <p className="itw-flow-lead itw-center">
-            Every child's sensory profile is unique. When we design environments that respect these differences, we allow their real strengths to shine.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
+    <StreamlinedExperienceModule
+      accent="autism"
+      name="Autism"
+      kicker="SENSORY EXPERIENCE • AUTISM"
+      title="The Room Doesn't Turn Down"
+      lead="Spot the real target while lights, chairs, and background voices all arrive at full volume."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      feelControls={
+        <>
+          <div className="itw-simple-pill-row">
+            <span className="itw-simple-pill-label">Setting</span>
+            {Object.entries(SCENARIOS).map(([key, s]) => (
               <button
+                key={key}
                 type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
+                className={`itw-simple-pill${scenario === key ? " itw-active" : ""}`}
+                onClick={() => setScenario(key)}
               >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
+                {s.label}
               </button>
             ))}
           </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
+          <div className="itw-simple-pill-row">
+            <span className="itw-simple-pill-label">View</span>
+            {[
+              { id: "central", label: "Direct Gaze" },
+              { id: "peripheral", label: "Side Vision" },
+            ].map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                className={`itw-simple-pill${perspective === v.id ? " itw-active" : ""}`}
+                onClick={() => setPerspective(v.id)}
+              >
+                {v.label}
+              </button>
+            ))}
           </div>
-        </div>
+        </>
+      }
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <AutismSim
+          key={`autism-unfiltered-${scenario}-${perspective}-${runKey}`}
+          mode="unfiltered"
+          scenario={scenario}
+          perspective={perspective}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-    </section>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Decoy Taps</span>
+            <strong>{res.misses || 0}</strong>
+          </div>
+        </>
+      )}
+      supportChoices={AUTISM_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <AutismSim
+          key={`autism-supported-${chosenSupport}-${scenario}-${perspective}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          scenario={scenario}
+          perspective={perspective}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Unfiltered</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
+            </div>
+          )}
+        </>
+      )}
+      afterSupportExtra={
+        <div style={{ marginTop: 18 }}>
+          <SensoryBeforeAfterCompare scenario={scenario} />
+        </div>
+      }
+      whatHelpsArt="autism-what-helps"
+      whatHelpsAlt="Calm quiet sanctuary with soft light and ear defenders"
+      whyTitle="Sensory overload isn't bad behavior"
+      whyBody="For many autistic children, everyday lights and background chatter can't be tuned out automatically. Quiet spaces, headphones, and predictable routines save huge amounts of energy."
+      helpsExtra={<QuietCorner />}
+      facts={[
+        {
+          num: "~1 in 89",
+          label: "children (ages 2–9) showed autism signs in a 5-district Indian study.",
+          src: "INCLEN Study · PLOS Medicine",
+        },
+        {
+          num: "0.4%–1.8%",
+          label: "rate varied across rural and urban Indian sites based on local screening.",
+          src: "Arora et al. · INCLEN Group",
+        },
+        {
+          num: "Varied Profiles",
+          label: "Some kids avoid loud noise or bright lights; others seek deep pressure or movement.",
+          src: "Manas Clinical Guide",
+        },
+      ]}
+      factsNote="Quiet spaces, ear defenders, and clear warnings before transitions help kids feel safe and included."
+      homeStrategies={[
+        "Keep a quiet low-light corner ready before overload turns into a meltdown.",
+        "Give a 5-minute heads-up before switching rooms or activities.",
+        "Ask what specifically bothers them (a sound, tag, or light) instead of guessing.",
+        "Respect stimming (rocking or fidgeting) — it helps them stay calm.",
+      ]}
+      classroomStrategies={[
+        "Offer noise-reducing headphones or a quieter corner desk by default.",
+        "Use a visual picture schedule so there are no sudden surprises.",
+        "Give one short instruction at a time.",
+        "Allow quick movement or quiet breaks between noisy assemblies.",
+      ]}
+    />
   );
 }
 
@@ -3194,480 +3164,147 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
 
 function AdhdModule({ onBack, onNavigate }) {
   const { setSoundOn } = useContext(SettingsContext);
-  const [step, setStep] = useState("intro");
   const [intensity, setIntensity] = useState("moderate");
+  const [runMode, setRunMode] = useState("interrupted");
+  const [chosenSupport, setChosenSupport] = useState("checklist");
 
   useEffect(() => {
     setSoundOn?.(true);
     audio.setEnabled(true);
   }, [setSoundOn]);
-  const [results, setResults] = useState({
-    baseline: null,
-    interrupted: null,
-    supported: null,
-  });
-  const [chosenSupport, setChosenSupport] = useState("checklist");
-  const [reflectionAnswers, setReflectionAnswers] = useState([null]);
-
-  const stepIndex = ADHD_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "adhd");
-
-  const handleBaselineComplete = (data) => {
-    setResults((prev) => ({ ...prev, baseline: data }));
-    setStep("interrupted_intro");
-  };
-
-  const handleInterruptedComplete = (data) => {
-    setResults((prev) => ({ ...prev, interrupted: data }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, supported: data }));
-    setStep("explain");
-  };
 
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="adhd">
-      <FlowCrumbs name="ADHD" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={ADHD_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">ADHD</h2>
-            <div className="itw-flow-sub">A Mind With Too Many Open Tabs</div>
-            <p className="itw-flow-lead">
-              It is a common myth that ADHD is simply a lack of attention. In reality, attention is abundant — but
-              it is drawn equally to every stimulus in the room. Holding focus on a quiet assignment while notifications,
-              stray thoughts, and tangential curiosities compete for working memory requires constant, exhausting effort.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">🖥️</span> First-person desk workspace simulation</li>
-              <li><span aria-hidden="true">•</span> Not a diagnostic test</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Start the Experience →
-            </button>
+    <StreamlinedExperienceModule
+      accent="adhd"
+      name="ADHD"
+      kicker="ATTENTION EXPERIENCE • ADHD"
+      title="A Mind With Too Many Open Tabs"
+      lead="Finish a short school task while pings, pop-ups, and stray thoughts compete for your attention."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      feelControls={
+        <>
+          <div className="itw-simple-pill-row">
+            <span className="itw-simple-pill-label">Mode</span>
+            {[
+              { id: "interrupted", label: "With Distractions" },
+              { id: "baseline", label: "Quiet Desk" },
+            ].map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={`itw-simple-pill${runMode === m.id ? " itw-active" : ""}`}
+                onClick={() => setRunMode(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
           </div>
-          <IntroVignette moduleKey="adhd" />
-        </div>
-      )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration
-              artKey="adhd-workspace"
-              width={1200}
-              height={672}
-              className="itw-scene-plate-img"
-              alt="A boy sits cross-legged on a floor covered in scattered toys, books and puzzle pieces, looking overwhelmed"
-            />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Bangalore School Study Desk</span>
-              <p className="itw-scene-caption">Friday afternoon homework session: multiple research articles, notebook notes, and constant background notifications.</p>
-            </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin Run 1</h2>
-          <p className="itw-flow-lead itw-center">
-            You will act as a student preparing a short brief on <b>Urban Wildlife Conservation</b> in Bengaluru.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Read the brief, check notes in adjacent tabs, and extract 2 key data points.</li>
-            <li><span aria-hidden="true">•</span> Select an evidence-based conservation policy and submit the assignment.</li>
-            <li><span aria-hidden="true">•</span> In this first run, your digital environment is completely quiet and uninterrupted.</li>
-          </ul>
-
-          <div style={{ margin: "24px 0", background: "var(--itw-panel)", padding: 18, borderRadius: 16, border: "1px solid var(--itw-border)" }}>
-            <div style={{ fontWeight: 800, fontSize: 15, marginBottom: 8, color: "var(--itw-text)" }}>
-              Choose Interruption Pacing for Run 2:
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+          {runMode === "interrupted" && (
+            <div className="itw-simple-pill-row">
+              <span className="itw-simple-pill-label">Pacing</span>
               {[
-                { id: "gentle", label: "Gentle", desc: "Longer intervals between pings" },
-                { id: "moderate", label: "Moderate", desc: "Realistic everyday pacing" },
-                { id: "complex", label: "Intense", desc: "Rapid competing stimuli" },
+                { id: "gentle", label: "Gentle" },
+                { id: "moderate", label: "Moderate" },
+                { id: "complex", label: "Intense" },
               ].map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
+                  className={`itw-simple-pill${intensity === opt.id ? " itw-active" : ""}`}
                   onClick={() => setIntensity(opt.id)}
-                  style={{
-                    padding: "10px 12px",
-                    borderRadius: 12,
-                    border: `2px solid ${intensity === opt.id ? "var(--itw-adhd)" : "var(--itw-border)"}`,
-                    background: intensity === opt.id ? "var(--itw-adhd-soft)" : "var(--itw-panel-2)",
-                    color: "var(--itw-text)",
-                    cursor: "pointer",
-                    textAlign: "center",
-                    font: "inherit",
-                  }}
                 >
-                  <div style={{ fontWeight: 800, fontSize: 14 }}>{opt.label}</div>
-                  <div style={{ fontSize: 11, color: "var(--itw-muted)", marginTop: 2 }}>{opt.desc}</div>
+                  {opt.label}
                 </button>
               ))}
             </div>
-          </div>
-
-          <p className="itw-flow-note itw-center">
-            This activity is an educational demonstration of cognitive load and environmental scaffolding. Individual ADHD profiles vary widely and cannot be measured by a computer task.
-          </p>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_baseline")}>
-              Start Run 1 (Quiet) →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
+      }
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <AdhdWorkspaceSim
+          key={`adhd-feel-${runMode}-${intensity}-${runKey}`}
+          mode={runMode}
+          intensity={intensity}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "run_baseline" && (
-        <div className="itw-flow-page" key="run_baseline">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Quiet Assignment Preparation</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Notice the rhythm of work when nothing competes for your attention.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Task Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
           </div>
-          <AdhdWorkspaceSim mode="baseline" onComplete={handleBaselineComplete} onAbort={() => setStep("instructions")} />
-        </div>
-      )}
-
-      {step === "interrupted_intro" && (
-        <div className="itw-flow-page itw-flow-narrow" key="interrupted_intro">
-          <Illustration
-            artKey="adhd-run-brief"
-            width={1200}
-            height={672}
-            className="itw-art-run-brief"
-            alt="Study desk with an open laptop, glowing phone notification, and creative sketches competing for attention"
-          />
-          <h2 className="itw-flow-title itw-center">Now, Run 2: Competing Pulls on Focus</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.baseline
-              ? `You finished the quiet run in ${results.baseline.time.toFixed(1)} seconds.`
-              : "Great start."}
-            {" "}Now, attempt the assignment under everyday conditions where notifications, chat pings, and internal thoughts compete for attention.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Notification toasts and group chat pings will appear around your workspace.</li>
-            <li><span aria-hidden="true">•</span> Associative wandering thoughts may tempt you to branch into side tabs.</li>
-            <li><span aria-hidden="true">•</span> Notice how much cognitive effort is spent re-orienting back to where you left off.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_baseline")}>Back to Run 1</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_interrupted")}>
-              Start Run 2 (Competing Pulls) →
-            </button>
+          <div className="itw-simple-stat">
+            <span>Pulls Managed</span>
+            <strong>{(res.distractionsDismissed || 0) + (res.tangentsExplored || 0)}</strong>
           </div>
-        </div>
+        </>
       )}
-
-      {step === "run_interrupted" && (
-        <div className="itw-flow-page" key="run_interrupted">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Competing Pulls on Attention</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Prepare and submit your brief while managing unexpected interruptions.</p>
+      supportChoices={ADHD_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <AdhdWorkspaceSim
+          key={`adhd-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
           </div>
-          <AdhdWorkspaceSim
-            mode="interrupted"
-            intensity={intensity}
-            onComplete={handleInterruptedComplete}
-            onAbort={() => setStep("interrupted_intro")}
-          />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">What did you observe about your attention?</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 16,
-              margin: "24px 0",
-              background: "var(--itw-panel)",
-              padding: 20,
-              borderRadius: 20,
-              border: "1px solid var(--itw-border)",
-            }}
-          >
-            <div style={{ textAlign: "center", padding: 12 }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Run 1 (Quiet)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-text)", margin: "8px 0" }}>
-                {results.baseline ? `${results.baseline.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>0 interruptions</div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Distracted Run</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-            <div style={{ textAlign: "center", padding: 12, borderLeft: "1px solid var(--itw-border)" }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-adhd)", fontWeight: 700 }}>
-                Run 2 (Competing Pulls)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-adhd)", margin: "8px 0" }}>
-                {results.interrupted ? `${results.interrupted.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.interrupted ? `${results.interrupted.distractionsDismissed} dismissed • ${results.interrupted.distractionsDeferred || 0} snoozed • ${results.interrupted.tangentsExplored} tangents` : "—"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            {results.baseline && results.interrupted && results.interrupted.time > results.baseline.time
-              ? `In this round, interruptions and competing stimuli changed your task time by ${(results.interrupted.time - results.baseline.time).toFixed(1)} seconds. Recovering focus after each distraction required re-orienting to the task sequence. Breaking tasks into smaller steps or reducing non-essential interruptions may help in some contexts. This task is an observation of external distractions and scaffolding, not an ADHD test.`
-              : "In this round, interruptions changed your task time. Recovering focus after each distraction required re-orienting to the task sequence. Breaking tasks into smaller steps or reducing non-essential interruptions may help in some contexts. This task is an observation of external distractions, not an ADHD test."}
-          </p>
-
-          <FlowQuestions
-            questions={ADHD_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_interrupted")}>
-              Re-run Task
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try an Environmental Support →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Change the environment: Try a support</h2>
-          <p className="itw-flow-lead itw-center">
-            Children with ADHD do not lack willpower — they thrive when the environment provides executive scaffolding. Choose an accommodation below to test its impact:
-          </p>
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {ADHD_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-adhd)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "var(--itw-adhd-soft)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="adhd-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 3: Supported by {ADHD_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              {chosenSupport === "checklist" && "A high-contrast sidebar checklist anchors working memory and step progress."}
-              {chosenSupport === "filter" && "Focus Shield has muted external notification popups to protect unbroken flow."}
-              {chosenSupport === "chunking" && "Task Chunking isolates only the immediate next action to prevent overwhelm."}
-            </p>
-          </div>
-          <AdhdWorkspaceSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page itw-flow-narrow" key="explain">
-          <Illustration
-            artKey="adhd-what-helps"
-            width={1200}
-            height={672}
-            className="itw-art-what-helps"
-            alt="Organized study desk with a visual step-by-step checklist, noise-dampening headphones, and clean focused workspace"
-          />
-          <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.supported && results.interrupted
-              ? `Supported time was ${results.supported.time.toFixed(1)}s (versus ${results.interrupted.time.toFixed(1)}s when unfiltered). Environmental accommodations create immediate, measurable reductions in cognitive friction.`
-              : "Environmental scaffolding makes immediate, tangible differences in attention regulation."}
-          </p>
-
-          <div className="itw-flow-explain" style={{ margin: "24px 0" }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "var(--itw-text)" }}>
-              Understanding Attention Regulation
-            </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              ADHD is not a lack of intelligence or discipline — it is a neurodevelopmental difference in the dopamine
-              pathways of the brain’s frontal lobe, which regulates executive functions such as working memory,
-              prioritization, and filtering irrelevant stimulation.
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              Not every person with ADHD experiences constant distracting thoughts or physical restlessness. ADHD manifests across
-              diverse executive-function profiles: some individuals experience inattentive presentations with low task initiation
-              unless external novelty is present; others experience intense hyperfocus on stimulating topics while struggling with
-              mundane transitions; still others experience verbal or physical impulsivity. Understanding these heterogeneous profiles
-              avoids the misconception that ADHD is simply &ldquo;having a chaotic mind&rdquo;.
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)" }}>
-              When an environment is rich in unexpected pings, movements, or clutter, an ADHD nervous system treats
-              nearly all inputs with equal urgency. Accommodations that structure the visual field, provide clear
-              checkpoints, and allow physical movement preserve cognitive energy for actual learning.
-            </p>
-          </div>
-
-          <div style={{ margin: "28px 0" }}>
-            <div className="itw-block-label" style={{ marginBottom: 12 }}>Indian Prevalence &amp; Clinical Context</div>
-            <FactsGrid
-              facts={[
-                {
-                  num: "~6.3%",
-                  label: "pooled prevalence (63.2 per 1,000 children; 95% CI: 4.9%–7.7%) across 19 Indian studies, with wide variation across diagnostic tools and regions",
-                  src: "Chauhan et al. (2022), Systematic Review & Meta-Analysis (19 Indian studies)",
-                },
-                {
-                  num: "7.1%",
-                  label: "pooled prevalence reported in an earlier meta-analysis of 14 Indian studies (20,143 children/adolescents; 95% CI: 5.1%–9.8%)",
-                  src: "Joseph & Devu (2019), Systematic Review & Meta-Analysis (14 studies)",
-                },
-                {
-                  num: "1.3% – 28.9%",
-                  label: "range across individual regional Indian cohorts, reflecting differing screening cutoffs and clinical diagnostic criteria",
-                  src: "Indian Psychiatric Society Review of Epidemiological Studies",
-                },
-              ]}
-              note="ADHD is an executive function difference, not a measure of character or intelligence. Variations across Indian reviews reflect differing screening tools, diagnostic criteria, and age bands. Scaffolding like chunking and visual anchors helps students engage their true abilities."
-              onComplete={() => {}}
-            />
-          </div>
-
-          <div style={{ margin: "32px 0" }}>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14, color: "var(--itw-text)" }}>
-              Actionable Strategies That Help
-            </h3>
-            <StrategyTabs
-              home={[
-                "Break homework into small, numbered checklists (1 to 3 items) rather than broad open-ended directions.",
-                "Use a visual analogue timer (like a Time Timer) so elapsed time is visible rather than abstract.",
-                "Build in physical movement breaks between assignments — dopamine and motor activity are deeply linked.",
-                "Keep homework desks visually uncluttered with only the immediate book or notebook in view.",
-              ]}
-              classroom={[
-                "Provide seating near the front or away from high-traffic doors and windows as a supportive default.",
-                "Chunk assignments into milestone checkpoints with immediate, gentle feedback.",
-                "Permit unobtrusive fidget tools or flexible seating — physical movement often anchors auditory focus.",
-                "Give explicit transition warnings 2 minutes before changing tasks or subjects.",
-              ]}
-            />
-          </div>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>
-              Try ADHD flow again
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>
-              Next Steps →
-            </button>
-          </div>
-          <HelpFooter />
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Scaffolding transforms potential into achievement</h2>
-          <p className="itw-flow-lead itw-center">
-            When we provide external structure and reduce unnecessary friction, children with ADHD can harness their deep creativity and problem-solving abilities.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="adhd-what-helps"
+      whatHelpsAlt="Clean desk with step checklist and headphones"
+      whyTitle="Abundant attention, harder to filter"
+      whyBody="ADHD isn't laziness — the brain treats every notification, noise, and stray thought as equally urgent. Visible checklists, timers, and fewer desk distractions free up mental energy."
+      facts={[
+        {
+          num: "~6.3%",
+          label: "of children across 19 Indian studies show ADHD traits.",
+          src: "Chauhan et al. (2022) · Meta-Analysis",
+        },
+        {
+          num: "7.1%",
+          label: "estimated across an earlier review of 20,143 Indian children and teens.",
+          src: "Joseph & Devu (2019) · Indian Review",
+        },
+        {
+          num: "Chunking Works",
+          label: "Short 1-to-3 step checklists cut mental overload and help kids finish tasks.",
+          src: "Manas Clinical Guidelines",
+        },
+      ]}
+      factsNote="External structure — checklists, timers, and movement breaks — unlocks focus without shame."
+      homeStrategies={[
+        "Break homework into small 1-to-3 step checklists instead of one big instruction.",
+        "Use a visual timer so kids can see time passing without nagging.",
+        "Add short 3-minute movement breaks between study blocks.",
+        "Keep only the current notebook on the desk.",
+      ]}
+      classroomStrategies={[
+        "Seat near the front or away from busy hallway doors and windows.",
+        "Split long worksheets into smaller checkpoints with quick praise.",
+        "Allow quiet fidgets or brief standing stretches.",
+        "Give a calm 2-minute warning before switching subjects.",
+      ]}
+    />
   );
 }
-
 
 /* ================= DYSLEXIA: 12-PASSAGE LIBRARY (6 MATCHED PAIRS) ================= */
 
@@ -6148,441 +5785,100 @@ function SpeechSim({
   );
 }
 function SpeechModule({ onBack, onNavigate }) {
-  const [step, setStep] = useState("intro"); // intro | instructions | run_fast | reflect | support | run_supported | explain | next
   const [chosenSupport, setChosenSupport] = useState("patient_wait");
-  const [reflectionAnswers, setReflectionAnswers] = useState(() => Array(SPEECH_REFLECT_QS.length).fill(null));
-  const [results, setResults] = useState({ fast: null, supported: null });
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [step]);
-
-  const handleFastComplete = (res) => {
-    setResults((prev) => ({ ...prev, fast: res }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (res) => {
-    setResults((prev) => ({ ...prev, supported: res }));
-    setStep("explain");
-  };
-
-  const stepIndex = SPEECH_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "speech");
 
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="speech">
-      <FlowCrumbs name="Speech & Language Differences" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={SPEECH_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Speech & Language Differences</h2>
-            <div className="itw-flow-sub">Communication Under Time Pressure: Conversational Pacing & Active Listening</div>
-            <p className="itw-flow-lead">
-              For people with developmental stuttering, word-finding delays, or speech-sound differences, the thought is
-              fully formed and ready in the mind. The friction occurs when conversational turn-taking is rushed.
-              In this activity, you will experience how pacing and listener behaviour completely reshape the communication experience.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">•</span> A conversational exchange comparing fast pacing vs. patient listening</li>
-              <li><span aria-hidden="true">•</span> An educational simulation, not a clinical diagnostic tool</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Begin Experience →
-            </button>
-          </div>
-          <IntroVignette moduleKey="speech" />
-        </div>
+    <StreamlinedExperienceModule
+      accent="speech"
+      name="Speech & Language"
+      kicker="COMMUNICATION EXPERIENCE • SPEECH"
+      title="Words Ready, Clock Rushing"
+      lead="Feel what happens when your answer is clear in your mind, but a rushed listener cuts off the pause."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <SpeechSim
+          key={`speech-fast-${runKey}`}
+          mode="fast"
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration
-              artKey="speech-run-brief"
-              width={1200}
-              height={672}
-              className="itw-scene-plate-img"
-              alt="Group of classmates having an energetic discussion on a courtyard bench while a thoughtful child takes a breath to respond"
-            />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Courtyard Bench & Classroom</span>
-              <p className="itw-scene-caption">The thoughts are rich and complete. The difference lies between an unhurried, listening conversational partner and a hurried clock.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Turn Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Turn Status</span>
+            <strong>{res.interrupted ? "Hurried / Interrupted" : "Delivered"}</strong>
+          </div>
+        </>
+      )}
+      supportChoices={SPEECH_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <SpeechSim
+          key={`speech-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Rushed Run</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin: Conversational Pacing</h2>
-          <p className="itw-flow-lead itw-center">
-            In this activity, you will answer two everyday questions in two different conversational environments.
-          </p>
-          <div
-            style={{
-              background: "rgba(140, 66, 44, 0.08)",
-              border: "1px solid var(--itw-speech)",
-              borderRadius: 16,
-              padding: "16px 20px",
-              margin: "20px 0",
-              fontSize: 14.5,
-              lineHeight: 1.6,
-              color: "var(--itw-text)",
-            }}
-          >
-            <b>Clinical Distinction:</b> Communication differences take several distinct forms: developmental stuttering
-            (motor speech blocks, sound prolongations, repetitions), word-finding delays, and speech-sound production differences.
-            This simulation specifically models conversational pacing — experiencing how rapid turn windows create communicative
-            pressure versus how patient partners foster psychological safety and dignity.
-          </div>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Type a short answer and click “Share Response”.</li>
-            <li><span aria-hidden="true">•</span> In Run 1, observe the pressure of a rapid, ticking turn window.</li>
-            <li><span aria-hidden="true">•</span> In Run 2, experience unhurried listening with no timers counting down.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_fast")}>
-              Start Run 1: Fast Pacing →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "run_fast" && (
-        <div className="itw-flow-page" key="run_fast">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Fast-Paced Conversation</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              Answer the questions before the fast-paced response window closes.
-            </p>
-          </div>
-          <SpeechSim
-            mode="fast"
-            onComplete={handleFastComplete}
-            onAbort={() => setStep("instructions")}
-          />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">Reflection: Conversational Urgency</h2>
-          <p className="itw-flow-lead itw-center">
-            Here are the neutral metrics from your fast-paced exchange:
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: 16,
-              margin: "24px 0",
-            }}
-          >
-            <div
-              style={{
-                background: "var(--itw-panel)",
-                border: "1px solid var(--itw-border)",
-                borderRadius: 18,
-                padding: "20px 18px",
-                textAlign: "center",
-              }}
-            >
-              <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Total Articulation Time
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-speech)", margin: "8px 0" }}>
-                {results.fast ? `${results.fast.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>Under conversational clock pressure</div>
-            </div>
-
-            <div
-              style={{
-                background: "var(--itw-panel)",
-                border: "1px solid var(--itw-border)",
-                borderRadius: 18,
-                padding: "20px 18px",
-                textAlign: "center",
-              }}
-            >
-              <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Motor Blocks Resisted
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-speech)", margin: "8px 0" }}>
-                {results.fast ? `${results.fast.blockCount || 0}` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.fast?.blockCount ? "Early releases snapping block back" : "Overcome through hold resistance"}
-              </div>
-            </div>
-
-            <div
-              style={{
-                background: "var(--itw-panel)",
-                border: "1px solid var(--itw-border)",
-                borderRadius: 18,
-                padding: "20px 18px",
-                textAlign: "center",
-              }}
-            >
-              <div style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Listener Turn Status
-              </div>
-              <div style={{ fontSize: 20, fontWeight: 900, color: results.fast?.interrupted ? "#d9381e" : "var(--itw-speech)", margin: "14px 0 8px" }}>
-                {results.fast ? (results.fast.interrupted ? "Turn Pressure / Interrupted" : "Delivered in Turn") : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.fast?.interrupted ? "Listener hurried to next speaker" : "Managed against ticking clock"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            In high-speed discussions, the pressure of being interrupted or having the group move on generates communicative tension. The thoughts were ready — the conversational timing was simply unsupportive.
-          </p>
-
-          <FlowQuestions
-            questions={SPEECH_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_fast")}>
-              Re-run Run 1
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try a Supportive Accommodation →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Change the environment: Try conversational support</h2>
-          <p className="itw-flow-lead itw-center">
-            People with speech differences do not need advice to “calm down” or “speak slower.” They need conversation partners who offer unhurried space. Select an accommodation for Run 2:
-          </p>
-
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {SPEECH_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-speech)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(140, 66, 44, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="speech-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Supported by {SPEECH_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              Notice how having an unhurried, attentive listener completely transforms communication comfort.
-            </p>
-          </div>
-          <SpeechSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page" key="explain">
-          <div className="itw-flow-narrow" style={{ margin: "0 auto 36px" }}>
-            <Illustration
-              artKey="speech-what-helps"
-              width={1200}
-              height={672}
-              className="itw-art-what-helps"
-              alt="Teacher Meera and student in unhurried conversation on a garden bench with patient listening and warm eye contact"
-            />
-            <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-            <p className="itw-flow-lead itw-center">
-              A speech pause, block, or repetition is never a sign of lack of intelligence, hesitation, or unpreparedness.
-            </p>
-
-            <div
-              style={{
-                background: "rgba(140, 66, 44, 0.08)",
-                border: "1px solid var(--itw-speech)",
-                borderRadius: 18,
-                padding: "20px 24px",
-                margin: "24px 0",
-              }}
-            >
-              <h4 style={{ margin: "0 0 8px", fontSize: 16, fontWeight: 800, color: "var(--itw-speech)" }}>
-                ASHA Clinical Guidance: Listen to what is said, not how it is delivered
-              </h4>
-              <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--itw-text)" }}>
-                The American Speech-Language-Hearing Association (ASHA) emphasizes key relational practices: never finish a speaker's sentences or guess words for them, maintain warm and relaxed eye contact, keep your own speech rate measured, and focus entirely on the message being communicated rather than the delivery fluency.
-              </p>
-            </div>
-          </div>
-
-          <h3 className="itw-flow-h3">The Data: Indian Context</h3>
-          <FactsGrid
-            facts={[
-              {
-                num: "1.5% vs 0.46%",
-                label: "community prevalence of stuttering in school-age cohorts: 1.5% in Bangalore (Srinath et al., ages 4–16 across urban and rural cohorts) and 0.46% in Tamil Nadu (74,544 schoolchildren screened)",
-                src: "Srinath et al. (2005) Bangalore Study; Tamil Nadu School Survey (2018)",
-              },
-              {
-                num: "~10% Caseload",
-                label: "proportion of paediatric clients presenting to specialized tertiary clinics who stutter — a clinical caseload denominator, not a general community prevalence figure",
-                src: "All India Institute of Speech and Hearing (AIISH Mysore) Clinical Registry",
-              },
-              {
-                num: "Multilingual",
-                label: "In multilingual Indian environments, clinical guidelines emphasize distinguishing natural second-language formulation pauses from clinical speech disorders",
-                src: "AIISH Clinical Guidelines & ASHA Multilingual Practice Recommendations",
-              },
-            ]}
-            note="Community prevalence studies (e.g., 1.5% in Bangalore or 0.46% in Tamil Nadu) measure general child populations, whereas tertiary clinical statistics (~10% at AIISH) describe patients seeking specialized care. In multilingual Indian contexts, speech-language pathologists emphasize giving speakers unhurried time and distinguishing natural language formulation pauses from clinical speech disorders."
-            onComplete={() => {}}
-          />
-
-          <section className="itw-block itw-help-block" style={{ marginTop: 40 }}>
-            <div className="itw-help-head">
-              <div className="itw-help-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.4 8 2 4.5 5.6 4a5 5 0 0 1 6.4 2 5 5 0 0 1 6.4-2C22 4.5 23.6 8 22 11.7 19.5 16.4 12 21 12 21Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
-              </div>
-              <div>
-                <div className="itw-help-eyebrow">Practical accommodations</div>
-                <h3 className="itw-help-title">How you can support at home & in the classroom</h3>
-              </div>
-            </div>
-
-            <StrategyTabs
-              home={[
-                "Let the speaker finish their own sentence — resist filling in words, even when you know what they intend to say.",
-                "Slow down your own conversational pace slightly; a calm rhythm models ease rather than urgency.",
-                "React to what they said, not how they said it — “tell me more” is far more supportive than commenting on fluency.",
-                "Maintain natural, relaxed eye contact during speech blocks rather than looking away or expressing impatience.",
-              ]}
-              classroom={[
-                "Never force a student who stutters to read aloud on the spot in front of peers without prior agreement and preparation.",
-                "Provide extended wait time after asking a question before expecting an answer or calling on another student.",
-                "Coordinate with the speech-language pathologist to integrate accommodations into regular classroom participation.",
-                "Foster an inclusive classroom environment where all communication styles are respected equally.",
-              ]}
-            />
-            <HelpFooter />
-          </section>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("support")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>Next Steps →</button>
-          </div>
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Every voice deserves to be heard</h2>
-          <p className="itw-flow-lead itw-center">
-            When we create space for every communication style, we build more empathetic homes, classrooms, and communities.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="speech-what-helps"
+      whatHelpsAlt="Teacher listening patiently on a courtyard bench"
+      whyTitle="The thought is ready — timing makes the difference"
+      whyBody="Stuttering, speech blocks, and word-finding pauses don't mean a child is unsure or unprepared. When adults slow down and don't finish sentences for them, confidence returns immediately."
+      facts={[
+        {
+          num: "0.5%–1.5%",
+          label: "of school-age children stutter in Indian community studies.",
+          src: "Bangalore & Tamil Nadu School Surveys",
+        },
+        {
+          num: "~10%",
+          label: "of children visiting Indian speech clinics come specifically for fluency support.",
+          src: "AIISH Mysore Registry",
+        },
+        {
+          num: "2+ Languages",
+          label: "Many Indian kids juggle 2–3 languages daily, so pausing to find words is natural.",
+          src: "AIISH & ASHA Practice Guide",
+        },
+      ]}
+      factsNote="Unhurried listening, warm eye contact, and letting kids finish their own words builds comfort."
+      homeStrategies={[
+        "Wait patiently and let your child finish their sentence — avoid guessing or filling in words.",
+        "Slow your own speaking pace slightly during conversations.",
+        "Respond to what they meant (“tell me more”), not how smoothly it came out.",
+        "Keep warm, relaxed eye contact during pauses or blocks.",
+      ]}
+      classroomStrategies={[
+        "Never put a child on the spot to read aloud without asking ahead of time.",
+        "Give a few extra seconds of wait time after asking a question.",
+        "Allow alternate ways to participate, like small-group sharing or written notes.",
+        "Model respectful listening so classmates don't interrupt.",
+      ]}
+    />
   );
 }
-
 
 /* ================= DYSCALCULIA: Do the Math ================= */
 
@@ -7023,413 +6319,117 @@ function DyscalculiaSim({ mode = "baseline", supportType = "numberline", onCompl
 }
 
 function DyscalculiaModule({ onBack, onNavigate }) {
-  const [step, setStep] = useState("intro");
-  const [results, setResults] = useState({ baseline: null, unsupported: null, supported: null });
+  const [runMode, setRunMode] = useState("unsupported");
   const [chosenSupport, setChosenSupport] = useState("numberline");
-  const [reflectionAnswers, setReflectionAnswers] = useState([null]);
-
-  const stepIndex = DYSCALC_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "dyscalculia");
-
-  const handleBaselineComplete = (data) => {
-    setResults((prev) => ({ ...prev, baseline: data }));
-    setStep("unsupported_intro");
-  };
-
-  const handleUnsupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, unsupported: data }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, supported: data }));
-    setStep("explain");
-  };
 
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="dyscalculia">
-      <FlowCrumbs name="Dyscalculia" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={DYSCALC_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Dyscalculia</h2>
-            <div className="itw-flow-sub">Do the Math</div>
-            <p className="itw-flow-lead">
-              Numbers are not just abstract symbols on a page; in daily life, they represent spatial distances, time intervals,
-              and physical quantities. For individuals with dyscalculia, holding mental numbers without concrete spatial anchors
-              creates intense cognitive fatigue, turning everyday cooking, budgeting, or time-tracking into an uphill struggle.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">🔢</span> Everyday recipe scaling task</li>
-              <li><span aria-hidden="true">•</span> Empathy exercise, not a diagnostic test</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Start the Experience →
+    <StreamlinedExperienceModule
+      accent="dyscalculia"
+      name="Dyscalculia"
+      kicker="NUMBERS EXPERIENCE • DYSCALCULIA"
+      title="Cooking Without Visual Anchors"
+      lead="Scale a cookie recipe in your head without seeing amounts—then try it with visual blocks and number lines."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      feelControls={
+        <div className="itw-simple-pill-row">
+          <span className="itw-simple-pill-label">Task</span>
+          {[
+            { id: "unsupported", label: "1.5× Mental Recipe" },
+            { id: "baseline", label: "Quick Dot Glance" },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`itw-simple-pill${runMode === m.id ? " itw-active" : ""}`}
+              onClick={() => setRunMode(m.id)}
+            >
+              {m.label}
             </button>
-          </div>
-          <IntroVignette moduleKey="dyscalculia" />
+          ))}
         </div>
+      }
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <DyscalculiaSim
+          key={`dyscalc-feel-${runMode}-${runKey}`}
+          mode={runMode}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration artKey="dyscalculia-environment" width={1200} height={672} className="itw-scene-plate-img" />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Kitchen & Math Resource Table</span>
-              <p className="itw-scene-caption">Measuring ingredients, counting ratios, and scaling recipes: when numbers lack spatial anchors, physical manipulatives bring clarity.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Mistakes</span>
+            <strong>{(res.calcErrors ?? res.errors) || 0}</strong>
+          </div>
+        </>
+      )}
+      supportChoices={DYSCALC_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <DyscalculiaSim
+          key={`dyscalc-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>No Support</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin Run 1</h2>
-          <p className="itw-flow-lead itw-center">
-            You are measuring ingredients for traditional cardamom cookies.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Run 1: a quick-glance quantity check. Can you tell how many dots there are without counting?</li>
-            <li><span aria-hidden="true">•</span> Run 2: scale the cookie recipe from 4 to 6 servings (1.5×) in your head, with no aids.</li>
-            <li><span aria-hidden="true">•</span> Run 3: redo the same scaling with a visual or concrete support, and compare how it feels.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_baseline")}>
-              Start Run 1 (Direct Count) →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "run_baseline" && (
-        <div className="itw-flow-page" key="run_baseline">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Quantity at a Glance</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Look at the dots and work out how many there are. Then see how structure changes it.</p>
-          </div>
-          <DyscalculiaSim mode="baseline" onComplete={handleBaselineComplete} onAbort={() => setStep("instructions")} />
-        </div>
-      )}
-
-      {step === "unsupported_intro" && (
-        <div className="itw-flow-page itw-flow-narrow" key="unsupported_intro">
-          <Illustration
-            artKey="dyscalculia-run-brief"
-            width={1200}
-            height={672}
-            className="itw-art-run-brief"
-            alt="Kitchen table with recipe card, measuring spoons, and mixing bowls presenting a mental arithmetic scaling challenge"
-          />
-          <h2 className="itw-flow-title itw-center">Now, Run 2: Scaling by 1.5×</h2>
-          <p className="itw-flow-lead itw-center">
-            Two extra guests have joined! You must now scale the recipe from 4 servings to 6 servings (a 1.5× multiplier).
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Work out 1.5× for 200g flour, 120ml milk, and 60g sugar, then type each amount.</li>
-            <li><span aria-hidden="true">•</span> Notice how holding mental arithmetic calculations without visual models strains working memory.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_baseline")}>Back to Run 1</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_unsupported")}>
-              Start Run 2 (Abstract Scaling) →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_unsupported" && (
-        <div className="itw-flow-page" key="run_unsupported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Abstract Mental Calculation</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Scale each ingredient by 1.5× without any visual aid, then check your amounts.</p>
-          </div>
-          <DyscalculiaSim mode="unsupported" onComplete={handleUnsupportedComplete} onAbort={() => setStep("unsupported_intro")} />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">What did you observe about mathematical working memory?</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 16,
-              margin: "24px 0",
-              background: "var(--itw-panel)",
-              padding: 20,
-              borderRadius: 20,
-              border: "1px solid var(--itw-border)",
-            }}
-          >
-            <div style={{ textAlign: "center", padding: 12 }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Run 1 (Quantity glance)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-text)", margin: "8px 0" }}>
-                {results.baseline ? `${results.baseline.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.baseline ? `${results.baseline.errors} wrong guess${results.baseline.errors === 1 ? "" : "es"}` : "—"}
-              </div>
-            </div>
-            <div style={{ textAlign: "center", padding: 12, borderLeft: "1px solid var(--itw-border)" }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-dyscalculia)", fontWeight: 700 }}>
-                Run 2 (Mental Scaling)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-dyscalculia)", margin: "8px 0" }}>
-                {results.unsupported ? `${results.unsupported.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.unsupported
-                  ? `${results.unsupported.calcErrors} wrong attempt${results.unsupported.calcErrors === 1 ? "" : "s"}${results.unsupported.skipped ? " (moved on)" : ""}`
-                  : "—"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            {results.baseline && results.unsupported && results.unsupported.time > results.baseline.time
-              ? `In this round, calculating proportions in working memory changed your task time by ${(results.unsupported.time - results.baseline.time).toFixed(1)} seconds. When mathematical concepts lack a spatial visual representation, everyday conversions require significant mental strain. This task observes visual scaffolding in arithmetic, not diagnostic math ability.`
-              : "In this round, calculating proportions in working memory required additional mental effort. When mathematical concepts lack a spatial visual representation, everyday conversions require significant mental strain. This task observes visual scaffolding in arithmetic, not diagnostic math ability."}
-          </p>
-
-          <FlowQuestions
-            questions={DYSCALC_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_unsupported")}>
-              Re-run Task
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try a Visual Accommodation →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Ground numbers spatially: Choose a support</h2>
-          <p className="itw-flow-lead itw-center">
-            Children with dyscalculia benefit enormously from multi-sensory, spatial representations of quantity. Choose an environmental scaffold below:
-          </p>
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {DYSCALC_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-dyscalculia)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(29, 133, 133, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="dyscalc-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 3: Supported by {DYSCALC_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              {chosenSupport === "numberline" && "A marked visual number line anchors spatial intervals so you don't have to calculate in the dark."}
-              {chosenSupport === "blocks" && "Concrete 50g block units make quantities tactile and visible."}
-              {chosenSupport === "scaffold" && "Ratio deconstruction scaffolds operations into clear one-step additions."}
-            </p>
-          </div>
-          <DyscalculiaSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page itw-flow-narrow" key="explain">
-          <Illustration
-            artKey="dyscalculia-what-helps"
-            width={1200}
-            height={672}
-            className="itw-art-what-helps"
-            alt="Student and teacher exploring fractions and proportions together with tactile counter blocks and a visual number line"
-          />
-          <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.supported && results.unsupported
-              ? `Supported time was ${results.supported.time.toFixed(1)}s (versus ${results.unsupported.time.toFixed(1)}s when unsupported). Spatial tools transform abstract numbers into intuitive concepts.`
-              : "Visual and concrete tools transform abstract numerical calculations into intuitive concepts."}
-          </p>
-
-          <div className="itw-flow-explain" style={{ margin: "24px 0" }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "var(--itw-text)" }}>
-              Understanding Numerical Cognition
-            </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              Dyscalculia is a specific learning difference that affects the brain's intraparietal sulcus, which is responsible
-              for foundational number sense — our intuitive ability to gauge "how many" without counting (subitizing) and
-              spatially map magnitudes along a mental number line.
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)" }}>
-              Children with dyscalculia do not struggle because they are careless; they struggle because their brains translate
-              digits into quantities differently. Providing graph paper, visual number lines, measuring manipulatives, and
-              calculators allows them to demonstrate their strong conceptual reasoning.
-            </p>
-          </div>
-
-          <div style={{ margin: "28px 0" }}>
-            <div className="itw-block-label" style={{ marginBottom: 12 }}>Indian Prevalence &amp; Research Context</div>
-            <FactsGrid
-              facts={[
-                {
-                  num: "~8% (All SLDs)",
-                  label: "pooled prevalence of Specific Learning Disorders (SLDs) overall across Indian school-aged cohorts (Scaria et al., 2023; 95% CI: 4%–11%), encompassing reading, writing, and mathematics, with dyscalculia specifically estimated at 3%–6% within clinical sub-analyses",
-                  src: "Scaria, Bhaskaran & George (2023), Indian Systematic Review & Meta-Analysis of SLDs",
-                },
-                {
-                  num: "Foundational",
-                  label: "Developmental dyscalculia reflects a core neurocognitive difference in basic number representation, not general intelligence",
-                  src: "Butterworth (2010), Developmental Dyscalculia and Foundational Number Modules",
-                },
-                {
-                  num: "CRA Framework",
-                  label: "Concrete-Representational-Abstract instructional scaffolding significantly boosts arithmetic fluency and conceptual transfer",
-                  src: "Indian Academy of Pediatrics (IAP) Guidelines on Learning Disorders",
-                },
-              ]}
-              note="Dyscalculia is an innate difference in numerical magnitude processing. In Indian academic settings, allowing calculators for higher-order science and using concrete manipulatives helps children excel without unnecessary computational stress."
-              onComplete={() => {}}
-            />
-          </div>
-
-          <div style={{ margin: "32px 0" }}>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14, color: "var(--itw-text)" }}>
-              Actionable Strategies That Help
-            </h3>
-            <StrategyTabs
-              home={[
-                "Use concrete measuring cups and physical coins during cooking and shopping to anchor quantities in physical space.",
-                "Provide visual analog clocks with color-coded intervals rather than purely digital numbers.",
-                "Encourage finger-counting and tactile counters without stigma — they serve as essential external working memory.",
-                "Break multi-step maths homework into one problem per page to eliminate visual crowding.",
-              ]}
-              classroom={[
-                "Provide grid or graph paper during arithmetic tasks to assist spatial column and decimal alignment.",
-                "Permit the use of visual number lines and multiplication matrices during assessments.",
-                "Separate grading of conceptual mathematical reasoning from raw mental arithmetic accuracy.",
-                "Adopt the Concrete-Representational-Abstract (CRA) teaching progression across maths concepts.",
-              ]}
-            />
-          </div>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>
-              Try Dyscalculia flow again
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>
-              Next Steps →
-            </button>
-          </div>
-          <HelpFooter />
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Numbers make sense with the right tools</h2>
-          <p className="itw-flow-lead itw-center">
-            When we replace abstract mental burdens with spatial and concrete representations, every learner can develop mathematical confidence.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="dyscalculia-what-helps"
+      whatHelpsAlt="Child and teacher using counter blocks and a number line"
+      whyTitle="Number sense differs, intelligence doesn't"
+      whyBody="Dyscalculia affects how the brain estimates quantities and holds numbers in working memory. Visual blocks, grid paper, and real measuring cups make math click immediately."
+      facts={[
+        {
+          num: "3%–6%",
+          label: "of school-aged children show specific math learning differences like dyscalculia.",
+          src: "Scaria et al. (2023) · Indian Meta-Analysis",
+        },
+        {
+          num: "Visual First",
+          label: "Using objects, pictures, then numbers (CRA) strongly boosts math confidence.",
+          src: "Indian Academy of Pediatrics",
+        },
+        {
+          num: "Fingers Help",
+          label: "Counting on fingers or using coins isn't cheating — it works as visual memory.",
+          src: "Developmental Number Studies",
+        },
+      ]}
+      factsNote="Measuring cups, coins, number lines, and grid paper let kids focus on reasoning instead of mental strain."
+      homeStrategies={[
+        "Use real measuring cups and coins while cooking or shopping together.",
+        "Encourage finger-counting or counters without shame.",
+        "Show one math problem at a time instead of a crowded worksheet.",
+        "Use color-coded analog clocks to make time feel visual.",
+      ]}
+      classroomStrategies={[
+        "Give graph or grid paper so columns stay lined up cleanly.",
+        "Allow number lines, tables, or basic calculators for higher concepts.",
+        "Grade the math thinking separately from mental calculation speed.",
+        "Teach new concepts with physical objects before abstract symbols.",
+      ]}
+    />
   );
 }
 
@@ -7781,403 +6781,98 @@ function DysgraphiaSim({ mode = "baseline", supportType = "dictation", onComplet
   );
 }
 function DysgraphiaModule({ onBack, onNavigate }) {
-  const [step, setStep] = useState("intro");
-  const [results, setResults] = useState({ baseline: null, unsupported: null, supported: null });
   const [chosenSupport, setChosenSupport] = useState("dictation");
-  const [reflectionAnswers, setReflectionAnswers] = useState([null]);
-
-  const stepIndex = DYSGRAPH_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "dysgraphia");
-
-  const handleBaselineComplete = (data) => {
-    setResults((prev) => ({ ...prev, baseline: data }));
-    setStep("unsupported_intro");
-  };
-
-  const handleUnsupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, unsupported: data }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, supported: data }));
-    setStep("explain");
-  };
 
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="dysgraphia">
-      <FlowCrumbs name="Dysgraphia" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={DYSGRAPH_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Dysgraphia</h2>
-            <div className="itw-flow-sub">Write It Down</div>
-            <p className="itw-flow-lead">
-              A child with dysgraphia may possess an extraordinary vocabulary, complex scientific insights, and vivid
-              story ideas. But when asked to put pencil to paper, a neurological disconnect in the motor transcription
-              pathway turns writing into an agonizing physical slog, creating hand cramps and disjointed output.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">•</span> Transcription bottleneck simulation</li>
-              <li><span aria-hidden="true">•</span> Empathy exercise, not a diagnostic test</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Start the Experience →
-            </button>
-          </div>
-          <IntroVignette moduleKey="dysgraphia" />
-        </div>
+    <StreamlinedExperienceModule
+      accent="dysgraphia"
+      name="Dysgraphia"
+      kicker="WRITING EXPERIENCE • DYSGRAPHIA"
+      title="Great Ideas, Heavy Pencil Drag"
+      lead="Feel how slow hand fatigue steals mental energy away from bright ideas you already know."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <DysgraphiaSim
+          key={`dysgraph-feel-${runKey}`}
+          mode="unsupported"
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration artKey="dysgraphia-environment" width={1200} height={672} className="itw-scene-plate-img" />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Biology Class Notebook Table</span>
-              <p className="itw-scene-caption">Formulating the hypothesis is effortless; translating the thought into hand muscle motor coordination is where fatigue gathers.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Writing Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Status</span>
+            <strong>High Motor Drag</strong>
+          </div>
+        </>
+      )}
+      supportChoices={DYSGRAPH_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <DysgraphiaSim
+          key={`dysgraph-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Manual Typing</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin Run 1</h2>
-          <p className="itw-flow-lead itw-center">
-            You know the biology hypothesis perfectly: <b>&ldquo;Plants absorb sunlight to produce glucose, releasing oxygen.&rdquo;</b>
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Notice how clear, fluent, and effortless the idea feels in your mind.</li>
-            <li><span aria-hidden="true">•</span> In Run 2, experience what happens when the mechanical transcription channel is heavily constrained.</li>
-            <li><span aria-hidden="true">•</span> In Run 3, test voice dictation to see how motor bypass accommodations unlock true student potential.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => handleBaselineComplete({ time: 3.2 })}>
-              Confirm Mental Clarity (Run 1) →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "unsupported_intro" && (
-        <div className="itw-flow-page itw-flow-narrow" key="unsupported_intro">
-          <Illustration
-            artKey="dysgraphia-run-brief"
-            width={1200}
-            height={672}
-            className="itw-art-run-brief"
-            alt="Biology classroom desk with handwritten notebook page, pencil, and blackboard diagrams showing motor transcription effort"
-          />
-          <h2 className="itw-flow-title itw-center">Now, Run 2: The Physical Transcription Barrier</h2>
-          <p className="itw-flow-lead itw-center">
-            You must now physically transcribe the exact sentence into your science notebook.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Transcribe the full scientific sentence into your notebook word by word.</li>
-            <li><span aria-hidden="true">•</span> Notice how the conscious mechanical focus of transcription drains working memory away from the science concepts.</li>
-            <li><span aria-hidden="true">•</span> In Run 3, test assistive supports (speech-to-text or concept blocks) that bypass this bottleneck.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_unsupported")}>
-              Start Run 2 (Manual Transcription) →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_unsupported" && (
-        <div className="itw-flow-page" key="run_unsupported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Motor Transcription Bottleneck</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Transcribe your sentence while experiencing motor drag and hand fatigue.</p>
-          </div>
-          <DysgraphiaSim mode="unsupported" onComplete={handleUnsupportedComplete} onAbort={() => setStep("unsupported_intro")} />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">What did you observe about transcription effort?</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 16,
-              margin: "24px 0",
-              background: "var(--itw-panel)",
-              padding: 20,
-              borderRadius: 20,
-              border: "1px solid var(--itw-border)",
-            }}
-          >
-            <div style={{ textAlign: "center", padding: 12 }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Run 1 (Mental Clarity)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-text)", margin: "8px 0" }}>
-                {results.baseline ? `${results.baseline.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>Instant mental formulation</div>
-            </div>
-            <div style={{ textAlign: "center", padding: 12, borderLeft: "1px solid var(--itw-border)" }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-dysgraphia)", fontWeight: 700 }}>
-                Run 2 (Motor Bottleneck)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-dysgraphia)", margin: "8px 0" }}>
-                {results.unsupported ? `${results.unsupported.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.unsupported ? "Mechanical fatigue & pauses" : "—"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            {results.baseline && results.unsupported && results.unsupported.time > results.baseline.time
-              ? `In this round, the physical mechanics of transcription slowed output by ${(results.unsupported.time - results.baseline.time).toFixed(1)} seconds. Notice how the physical effort of letter formation drained energy away from scientific ideation. Dysgraphia is an execution difference, not a lack of intelligence or creativity. This task observes transcription load, not diagnostic ability.`
-              : "In this round, the physical mechanics of transcription created significant drag. Dysgraphia is an execution difference, not a lack of intelligence or creativity. This task observes transcription load, not diagnostic ability."}
-          </p>
-
-          <FlowQuestions
-            questions={DYSGRAPH_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_unsupported")}>
-              Re-run Task
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try an Assistive Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Bypass motor drag: Choose an accommodation</h2>
-          <p className="itw-flow-lead itw-center">
-            Children with dysgraphia shine when evaluation separates knowledge from handwriting motor execution. Select a support:
-          </p>
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {DYSGRAPH_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-dysgraphia)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(178, 89, 40, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="dysgraph-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 3: Supported by {DYSGRAPH_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              {chosenSupport === "dictation" && "Voice recognition converts speech into text instantly, bypassing fine-motor barriers."}
-              {chosenSupport === "wordbank" && "Structured concept blocks scaffold syntax and reduce repetitive physical keystrokes."}
-              {chosenSupport === "predictive" && "Word autocomplete assists rapid scientific phrase composition."}
-            </p>
-          </div>
-          <DysgraphiaSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page itw-flow-narrow" key="explain">
-          <Illustration
-            artKey="dysgraphia-what-helps"
-            width={1200}
-            height={672}
-            className="itw-art-what-helps"
-            alt="Student happily composing ideas using speech-to-text dictation on a tablet and concept word bank cards"
-          />
-          <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.supported && results.unsupported
-              ? `Supported time was ${results.supported.time.toFixed(1)}s (versus ${results.unsupported.time.toFixed(1)}s when unsupported). When motor barriers are lifted, deep learning becomes visible.`
-              : "Assistive accommodations allow children to express their true knowledge without motor exhaustion."}
-          </p>
-
-          <div className="itw-flow-explain" style={{ margin: "24px 0" }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "var(--itw-text)" }}>
-              Separating Ideation from Transcription
-            </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              Writing requires two completely distinct neurological systems: <i>ideation</i> (generating thoughts, vocabulary,
-              and argument structure) and <i>transcription</i> (the fine-motor and orthographic motor programming needed to form
-              letters and spell words).
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)" }}>
-              In dysgraphia, the orthographic motor loop operates with severe friction. When educators grade a student’s knowledge
-              strictly through their physical handwriting neatness or writing speed, they penalize the child’s motor coordination
-              rather than their intellect.
-            </p>
-            <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "var(--itw-text)", marginTop: 12 }}>
-              <strong>ASHA &amp; Clinical Definition:</strong> The American Speech-Language-Hearing Association (ASHA) and DSM-5 categorize written expression differences into transcription mechanics (handwriting, orthographic letter-form retrieval, and typing fluidity) and text generation / ideation (organizing thoughts, paragraph sequencing, and narrative coherence). Supporting students requires targeting both dimensions: assistive tech (speech-to-text, keyboarding) for transcription, alongside visual graphic organizers and sentence frames for text generation.
-            </p>
-          </div>
-
-          <div style={{ margin: "28px 0" }}>
-            <div className="itw-block-label" style={{ marginBottom: 12 }}>Indian Prevalence &amp; Clinical Context</div>
-            <FactsGrid
-              facts={[
-                {
-                  num: "10% – 14%",
-                  label: "of Indian school students referred for learning difficulties exhibit marked written expression and graphomotor barriers",
-                  src: "Indian Journal of Pediatrics & AIISH Mysore Clinical Reports",
-                },
-                {
-                  num: "Orthographic Loop",
-                  label: "Dysgraphia stems from working-memory retrieval of letterforms and motor planning, distinct from intellectual capacity",
-                  src: "Berninger & Wolf (2009), Teaching Students with Dyslexia and Dysgraphia",
-                },
-                {
-                  num: "Assistive Rights",
-                  label: "The Rights of Persons with Disabilities (RPwD) Act 2016 mandates scribes, oral exams, and extra time for specific learning disabilities",
-                  src: "Ministry of Social Justice & Empowerment, Government of India",
-                },
-              ]}
-              note="Dysgraphia affects motor output, not intellectual comprehension. Simple accommodations like speech-to-text, typed submissions, and oral examinations bridge the gap between brilliant thinking and written work."
-              onComplete={() => {}}
-            />
-          </div>
-
-          <div style={{ margin: "32px 0" }}>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14, color: "var(--itw-text)" }}>
-              Actionable Strategies That Help
-            </h3>
-            <StrategyTabs
-              home={[
-                "Allow children to dictate homework drafts using speech recognition before touching a pencil or keyboard.",
-                "Provide ergonomic triangular pencil grips or weighted pens to reduce hand muscle cramping.",
-                "Focus home praise on the ideas and storytelling within a paragraph rather than handwriting neatness.",
-                "Incorporate hand-strengthening play (putty, clay, fine-motor origami) in low-pressure contexts.",
-              ]}
-              classroom={[
-                "Separate grading: assign one grade for conceptual understanding and another for handwriting mechanics.",
-                "Provide printed class notes or lecture slides so students don't spend all working memory copying from the board.",
-                "Permit laptops, speech-to-text tools, or scribes for long-form essay examinations.",
-                "Offer extra time during written assessments to accommodate motor rest pauses.",
-              ]}
-            />
-          </div>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>
-              Try Dysgraphia flow again
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>
-              Next Steps →
-            </button>
-          </div>
-          <HelpFooter />
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Ideas deserve to be heard, however they are recorded</h2>
-          <p className="itw-flow-lead itw-center">
-            When we eliminate handwriting bottlenecks with modern assistive tools, we open doors for brilliant writers, scientists, and thinkers.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="dysgraphia-what-helps"
+      whatHelpsAlt="Student happily sharing science ideas via dictation"
+      whyTitle="Separate ideas from handwriting speed"
+      whyBody="Dysgraphia slows down the hand's motor pathway for forming letters—not the child's thinking or vocabulary. Speech-to-text, typing, or oral answers let their real knowledge shine."
+      facts={[
+        {
+          num: "10%–14%",
+          label: "of Indian students referred for learning support show marked writing strain.",
+          src: "Indian Journal of Pediatrics & AIISH",
+        },
+        {
+          num: "2 Systems",
+          label: "Thinking of ideas and physically writing letters use two separate brain pathways.",
+          src: "Berninger & Wolf (2009)",
+        },
+        {
+          num: "RPwD Act 2016",
+          label: "Indian law provides extra time, scribes, and oral exam support for learning disabilities.",
+          src: "Govt. of India Guidelines",
+        },
+      ]}
+      factsNote="When we stop grading kids solely on handwriting neatness, bright thinkers can thrive."
+      homeStrategies={[
+        "Let them speak or dictate ideas first before writing them down.",
+        "Try soft triangular pencil grips to ease hand cramping.",
+        "Praise strong ideas and stories instead of handwriting neatness.",
+        "Build hand strength naturally with clay or playdough.",
+      ]}
+      classroomStrategies={[
+        "Grade content separately from handwriting neatness.",
+        "Share printed notes so kids aren't stuck copying off the board.",
+        "Allow voice typing, laptops, or scribes on long answers.",
+        "Give extra time during written tests.",
+      ]}
+    />
   );
 }
 
@@ -8794,421 +7489,122 @@ function AuditoryProcessingSim({ mode = "baseline", supportType = "captions", on
 
 function AuditoryProcessingModule({ onBack, onNavigate }) {
   const { setSoundOn } = useContext(SettingsContext);
-  const [step, setStep] = useState("intro");
-  const [results, setResults] = useState({ baseline: null, unsupported: null, supported: null });
+  const [runMode, setRunMode] = useState("unsupported");
   const [chosenSupport, setChosenSupport] = useState("captions");
-  const [reflectionAnswers, setReflectionAnswers] = useState([null]);
 
   useEffect(() => {
     setSoundOn?.(true);
     audio.setEnabled(true);
   }, [setSoundOn]);
 
-  const stepIndex = AUDITORY_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "auditory");
-
-  const handleBaselineComplete = (data) => {
-    setResults((prev) => ({ ...prev, baseline: data }));
-    setStep("unsupported_intro");
-  };
-
-  const handleUnsupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, unsupported: data }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, supported: data }));
-    setStep("explain");
-  };
-
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="auditory">
-      <FlowCrumbs name="Auditory Processing" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={AUDITORY_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Auditory Processing</h2>
-            <div className="itw-flow-sub">Hear It Right</div>
-            <p className="itw-flow-lead">
-              Having normal physical hearing does not guarantee clear auditory understanding. In an active classroom,
-              background murmurs, scraping chairs, and corridor chatter compete directly with the teacher's voice.
-              For children with auditory processing differences, separating speech from noise requires tremendous cognitive effort.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">•</span> Speech-in-noise perception exercise</li>
-              <li><span aria-hidden="true">•</span> Empathy exercise, not an audiometric test</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Start the Experience →
+    <StreamlinedExperienceModule
+      accent="auditory"
+      name="Auditory Processing"
+      kicker="LISTENING EXPERIENCE • AUDITORY PROCESSING"
+      title="Hearing Sound, Missing Words"
+      lead="Catch the teacher’s 3 homework instructions over classroom chatter, ceiling fans, and hallway echoes."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      feelControls={
+        <div className="itw-simple-pill-row">
+          <span className="itw-simple-pill-label">Room</span>
+          {[
+            { id: "unsupported", label: "Noisy Classroom" },
+            { id: "baseline", label: "Quiet Room" },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`itw-simple-pill${runMode === m.id ? " itw-active" : ""}`}
+              onClick={() => setRunMode(m.id)}
+            >
+              {m.label}
             </button>
-          </div>
-          <IntroVignette moduleKey="auditory" />
+          ))}
         </div>
+      }
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <AuditoryProcessingSim
+          key={`auditory-feel-${runMode}-${runKey}`}
+          mode={runMode}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration artKey="auditory-environment" width={1200} height={672} className="itw-scene-plate-img" />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Resonant Classroom & Hallway</span>
-              <p className="itw-scene-caption">Listening across background fan hum, shoe scuffs, and hallway echoes to isolate spoken instructions.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Room Mode</span>
+            <strong>{runMode === "baseline" ? "Quiet" : "Noisy"}</strong>
+          </div>
+        </>
+      )}
+      supportChoices={AUDITORY_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <AuditoryProcessingSim
+          key={`auditory-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Without Support</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin Run 1</h2>
-          <p className="itw-flow-lead itw-center">
-            You will listen for 3 homework instructions given by the teacher at the end of class.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> In Run 1, the classroom is completely quiet, making speech identification straightforward.</li>
-            <li><span aria-hidden="true">•</span> In Run 2, you will experience acoustic figure-ground competition amidst classroom murmurs.</li>
-            <li><span aria-hidden="true">•</span> In Run 3, test live captions and audio isolation to see how environmental supports restore clarity.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_baseline")}>
-              Start Run 1 (Quiet Room) →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "run_baseline" && (
-        <div className="itw-flow-page" key="run_baseline">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Clear, Quiet Announcement</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Notice how effortlessly speech is parsed when background acoustic noise is absent.</p>
-          </div>
-          <AuditoryProcessingSim mode="baseline" onComplete={handleBaselineComplete} onAbort={() => setStep("instructions")} />
-        </div>
-      )}
-
-      {step === "unsupported_intro" && (
-        <div className="itw-flow-page itw-flow-narrow" key="unsupported_intro">
-          <Illustration
-            artKey="auditory-run-brief"
-            width={1200}
-            height={672}
-            className="itw-art-run-brief"
-            alt="Classroom with students shifting in wooden desks and scraping chairs creating layers of competing acoustic background noise"
-          />
-          <h2 className="itw-flow-title itw-center">Now, Run 2: Competing Classroom Murmurs</h2>
-          <p className="itw-flow-lead itw-center">
-            The bell is about to ring. Students are packing books, chairs are moving, and hallway voices blend with the announcement.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> Crucial phonemes and words will be masked by ambient chatter.</li>
-            <li><span aria-hidden="true">•</span> Look out for phonetically similar decoys (e.g. Chapter 4 vs Chapter 5).</li>
-            <li><span aria-hidden="true">•</span> Notice how listening in noise drains working memory away from actually retaining the content.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_baseline")}>Back to Run 1</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_unsupported")}>
-              Start Run 2 (Competing Noise) →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_unsupported" && (
-        <div className="itw-flow-page" key="run_unsupported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Listening Under Competing Noise</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Filter out ambient sounds to identify the 3 specific instructions.</p>
-          </div>
-          <AuditoryProcessingSim mode="unsupported" onComplete={handleUnsupportedComplete} onAbort={() => setStep("unsupported_intro")} />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">What did you observe about speech discrimination in noise?</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 16,
-              margin: "24px 0",
-              background: "var(--itw-panel)",
-              padding: 20,
-              borderRadius: 20,
-              border: "1px solid var(--itw-border)",
-            }}
-          >
-            <div style={{ textAlign: "center", padding: 12 }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Run 1 (Quiet)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-text)", margin: "8px 0" }}>
-                {results.baseline ? `${results.baseline.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>0 acoustic competition</div>
-            </div>
-            <div style={{ textAlign: "center", padding: 12, borderLeft: "1px solid var(--itw-border)" }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-auditory)", fontWeight: 700 }}>
-                Run 2 (Competing Noise)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-auditory)", margin: "8px 0" }}>
-                {results.unsupported ? `${results.unsupported.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.unsupported ? "Phonetic masking & strain" : "—"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            {results.baseline && results.unsupported && results.unsupported.time > results.baseline.time
-              ? `In this round, background noise increased processing time by ${(results.unsupported.time - results.baseline.time).toFixed(1)} seconds. Notice how separating speech from background noise required intense cognitive effort even though your hearing is intact. Central auditory processing describes how the brain decodes sound, not ear sensitivity. This task is an observation of acoustic load, not an audiogram.`
-              : "In this round, background noise required additional cognitive filtering. Central auditory processing describes how the brain decodes sound, not ear sensitivity. This task is an observation of acoustic load, not an audiogram."}
-          </p>
-
-          <FlowQuestions
-            questions={AUDITORY_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_unsupported")}>
-              Re-run Task
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try an Acoustic Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Restore clarity: Choose an environmental support</h2>
-          <p className="itw-flow-lead itw-center">
-            Children with auditory processing differences benefit from multi-sensory visual cues and clean acoustic signals:
-          </p>
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {AUDITORY_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-auditory)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(44, 82, 130, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="auditory-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 3: Supported by {AUDITORY_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              {chosenSupport === "captions" && "Live visual captions reinforce the spoken instructions on the whiteboard."}
-              {chosenSupport === "isolation" && "Teacher Remote Mic provides direct, clear acoustic access to the teacher's voice over ambient chatter."}
-              {chosenSupport === "chunking" && "Segmented audio allows replay of discrete directions."}
-            </p>
-          </div>
-          <AuditoryProcessingSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page itw-flow-narrow" key="explain">
-          <Illustration
-            artKey="auditory-what-helps"
-            width={1200}
-            height={672}
-            className="itw-art-what-helps"
-            alt="Inclusive classroom where the teacher wears a direct lapel transmitter and speech is projected on a live captions display"
-          />
-          <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.supported && results.unsupported
-              ? `Supported time was ${results.supported.time.toFixed(1)}s (versus ${results.unsupported.time.toFixed(1)}s in noise). Environmental supports ensure that hearing what is said translates into understanding.`
-              : "Acoustic and visual accommodations allow every child to catch essential directions without exhausting mental strain."}
-          </p>
-
-          <div className="itw-flow-explain" style={{ margin: "24px 0" }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "var(--itw-text)" }}>
-              Understanding Auditory Figure-Ground Perception
-            </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              Central Auditory Processing Disorder (CAPD/APD) is not a problem with the ears or hearing thresholds; pure-tone
-              audiograms almost always return completely normal results. The difference lies in the central auditory nervous
-              system’s ability to separate target speech from competing ambient noise (auditory figure-ground discrimination).
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)" }}>
-              In busy, tiled Indian classrooms with high reverberation, fans, and street traffic, an APD student may catch only
-              isolated consonants. Accommodations such as preferential seating, FM listening systems, and pairing spoken directions
-              with written bullet points prevent these students from falling behind.
-            </p>
-            <p style={{ fontSize: 14, color: "var(--itw-muted)", fontStyle: "italic", marginTop: 12 }}>
-              Note: Spoken instructions in this activity are in English. In multilingual environments, acoustic clarity interacts with language familiarity and vocabulary.
-            </p>
-            <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "var(--itw-text)", marginTop: 12 }}>
-              <strong>Clinical Assessment &amp; Differential Diagnosis:</strong> An official diagnosis of Auditory Processing Disorder (APD) can only be established by a licensed audiologist using specialized behavioral and electrophysiological test batteries in a sound-treated booth. APD frequently co-occurs with and must be carefully distinguished from speech-language impairments, attention differences (ADHD), and typical auditory fatigue.
-            </p>
-          </div>
-
-          <div style={{ margin: "28px 0" }}>
-            <div className="itw-block-label" style={{ marginBottom: 12 }}>Indian Prevalence &amp; Clinical Context</div>
-            <FactsGrid
-              facts={[
-                {
-                  num: "~3% – 5%",
-                  label: "of school-aged children experience Central Auditory Processing differences, often misdiagnosed as attention deficits",
-                  src: "American Academy of Audiology (AAA) & AIISH Mysore Clinical Guidelines",
-                },
-                {
-                  num: "Signal Clarity",
-                  label: "In reverberant classrooms with ceiling fans and echo, background noise masks weak speech consonants; remote microphone systems deliver direct acoustic clarity to the listener",
-                  src: "All India Institute of Speech and Hearing (AIISH Mysore) Classroom Acoustics Studies",
-                },
-                {
-                  num: "Multilingual",
-                  label: "Navigating bilingual Indian environments adds acoustic phonetic processing load, amplifying the need for visual captions",
-                  src: "Indian Journal of Otolaryngology and Head & Neck Surgery",
-                },
-              ]}
-              note="Auditory processing describes neural speech perception, not ear sensitivity. Simple accommodations like preferential seating, visual summaries, and personal FM systems restore complete clarity."
-              onComplete={() => {}}
-            />
-          </div>
-
-          <div style={{ margin: "32px 0" }}>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14, color: "var(--itw-text)" }}>
-              Actionable Strategies That Help
-            </h3>
-            <StrategyTabs
-              home={[
-                "Gain the child’s gentle visual attention (a tap on the shoulder, eye contact) before speaking important instructions.",
-                "Reduce competing domestic sound: turn down televisions or kitchen appliances when explaining tasks.",
-                "Ask the child to paraphrase what they heard in their own words rather than asking “did you understand?”.",
-                "Break multi-step household chores into single, sequential instructions with visual checklists.",
-              ]}
-              classroom={[
-                "Seat the student near the front of the classroom, away from open windows, doors, and noisy ceiling fans.",
-                "Always write homework directions and deadlines on the whiteboard in addition to announcing them verbally.",
-                "Use an FM personal listening system or teacher microphone where available in large reverberant rooms.",
-                "Slow down your speaking tempo slightly and pause between sentences to allow phonetic processing.",
-              ]}
-            />
-          </div>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>
-              Try Auditory Processing flow again
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>
-              Next Steps →
-            </button>
-          </div>
-          <HelpFooter />
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Clarity begins with listening environments</h2>
-          <p className="itw-flow-lead itw-center">
-            When we pair speech with visual anchors and clean acoustics, we build inclusive spaces where every child can learn without strain.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="auditory-what-helps"
+      whatHelpsAlt="Classroom with live captions and direct teacher microphone"
+      whyTitle="Normal ears, noisy brain sorting"
+      whyBody="Children with auditory processing differences pass normal hearing tests—their ears work fine. In echoing rooms, their brain just works extra hard to pull voice consonants out of fan hum and chatter."
+      facts={[
+        {
+          num: "3%–5%",
+          label: "of school-aged children experience auditory processing differences.",
+          src: "AAA & AIISH Clinical Guidelines",
+        },
+        {
+          num: "Echo & Fans",
+          label: "Hard classroom walls and ceiling fans mask soft speech sounds like /p/, /t/, and /s/.",
+          src: "AIISH Acoustics Studies",
+        },
+        {
+          num: "Visual Backups",
+          label: "Writing steps on the board turns missed words into instant clarity.",
+          src: "Indian ENT & Audiology Guide",
+        },
+      ]}
+      factsNote="Preferential front seating, written bullet points, and calm pacing help every student catch directions."
+      homeStrategies={[
+        "Get eye contact or a gentle tap on the shoulder before giving important instructions.",
+        "Pause background TV or kitchen noise when explaining homework.",
+        "Ask them to repeat the plan in their own words instead of asking “did you hear me?”.",
+        "Give one clear step at a time.",
+      ]}
+      classroomStrategies={[
+        "Seat near the front, away from noisy fans, doors, and windows.",
+        "Always write key deadlines and page numbers on the board.",
+        "Pause briefly between sentences when explaining new topics.",
+        "Pair verbal announcements with quick visual checklists.",
+      ]}
+    />
   );
 }
 
@@ -9578,417 +7974,119 @@ function ExecutiveFunctioningSim({ mode = "baseline", supportType = "nnl", onCom
 }
 
 function ExecutiveFunctioningModule({ onBack, onNavigate }) {
-  const [step, setStep] = useState("intro");
-  const [results, setResults] = useState({ baseline: null, unsupported: null, supported: null });
+  const [runMode, setRunMode] = useState("unsupported");
   const [chosenSupport, setChosenSupport] = useState("nnl");
-  const [reflectionAnswers, setReflectionAnswers] = useState([null]);
-
-  const stepIndex = EXEC_STEP_INDEX[step];
-  const more = MODULES.filter((m) => m.key !== "executive");
-
-  const handleBaselineComplete = (data) => {
-    setResults((prev) => ({ ...prev, baseline: data }));
-    setStep("unsupported_intro");
-  };
-
-  const handleUnsupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, unsupported: data }));
-    setStep("reflect");
-  };
-
-  const handleSupportedComplete = (data) => {
-    setResults((prev) => ({ ...prev, supported: data }));
-    setStep("explain");
-  };
 
   return (
-    <section className="itw-view itw-module itw-flow" data-accent="executive">
-      <FlowCrumbs name="Executive Functioning" onBack={onBack} />
-      {stepIndex !== undefined && <FlowStepper steps={EXEC_STEPS} current={stepIndex} />}
-
-      {step === "intro" && (
-        <div className="itw-flow-page itw-flow-intro" key="intro">
-          <div>
-            <h2 className="itw-flow-title">Executive Functioning</h2>
-            <div className="itw-flow-sub">Where Do I Start?</div>
-            <p className="itw-flow-lead">
-              Executive functions are the brain’s management system: organizing, prioritizing, initiating, and holding
-              steps in working memory. When multiple tasks arrive simultaneously without clear external scaffolding,
-              everything feels equally urgent, leading to hesitation and difficulty determining where to start rather than a lack of motivation.
-            </p>
-            <ul className="itw-flow-meta">
-              <li><span aria-hidden="true">•</span> Takes 2–3 minutes</li>
-              <li><span aria-hidden="true">•</span> Morning routine prioritization exercise</li>
-              <li><span aria-hidden="true">•</span> Empathy exercise, not a diagnostic test</li>
-            </ul>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("instructions")}>
-              Start the Experience →
+    <StreamlinedExperienceModule
+      accent="executive"
+      name="Executive Functioning"
+      kicker="PLANNING EXPERIENCE • EXECUTIVE FUNCTIONING"
+      title="Five Urgent Tasks, Nowhere to Start"
+      lead="Handle a busy 7:30 AM school morning when tasks depend on each other—then try a clear visual board."
+      onBack={onBack}
+      onNavigate={onNavigate}
+      feelControls={
+        <div className="itw-simple-pill-row">
+          <span className="itw-simple-pill-label">Challenge</span>
+          {[
+            { id: "unsupported", label: "5 Competing Tasks" },
+            { id: "baseline", label: "Single Step" },
+          ].map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`itw-simple-pill${runMode === m.id ? " itw-active" : ""}`}
+              onClick={() => setRunMode(m.id)}
+            >
+              {m.label}
             </button>
-          </div>
-          <IntroVignette moduleKey="executive" />
+          ))}
         </div>
+      }
+      renderFeelSim={({ runKey, onComplete, onRestart }) => (
+        <ExecutiveFunctioningSim
+          key={`exec-feel-${runMode}-${runKey}`}
+          mode={runMode}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
       )}
-
-      {step === "instructions" && (
-        <div className="itw-flow-page itw-flow-narrow" key="instructions">
-          <div className="itw-scene-plate">
-            <Illustration artKey="executive-environment" width={1200} height={672} className="itw-scene-plate-img" />
-            <div className="itw-scene-plate-overlay">
-              <span className="itw-scene-tag">📍 Setting • Morning Organization & Planning Desk</span>
-              <p className="itw-scene-caption">Sorting priorities, managing sequential steps, and holding multiple deadlines in active working memory.</p>
+      feelDoneSummary={(res) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>Time</span>
+            <strong>{res.time.toFixed(1)}s</strong>
+          </div>
+          <div className="itw-simple-stat">
+            <span>Blocked Steps</span>
+            <strong>{res.blockedAttempts || 0}</strong>
+          </div>
+        </>
+      )}
+      supportChoices={EXEC_SUPPORT_CHOICES}
+      chosenSupport={chosenSupport}
+      onSelectSupport={setChosenSupport}
+      renderSupportSim={({ runKey, onComplete, onRestart }) => (
+        <ExecutiveFunctioningSim
+          key={`exec-sup-${chosenSupport}-${runKey}`}
+          mode="supported"
+          supportType={chosenSupport}
+          onComplete={onComplete}
+          onAbort={onRestart}
+        />
+      )}
+      supportDoneSummary={(sup, feel) => (
+        <>
+          <div className="itw-simple-stat">
+            <span>With Support</span>
+            <strong>{sup.time.toFixed(1)}s</strong>
+          </div>
+          {feel && (
+            <div className="itw-simple-stat">
+              <span>Unstructured</span>
+              <strong>{feel.time.toFixed(1)}s</strong>
             </div>
-          </div>
-          <h2 className="itw-flow-title itw-center">Before you begin Run 1</h2>
-          <p className="itw-flow-lead itw-center">
-            You will test your prioritization during a busy school morning routine.
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> In Run 1, you will complete a single structured action to understand the interface.</li>
-            <li><span aria-hidden="true">•</span> In Run 2, you will manage 5 competing tasks with hidden dependencies and time pressure.</li>
-            <li><span aria-hidden="true">•</span> In Run 3, test how Now / Next / Later boards and Visual Dependency Maps provide actionable clarity.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("intro")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_baseline")}>
-              Start Run 1 (Single Step) →
-            </button>
-          </div>
-        </div>
+          )}
+        </>
       )}
-
-      {step === "run_baseline" && (
-        <div className="itw-flow-page" key="run_baseline">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 1: Single Structured Action</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Notice how simple execution is when only one isolated action is presented.</p>
-          </div>
-          <ExecutiveFunctioningSim mode="baseline" onComplete={handleBaselineComplete} onAbort={() => setStep("instructions")} />
-        </div>
-      )}
-
-      {step === "unsupported_intro" && (
-        <div className="itw-flow-page itw-flow-narrow" key="unsupported_intro">
-          <Illustration
-            artKey="executive-run-brief"
-            width={1200}
-            height={672}
-            className="itw-art-run-brief"
-            alt="Morning hallway with unzipped backpack, field trip permission slip, tiffin box, and shoes needing immediate sequencing"
-          />
-          <h2 className="itw-flow-title itw-center">Now, Run 2: The Morning Scramble</h2>
-          <p className="itw-flow-lead itw-center">
-            It is 7:30 AM. The school bus arrives in 25 minutes. 5 competing tasks are on your list, and some require prerequisites!
-          </p>
-          <ul className="itw-flow-list">
-            <li><span aria-hidden="true">•</span> You cannot pack your backpack until the field trip slip is signed and the maths homework is finished.</li>
-            <li><span aria-hidden="true">•</span> Notice how holding dependencies in working memory while sequencing tasks creates cognitive friction.</li>
-          </ul>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_baseline")}>Back to Run 1</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_unsupported")}>
-              Start Run 2 (Competing Pile) →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_unsupported" && (
-        <div className="itw-flow-page" key="run_unsupported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 2: Competing Tasks Without Scaffolding</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>Navigate dependencies to prepare for school on time.</p>
-          </div>
-          <ExecutiveFunctioningSim mode="unsupported" onComplete={handleUnsupportedComplete} onAbort={() => setStep("unsupported_intro")} />
-        </div>
-      )}
-
-      {step === "reflect" && (
-        <div className="itw-flow-page itw-flow-narrow" key="reflect">
-          <h2 className="itw-flow-title itw-center">What did you observe about task initiation and sequencing?</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: 16,
-              margin: "24px 0",
-              background: "var(--itw-panel)",
-              padding: 20,
-              borderRadius: 20,
-              border: "1px solid var(--itw-border)",
-            }}
-          >
-            <div style={{ textAlign: "center", padding: 12 }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-muted)", fontWeight: 700 }}>
-                Run 1 (Single Task)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-text)", margin: "8px 0" }}>
-                {results.baseline ? `${results.baseline.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>0 sequencing decisions</div>
-            </div>
-            <div style={{ textAlign: "center", padding: 12, borderLeft: "1px solid var(--itw-border)" }}>
-              <div style={{ fontSize: 13, textTransform: "uppercase", color: "var(--itw-executive)", fontWeight: 700 }}>
-                Run 2 (Competing Pile)
-              </div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: "var(--itw-executive)", margin: "8px 0" }}>
-                {results.unsupported ? `${results.unsupported.time.toFixed(1)}s` : "—"}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>
-                {results.unsupported
-                  ? `${results.unsupported.blockedAttempts || 0} blocked attempt${results.unsupported.blockedAttempts === 1 ? "" : "s"}`
-                  : "—"}
-              </div>
-            </div>
-          </div>
-
-          <p className="itw-flow-lead" style={{ fontSize: 16, lineHeight: 1.6 }}>
-            {results.baseline && results.unsupported && results.unsupported.time > results.baseline.time
-              ? `In this round, tracking dependencies and priorities changed your task time by ${(results.unsupported.time - results.baseline.time).toFixed(1)} seconds. Notice how deciding which task to begin and holding prerequisites in memory created hesitation. Executive functioning differences affect execution and sequencing, not intelligence or willpower. This task is an observation of organizational scaffolding, not a diagnostic test.`
-              : "In this round, tracking dependencies and priorities required additional cognitive overhead. Executive functioning differences affect execution and sequencing, not intelligence or willpower. This task is an observation of organizational scaffolding, not a diagnostic test."}
-          </p>
-
-          <FlowQuestions
-            questions={EXEC_REFLECT_QS}
-            answers={reflectionAnswers}
-            onPick={(qi, oi) => {
-              setReflectionAnswers((prev) => {
-                const next = [...prev];
-                next[qi] = oi;
-                return next;
-              });
-            }}
-          />
-
-          <div className="itw-flow-nav" style={{ marginTop: 24 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("run_unsupported")}>
-              Re-run Task
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("support")}>
-              Try an Organizational Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "support" && (
-        <div className="itw-flow-page itw-flow-narrow" key="support">
-          <h2 className="itw-flow-title itw-center">Deconstruct the pile: Choose a support</h2>
-          <p className="itw-flow-lead itw-center">
-            Children with executive functioning differences excel when multi-step routines are broken down visually:
-          </p>
-          <div style={{ display: "grid", gap: 14, margin: "24px 0" }}>
-            {EXEC_SUPPORT_CHOICES.map((s) => (
-              <label
-                key={s.id}
-                style={{
-                  display: "block",
-                  padding: "16px 20px",
-                  borderRadius: 18,
-                  border: `2px solid ${chosenSupport === s.id ? "var(--itw-executive)" : "var(--itw-border)"}`,
-                  background: chosenSupport === s.id ? "rgba(46, 125, 50, 0.08)" : "var(--itw-panel)",
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                <div className="itw-support-card-content">
-                  {s.art && (
-                    <Illustration
-                      artKey={s.art}
-                      width={72}
-                      height={72}
-                      className="itw-support-thumb"
-                      decorative
-                    />
-                  )}
-                  <div className="itw-support-card-text">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                      <div style={{ fontWeight: 800, fontSize: 17, color: "var(--itw-text)" }}>{s.title}</div>
-                      <span
-                        style={{
-                          fontSize: 11,
-                          textTransform: "uppercase",
-                          fontWeight: 800,
-                          letterSpacing: "0.06em",
-                          padding: "3px 10px",
-                          borderRadius: 99,
-                          background: "var(--itw-panel-2)",
-                          color: "var(--itw-muted)",
-                        }}
-                      >
-                        {s.tag}
-                      </span>
-                    </div>
-                    {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
-                    <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
-                  </div>
-                </div>
-                <input
-                  type="radio"
-                  name="exec-support"
-                  value={s.id}
-                  checked={chosenSupport === s.id}
-                  onChange={() => setChosenSupport(s.id)}
-                  style={{ display: "none" }}
-                />
-              </label>
-            ))}
-          </div>
-          <div className="itw-flow-nav">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("reflect")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("run_supported")}>
-              Run with Support →
-            </button>
-          </div>
-        </div>
-      )}
-
-      {step === "run_supported" && (
-        <div className="itw-flow-page" key="run_supported">
-          <div className="itw-flow-readtop">
-            <h2 className="itw-flow-title">Run 3: Supported by {EXEC_SUPPORT_CHOICES.find((s) => s.id === chosenSupport)?.title}</h2>
-            <p className="itw-flow-lead" style={{ margin: 0 }}>
-              {chosenSupport === "one_step" && "One-Next-Step hides the mountain and surfaces only the single immediate action."}
-              {chosenSupport === "nnl" && "Now / Next / Later categorizes tasks into 3 clear time horizons so you know exactly where to begin."}
-              {chosenSupport === "roadmap" && "Visual Dependency Map illustrates what depends on what so sequencing is intuitive."}
-            </p>
-          </div>
-          <ExecutiveFunctioningSim
-            mode="supported"
-            supportType={chosenSupport}
-            onComplete={handleSupportedComplete}
-            onAbort={() => setStep("support")}
-          />
-        </div>
-      )}
-
-      {step === "explain" && (
-        <div className="itw-flow-page itw-flow-narrow" key="explain">
-          <Illustration
-            artKey="executive-what-helps"
-            width={1200}
-            height={672}
-            className="itw-art-what-helps"
-            alt="Student smiling proudly in front of a colorful 3-column Now / Next / Later morning schedule board with bag ready"
-          />
-          <h2 className="itw-flow-title itw-center">What this means in everyday life</h2>
-          <p className="itw-flow-lead itw-center">
-            {results.supported && results.unsupported
-              ? `Supported time was ${results.supported.time.toFixed(1)}s (versus ${results.unsupported.time.toFixed(1)}s when unsupported). Breaking routines into visible steps unlocks self-sufficiency.`
-              : "Visual sequencing and single-step decomposition transform overwhelming routines into manageable actions."}
-          </p>
-
-          <div className="itw-flow-explain" style={{ margin: "24px 0" }}>
-            <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 8, color: "var(--itw-text)" }}>
-              Understanding Executive Functioning
-            </h3>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              Executive functions encompass working memory, cognitive flexibility, and inhibitory control. They reside in
-              the prefrontal cortex and govern our ability to initiate tasks, anticipate deadlines, estimate time, and organize
-              materials.
-            </p>
-            <p style={{ fontSize: 14.5, lineHeight: 1.6, color: "var(--itw-text)", marginBottom: 16 }}>
-              <strong>Clinical &amp; Diagnostic Distinction:</strong> Executive functioning is not a standalone psychiatric diagnosis in the DSM-5; rather, it describes a suite of core neurocognitive processes coordinated by the prefrontal cortex. Executive differences commonly co-occur with ADHD, autism, specific learning differences, and stress.
-            </p>
-            <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)" }}>
-              When a child hesitates or leaves multi-step projects until the last hour, it is rarely due to apathy or defiance.
-              The sheer cognitive load of deciding <i>which</i> step to begin creates initiation hesitation. Providing
-              visual dependency maps, Now / Next / Later boards, and single-step decomposition removes this barrier.
-            </p>
-          </div>
-
-          <div style={{ margin: "28px 0" }}>
-            <div className="itw-block-label" style={{ marginBottom: 12 }}>Indian Prevalence &amp; Clinical Context</div>
-            <FactsGrid
-              facts={[
-                {
-                  num: "30% – 40%",
-                  label: "co-occurrence with ADHD, autism, dyslexia, and stress; executive differences are widespread across paediatric neurotypes",
-                  src: "Diamond (2013), Executive Functions Annual Review of Psychology",
-                },
-                {
-                  num: "Task Initiation",
-                  label: "Difficulty starting tasks is a working-memory gating difference, not defiance or poor work ethic",
-                  src: "Dawson & Guare (2018), Executive Skills in Children and Adolescents",
-                },
-                {
-                  num: "External Scaffolding",
-                  label: "Using visible checklists, visual timers, and step chunking offloads working memory and fosters autonomy",
-                  src: "Indian Academy of Pediatrics Clinical Guidelines on Adolescent Mental Health",
-                },
-              ]}
-              note="Executive functioning governs planning and initiation. Externalizing steps with visual checklists and timers enables children to overcome overwhelm and build lifelong independence."
-              onComplete={() => {}}
-            />
-          </div>
-
-          <div style={{ margin: "32px 0" }}>
-            <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14, color: "var(--itw-text)" }}>
-              Actionable Strategies That Help
-            </h3>
-            <StrategyTabs
-              home={[
-                "Replace broad instructions like “clean your room” with specific atomic steps: “Put the books on the shelf first”.",
-                "Use a visual analog timer (like a Time Timer) to make remaining time visible rather than abstract.",
-                "Post a morning and evening visual schedule by the bedroom door with Velcro or checkmark toggles.",
-                "Practice backward planning: start at the deadline and map out milestone checkpoints backwards.",
-              ]}
-              classroom={[
-                "Break large multi-week term papers into graded weekly milestones (outline, bibliography, draft).",
-                "Provide an organized binder system with labeled color-coded folders for each subject.",
-                "Provide an explicit transition warning 2–3 minutes before switching subjects or activities.",
-                "Allow students to begin assignments with the easiest step first to build task initiation momentum.",
-              ]}
-            />
-          </div>
-
-          <div className="itw-flow-nav" style={{ marginTop: 32 }}>
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("instructions")}>
-              Try Executive Functioning flow again
-            </button>
-            <button type="button" className="itw-cta itw-cta-dark" onClick={() => setStep("next")}>
-              Next Steps →
-            </button>
-          </div>
-          <HelpFooter />
-        </div>
-      )}
-
-      {step === "next" && (
-        <div className="itw-flow-page itw-flow-narrow" key="next">
-          <h2 className="itw-flow-title itw-center">Independence grows through clear structures</h2>
-          <p className="itw-flow-lead itw-center">
-            When we replace overwhelming lists with visual roadmaps and compassionate support, every child can develop lifelong organizational skills.
-          </p>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <a className="itw-cta itw-cta-dark" href="/assessments">Take an Assessment →</a>
-            <a className="itw-cta itw-cta-line" href="/consult">Book a Consultation →</a>
-          </div>
-          <h3 className="itw-flow-h3">Explore More Experiences</h3>
-          <div className="itw-flow-more">
-            {more.map((m) => (
-              <button
-                type="button"
-                key={m.key}
-                className="itw-flow-more-card"
-                data-m={m.key}
-                onClick={() => onNavigate(m.key)}
-              >
-                <b>{m.name}</b>
-                <span>{m.tag}</span>
-                <i aria-hidden="true">→</i>
-              </button>
-            ))}
-          </div>
-          <div className="itw-flow-nav itw-flow-nav-center">
-            <button type="button" className="itw-cta itw-cta-line" onClick={() => setStep("explain")}>Back</button>
-            <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>All experiences</button>
-          </div>
-        </div>
-      )}
-    </section>
+      whatHelpsArt="executive-what-helps"
+      whatHelpsAlt="Student smiling beside a Now / Next / Later morning schedule board"
+      whyTitle="Freeze comes from overload, not laziness"
+      whyBody="Deciding which step comes first takes heavy working memory. Showing just One Next Step or a Now / Next / Later board removes the freeze right away."
+      facts={[
+        {
+          num: "30%–40%",
+          label: "of children with ADHD, autism, or dyslexia also need planning support.",
+          src: "Diamond (2013) · Executive Functions",
+        },
+        {
+          num: "Start Freeze",
+          label: "Procrastination often happens because all tasks feel equally urgent, not out of defiance.",
+          src: "Dawson & Guare (2018)",
+        },
+        {
+          num: "Visible Steps",
+          label: "Visual timers and step-by-step checklists replace constant adult reminders.",
+          src: "Indian Academy of Pediatrics",
+        },
+      ]}
+      factsNote="When kids can see Step 1 clearly on a board instead of holding 5 steps in their head, independence grows."
+      homeStrategies={[
+        "Swap vague commands (“clean your room”) for Step 1 (“put the books on the shelf first”).",
+        "Keep a visual morning checklist by the door (bag, bottle, tiffin, shoes).",
+        "Use a visual timer so 10 minutes feels concrete.",
+        "Work backwards from the bus or bedtime deadline together.",
+      ]}
+      classroomStrategies={[
+        "Break big projects into mini-deadlines (outline → draft → final).",
+        "Use color-coded folders for each subject.",
+        "Give a 2-minute heads-up before pack-up or transitions.",
+        "Let students start with the easiest question to build momentum.",
+      ]}
+    />
   );
 }
-
 
 /* ---------------- Root ---------------- */
 

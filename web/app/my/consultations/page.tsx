@@ -99,6 +99,19 @@ export default function MyConsultations() {
       )}
       {r.status === 'expired' && <p className="mt-2 rounded-xl bg-cream px-3 py-2 text-sm text-text-brown">Payment wasn’t completed in time, so this time was released. You can book again any time.</p>}
       {r.paid && r.status !== 'cancelled' && <p className="mt-2 text-sm font-semibold text-emerald-800">✓ Paid ₹{r.priceINR}</p>}
+      {r.paid && r.priceINR > 0 && r.status === 'completed' && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/80 px-4 py-3">
+          <div className="text-sm text-emerald-950">
+            <span className="font-bold">Assessment completed</span> — your Individualised Education Programme (IEP) consultation is unlocked.
+          </div>
+          <a
+            href={`/consult?type=iep-consultation&from=dashboard&assessment=paid`}
+            className="shrink-0 rounded-full bg-emerald-700 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
+          >
+            Book IEP Consultation →
+          </a>
+        </div>
+      )}
       {r.payIssue && <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950">{r.payIssue}</p>}
       {r.rescheduleCount > 0 && <p className="mt-1 text-sm text-brown-light">Rescheduled once.</p>}
       {(r.canCancel || r.canReschedule) && (
@@ -112,7 +125,7 @@ export default function MyConsultations() {
       {moving === r.id && (
         <div className="mt-4 rounded-2xl bg-cream p-4">
           <div className="font-semibold text-text-brown">Pick a new time</div>
-          <p className="mb-3 text-sm text-brown-light">You can reschedule once, within 14 days of your current time. All times are IST.</p>
+          <p className="mb-3 text-sm text-brown-light">You can reschedule once, within 14 days of your current time (up to 24 hours before the session). All times are IST. <a href="/booking-policy" className="font-semibold text-primary underline">Read booking &amp; rebooking policy</a>.</p>
           {days.length === 0 ? <p className="text-base text-muted-gray">No open times in that window. You can cancel and book again later.</p> : (
             <div className="grid max-h-72 gap-3 overflow-y-auto">
               {days.map((d) => (

@@ -16,13 +16,15 @@
     "@langchain/langgraph": "^1.6.1",
     "@mediapipe/tasks-vision": "^1.2.2",
     "@types/nodemailer": "^8.0.2",
+    "docx": "^9.15.3",
     "next": "16.4.3",
     "nodemailer": "^10.2.1",
     "paytmchecksum": "^1.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-icons": "^5.7.0",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "unpdf": "^3.0.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

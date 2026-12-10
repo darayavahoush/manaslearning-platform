@@ -34,12 +34,15 @@ const QUESTS = [
     btn: 'linear-gradient(90deg,#F2DDB0,#E8C98A)',
     href: '/assessments/adhd',
     cta: 'Start ADHD Screener Quest →',
-    tagline: 'Measures sustained vigilance over time, selective distractor resistance, spatial memory span, and motor patience. Reveals how your child sustains attention during schoolwork and filters classroom distractions.',
+    secondaryHref: '/assessments/cancellation',
+    secondaryCta: '20×20 Cancellation Task →',
+    tagline: 'Measures sustained vigilance over time, selective distractor resistance, visual scanning (20×20 cancellation), spatial memory span, and motor patience. Reveals how your child sustains attention during schoolwork and filters classroom distractions.',
     adventures: [
       {icon: '🎯', label: 'Vigilance (CPT-3)', desc: 'Sustained visual focus'},
       {icon: '🧭', label: 'Inhibition (Flanker)', desc: 'Distractor filtering'},
       {icon: '✨', label: 'Working Memory (Corsi)', desc: 'Spatial recall span'},
       {icon: '⏱️', label: 'Motor Delay', desc: 'Impulse patience'},
+      {icon: '🔎', label: '20×20 Cancellation', desc: 'Visual scanning & omissions'},
     ],
   },
   {
@@ -214,9 +217,9 @@ export default function GamifiedAssessmentsPage() {
                   <div className="relative h-64 overflow-hidden">
                     <img src={q.img} alt={q.alt} loading="lazy" style={{ filter: 'saturate(.66) brightness(1.05)' }} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2B2620]/75 via-[#2B2620]/15 to-transparent" />
-                    <span className="absolute top-3 right-3 rounded-full bg-[#2B2620]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white border border-white/30 backdrop-blur">Pure Games • Ages 4–12</span>
+                    <span className="absolute top-3 right-3 rounded-full bg-[#2B2620]/45 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white border border-white/30 backdrop-blur">Pure Games • Ages 4–12</span>
                     <div className="absolute bottom-0 p-6">
-                      <span className="rounded-full bg-[#2B2620]/45 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">{q.kicker}</span>
+                      <span className="rounded-full bg-[#2B2620]/45 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{q.kicker}</span>
                       <h3 className="font-patrick mt-1 text-3xl font-bold text-white">{q.title}</h3>
                     </div>
                   </div>
@@ -226,7 +229,7 @@ export default function GamifiedAssessmentsPage() {
                         <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold" style={{ background: `${q.glow}25`, color: q.accent }}>
                           <span>🎮</span> 100% Whimsical Play for Kids
                         </span>
-                        <span className="text-[11px] font-bold text-[#6F665A]">
+                        <span className="text-xs font-bold text-[#6F665A]">
                           Clinical Dossier for Parents
                         </span>
                       </div>
@@ -247,7 +250,7 @@ export default function GamifiedAssessmentsPage() {
                               <span className="text-sm shrink-0">{adv.icon}</span>
                               <span className="leading-tight">{adv.label}</span>
                             </div>
-                            <span className="mt-0.5 text-[10px] text-[#6F665A] font-medium leading-tight pl-5">
+                            <span className="mt-0.5 text-xs text-[#6F665A] font-medium leading-tight pl-5">
                               {adv.desc}
                             </span>
                           </div>
@@ -259,6 +262,11 @@ export default function GamifiedAssessmentsPage() {
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#EFE7D6] pt-5">
                       <div><span className="text-2xl font-bold text-[#2F2A24]">₹799</span><span className="ml-2 text-xs text-[#6F665A]">/ $15 USD (Interactive quest & clinical report)</span></div>
                       <div className="flex flex-wrap items-center gap-3">
+                        {'secondaryHref' in q && q.secondaryHref && (
+                          <a href={q.secondaryHref} className="min-h-[44px] inline-flex items-center rounded-full border border-[#D4A373]/70 bg-[#FFFDF8] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#7E5320] shadow-xs transition hover:bg-[#FEF3C7]">
+                            {q.secondaryCta}
+                          </a>
+                        )}
                         <a href={q.href} className="min-h-[44px] inline-flex items-center rounded-full px-7 py-3 text-sm font-bold text-[#33302B] shadow-md transition-transform hover:scale-105" style={{ background: q.btn, border: `1px solid ${q.glow}88` }}>
                           {q.cta}
                         </a>
@@ -326,18 +334,18 @@ export default function GamifiedAssessmentsPage() {
                     <PlateArt color={s.color} alt={s.alt} />
                   )}
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5" style={{ background: 'linear-gradient(to top,#FFFCF6,rgba(255,252,246,0))' }} />
-                  {s.isNew && <span className="absolute left-3 top-3 rounded-full bg-[#F0D9A0] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#5B4413]">New quest</span>}
+                  {s.isNew && <span className="absolute left-3 top-3 rounded-full bg-[#F0D9A0] px-2.5 py-0.5 text-xs font-bold uppercase text-[#5B4413]">New quest</span>}
                 </div>
                 <div className="flex flex-1 flex-col p-5 pt-3">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4A4238]" style={{ background: `${s.color}66` }}>{s.badge}</span>
+                    <span className="rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#4A4238]" style={{ background: `${s.color}66` }}>{s.badge}</span>
                     <span className="text-sm font-bold text-[#3F6F5C]">{s.price}</span>
                   </div>
                   <h3 className="font-patrick mb-2 text-xl leading-snug text-[#2F2A24]">{s.title}</h3>
                   <p className="mb-4 text-xs leading-relaxed text-[#6F665A]">{s.desc}</p>
-                  <div className="mb-4 flex flex-wrap gap-1.5">{s.chips.map((c) => <span key={c} className="rounded-md bg-[#EFE7D6] px-2 py-0.5 text-[10px] font-semibold text-[#5A5247]">{c}</span>)}</div>
+                  <div className="mb-4 flex flex-wrap gap-1.5">{s.chips.map((c) => <span key={c} className="rounded-md bg-[#EFE7D6] px-2 py-0.5 text-xs font-semibold text-[#5A5247]">{c}</span>)}</div>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 border-t border-[#EFE7D6] pt-3">
-                    <span className="whitespace-nowrap text-[11px] font-medium text-[#6F665A]">⏳ {s.duration}</span>
+                    <span className="whitespace-nowrap text-xs font-medium text-[#6F665A]">⏳ {s.duration}</span>
                     <a href={s.link} className="ml-auto inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold text-[#33302B] transition-transform hover:scale-105" style={{ background: s.color }}>{s.cta}</a>
                   </div>
                 </div>

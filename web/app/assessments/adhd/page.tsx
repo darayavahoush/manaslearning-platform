@@ -15,6 +15,7 @@ import Link from 'next/link'
 import KeeperFeedback from '../../../components/assessments/KeeperFeedback'
 import EndReport from '../../../components/assessments/report/EndReport'
 import CognitiveDossierView from '../../../components/assessments/report/CognitiveDossierView'
+import ManasReportFormat from '../../../components/assessments/report/ManasReportFormat'
 import {QuestStyles, Fireflies, AmbientToggle} from '../../../components/assessments/QuestFX'
 
 // The star-sequence tone version: one clear pitch per star position (a pentatonic-style set, all within the child's range)
@@ -416,11 +417,11 @@ function SunbirdSkyArena({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t-2 border-[#D4A373]/80 bg-gradient-to-t from-[#25150B]/95 via-[#361E10]/90 to-transparent px-4 py-2 text-xs text-amber-200/90">
         <div className="flex items-center gap-2">
           <img src="/quests/adhd/guide_chirp.webp" alt="Guide Chirp" className="h-7 w-7 object-contain drop-shadow" />
-          <span className="font-semibold text-[11px] text-amber-200">
+          <span className="font-semibold text-xs text-amber-200">
             {scene ? scene.name : 'Dawn Meadow Lookout'}
           </span>
         </div>
-        <span className="rounded-full bg-black/40 px-2.5 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-300/30">
+        <span className="rounded-full bg-black/40 px-2.5 py-0.5 text-xs font-bold text-amber-300 border border-amber-300/30">
           {guideNote || 'Tap Sky or Button'}
         </span>
       </div>
@@ -569,7 +570,7 @@ function SunbirdProgressTrail({stage}: {stage: string}) {
                   <span className="text-xs font-bold text-amber-200">{i + 1}</span>
                 )}
               </div>
-              <span className={`text-[11px] font-bold mt-1.5 flex items-center gap-1 ${isCurrent ? 'text-amber-200 font-extrabold' : isDone ? 'text-amber-300/80' : 'text-amber-100/50'}`}>
+              <span className={`text-xs font-bold mt-1.5 flex items-center gap-1 ${isCurrent ? 'text-amber-200 font-extrabold' : isDone ? 'text-amber-300/80' : 'text-amber-100/50'}`}>
                 <span>{st.icon}</span>
                 <span>{st.label}</span>
               </span>
@@ -1403,6 +1404,23 @@ function McInner() {
                 onStart={() => { playAudio('chime'); setStage('camera_setup') }}
                 onTick={() => playAudio('tap')}
               />
+
+              <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-800 block">
+                    ADHD Visual Scanning Add-On
+                  </span>
+                  <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
+                    Want to measure row-by-row visual search, omissions &amp; hemispatial attention directly? Run the 20×20 Cancellation Task.
+                  </p>
+                </div>
+                <Link
+                  href="/assessments/cancellation"
+                  className="rounded-full border border-amber-400 bg-white px-5 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100 transition shadow-xs whitespace-nowrap"
+                >
+                  🔎 20×20 Cancellation Task →
+                </Link>
+              </div>
             </div>
           </div>
         )}
@@ -1674,17 +1692,17 @@ function McInner() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-4 flex flex-col items-center text-center shadow-sm">
                   <span className="text-3xl mb-1.5" aria-hidden="true">👀</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 1</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 1</span>
                   <p className="text-sm font-bold text-amber-100 mt-1">Look at the middle arrow</p>
                 </div>
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-4 flex flex-col items-center text-center shadow-sm">
                   <span className="text-3xl mb-1.5" aria-hidden="true">🙈</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 2</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 2</span>
                   <p className="text-sm font-bold text-amber-100 mt-1">Ignore the side arrows</p>
                 </div>
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-4 flex flex-col items-center text-center shadow-sm">
                   <span className="text-3xl mb-1.5" aria-hidden="true">👈 ⛵ 👉</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 3</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 3</span>
                   <p className="text-sm font-bold text-amber-100 mt-1">Tap Left or Right</p>
                 </div>
               </div>
@@ -1838,17 +1856,17 @@ function McInner() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 max-w-xl mx-auto">
                 <div className="rounded-2xl bg-indigo-500/15 border border-indigo-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">👀</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300">Step 1</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-purple-300">Step 1</span>
                   <p className="text-xs font-bold text-slate-100 mt-0.5">Watch stars glow</p>
                 </div>
                 <div className="rounded-2xl bg-indigo-500/15 border border-indigo-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">🧠</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300">Step 2</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-purple-300">Step 2</span>
                   <p className="text-xs font-bold text-slate-100 mt-0.5">Remember order</p>
                 </div>
                 <div className="rounded-2xl bg-indigo-500/15 border border-indigo-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">⭐</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300">Step 3</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-purple-300">Step 3</span>
                   <p className="text-xs font-bold text-slate-100 mt-0.5">Tap in same order!</p>
                 </div>
               </div>
@@ -1961,17 +1979,17 @@ function McInner() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 max-w-xl mx-auto">
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">👆</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 1</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 1</span>
                   <p className="text-xs font-bold text-amber-100 mt-0.5">Press & HOLD</p>
                 </div>
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">⏳</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 2</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 2</span>
                   <p className="text-xs font-bold text-amber-100 mt-0.5">Stay steady</p>
                 </div>
                 <div className="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-3 flex flex-col items-center text-center shadow-sm">
                   <span className="text-2xl mb-1">🔔</span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step 3</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Step 3</span>
                   <p className="text-xs font-bold text-amber-100 mt-0.5">Release on chime!</p>
                 </div>
               </div>
@@ -2207,7 +2225,7 @@ function McInner() {
                           <span className="rounded-full bg-black/60 backdrop-blur-sm px-3 py-0.5 text-xs sm:text-sm font-black text-amber-300 border border-amber-400/50 shadow-sm">
                             ⚡ {chargeProgress}% HOLD!
                           </span>
-                          <span className="text-[10px] font-bold text-white uppercase tracking-widest mt-0.5 drop-shadow">
+                          <span className="text-xs font-bold text-white uppercase tracking-widest mt-0.5 drop-shadow">
                             Wait for chime...
                           </span>
                         </div>
@@ -2216,7 +2234,7 @@ function McInner() {
                           <span className="rounded-full bg-[#1A0E05]/90 px-4 py-1 text-xs sm:text-sm font-black uppercase tracking-wider text-amber-200 border border-amber-400/50 shadow-sm flex items-center gap-1.5">
                             <span>☀️</span> PRESS & HOLD
                           </span>
-                          <span className="text-[11px] font-bold text-amber-300 mt-1">
+                          <span className="text-xs font-bold text-amber-300 mt-1">
                             Hold until chime 🔔
                           </span>
                         </div>
@@ -2320,7 +2338,7 @@ function McInner() {
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🌌</span>
                   <div className="text-left">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300 block">
                       Trail Making Set-Shifting
                     </span>
                     <span className="font-patrick text-xl sm:text-2xl font-bold text-white">
@@ -2388,7 +2406,7 @@ function McInner() {
                       <span className={`text-xl sm:text-2xl ${isDone ? 'brightness-125' : ''}`}>
                         {node.symbol}
                       </span>
-                      <span className={`text-[11px] sm:text-xs font-black mt-0.5 ${
+                      <span className={`text-xs sm:text-xs font-black mt-0.5 ${
                         isDone ? 'text-slate-950 font-extrabold' : 'text-amber-200'
                       }`}>
                         {node.num}
@@ -2457,9 +2475,9 @@ function McInner() {
                         <CompassRoseSvg className="w-5 h-5" />
                       </div>
                       <div>
-                        <strong className="text-xs font-bold text-[#0F172A] block">{badge.name}</strong>
-                        <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">{badge.desc}</span>
-                        <span className="text-[10px] font-bold text-amber-700 block mt-1">{badge.rank}</span>
+                        <strong className="text-sm font-bold text-[#0F172A] block">{badge.name}</strong>
+                        <span className="text-xs sm:text-sm text-[#64748B] leading-snug block mt-0.5">{badge.desc}</span>
+                        <span className="text-xs font-bold text-amber-700 block mt-1">{badge.rank}</span>
                       </div>
                     </div>
                   ))}
@@ -2469,13 +2487,19 @@ function McInner() {
                   <button
                     type="button"
                     onClick={() => setShowClinicalDossier(!showClinicalDossier)}
-                    className="rounded-full bg-gradient-to-r from-slate-900 to-slate-800 text-white px-8 py-3 text-xs font-bold shadow-md hover:bg-slate-700 transition-all"
+                    className="rounded-full bg-gradient-to-r from-slate-900 to-slate-800 text-white px-8 py-3 text-sm font-bold shadow-md hover:bg-slate-700 transition-all cursor-pointer"
                   >
-                    {showClinicalDossier ? 'Hide grown-up summary' : 'View grown-up summary →'}
+                    {showClinicalDossier ? 'Hide detailed clinical dossier' : 'View detailed clinical dossier →'}
                   </button>
                   <Link
+                    href="/assessments/cancellation"
+                    className="rounded-full border border-amber-400 bg-white text-amber-900 px-6 py-3 text-sm font-bold shadow-sm hover:bg-amber-50 transition-all"
+                  >
+                    🔎 Run 20×20 Cancellation Task →
+                  </Link>
+                  <Link
                     href="/consult"
-                    className="rounded-full bg-gradient-to-r from-[#05B076] to-[#049A68] text-white px-8 py-3 text-xs font-bold shadow-md hover:scale-105 transition-all"
+                    className="rounded-full bg-gradient-to-r from-[#05B076] to-[#049A68] text-white px-8 py-3 text-sm font-bold shadow-md hover:scale-105 transition-all"
                   >
                     Schedule Specialist Review →
                   </Link>
@@ -2492,6 +2516,17 @@ function McInner() {
             {agentResult && showClinicalDossier && (() => { const a = agentResult as unknown as Record<string, any>; return (
               <div className="mb-4 flex flex-wrap items-center justify-center gap-3"><ClinicianReportButton quest="adhd" nickname={a.childName} age={a.childAge} generatedOn={a.clinicalReport?.generatedOn} rows={a.clinicalReport?.indices ?? []} clinicianQuestions={a.clinicalReport?.questions ?? []} measures={a.record?.measures} parentCard={a.record?.parentCard} steeringTrials={a.record?.steeringTrials} starLevels={a.record?.starLevels} />{a.record && <SessionRecordDownload record={a.record} />}</div>
             ) })()}
+            {/* STANDARDIZED MANAS ASSESSMENT REPORT (PDF & IEP-READY) */}
+            {agentResult?.clinicalReport && (
+              <div className="mb-8">
+                <ManasReportFormat
+                  quest="adhd"
+                  childName={(agentResult as {childName: string}).childName || heroName || 'Explorer'}
+                  childAge={(agentResult as {childAge?: number | null}).childAge ?? heroAge ?? null}
+                  clinicalReport={agentResult.clinicalReport}
+                />
+              </div>
+            )}
             {/* PERSONALISED REPORT FOR THE PARENT: built from this session, shown only once a clinician has checked the wording */}
             {agentResult && (agentResult as {record?: unknown}).record && (
               <div className="mb-8"><EndReport record={(agentResult as {record: Record<string, unknown>}).record as any} name={(agentResult as {childName: string}).childName} /></div>

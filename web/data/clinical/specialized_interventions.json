@@ -1,0 +1,245 @@
+{
+  "sensory_stimming_protocols": {
+    "auditory": {
+      "title": "Auditory Stimming Protocol",
+      "manifestations": [
+        "Vocal humming / repeating sounds",
+        "Ear covering / auditory defensiveness",
+        "Rhythmic object tapping / clicking"
+      ],
+      "interventions": [
+        "Auditory Sensory Diet: Scheduled listening breaks with soothing binaural or filtered music (10 min twice daily)",
+        "Visual Replacement: Sound meter chart (\"Too Loud - I need quiet\" communication card)",
+        "Acoustic Accommodations: Noise-dampening earmuffs during classroom transitions; soft floor rugs/felt pads under chairs"
+      ]
+    },
+    "tactile": {
+      "title": "Tactile Stimming & Defensiveness Protocol",
+      "manifestations": [
+        "Skin scratching / picking",
+        "Fingernail rubbing",
+        "Texture avoidance (sticky/wet dough)",
+        "Clothing tag distress"
+      ],
+      "interventions": [
+        "Deep Touch Pressure Replacement: Wilbarger-inspired sensory brushing (with OT supervision) or firm palm presses",
+        "Sensory Substitution: Textured worry stones, silicone pinch strips, or fabric swatches in pocket",
+        "Graded Exposure: Dry lentils -> dry rice -> water beads -> wet atta dough with child-controlled stop signal"
+      ]
+    },
+    "proprioceptive": {
+      "title": "Proprioceptive Heavy Work Protocol",
+      "manifestations": [
+        "Crashing into furniture",
+        "Stamping feet",
+        "Tight squeezing",
+        "Excessive pencil pressure ripping paper"
+      ],
+      "interventions": [
+        "Level 1 Pressing: Wall push-ups (10 reps), chair push-ups, palm-to-palm resistance pushes",
+        "Level 2 Pulling: Lycra stretch bands, pulling loaded laundry basket across floor, tug-of-war",
+        "Level 3 Heavy Work: Carrying grocery bags, animal walks (bear walk, crab walk, seal slide) for 5 minutes before seatwork"
+      ]
+    },
+    "vestibular": {
+      "title": "Vestibular Regulation Protocol",
+      "manifestations": [
+        "Rocking back and forth",
+        "Spinning on spot",
+        "Head hanging upside down",
+        "Inability to sit still"
+      ],
+      "interventions": [
+        "Linear Rhythmic Movement: Forward-and-back rocking on floor mat or rocking chair (calming)",
+        "Controlled Inverted Postures: Downward dog or picking up beanbags from floor while seated on yoga ball",
+        "Rotary Caution (T1): Always monitor for nystagmus, paleness, or nausea; stop spinning immediately upon cue"
+      ]
+    },
+    "visual": {
+      "title": "Visual Stimming & Lighting Protocol",
+      "manifestations": [
+        "Flickering fingers near eyes",
+        "Staring at fans/lights",
+        "Intense lining up of toys by color"
+      ],
+      "interventions": [
+        "Lighting Modification: Diffused natural light; reduce fluorescent tube glare; use amber desk lamp",
+        "Visual Diet Replacement: Bubble timers, liquid motion sensory bottles, kaleidoscope toys for scheduled visual resets",
+        "Focus Framing: Visual reading window cutouts to restrict text clutter on busy pages"
+      ]
+    }
+  },
+  "primitive_reflexes": {
+    "ATNR": {
+      "name": "Asymmetrical Tonic Neck Reflex",
+      "retained_signs": [
+        "Difficulty crossing visual and motor midline",
+        "Awkward pencil grasp and head turned far to side while writing",
+        "Poor bilateral coordination (holding paper with one hand while writing with other)"
+      ],
+      "integration_exercises": [
+        "Lizard Crawl (cross-lateral crawling with head turning toward extended hand)",
+        "Robot Midline March (touching opposite knee with opposite hand)"
+      ]
+    },
+    "STNR": {
+      "name": "Symmetrical Tonic Neck Reflex",
+      "retained_signs": [
+        "Slumping over desk / resting head on arm",
+        "Difficulty copying from blackboard to notebook",
+        "W-sitting posture on the floor"
+      ],
+      "integration_exercises": [
+        "Cat-Camel Stretch (arching back with head dropped, then dipping back with head raised)",
+        "Superman Extension (lying prone, lifting arms and legs for 10-15 seconds)"
+      ]
+    },
+    "Moro": {
+      "name": "Moro Reflex",
+      "retained_signs": [
+        "Sensory hypersensitivity to sudden sounds and touch",
+        "Exaggerated startle response",
+        "Frequent emotional meltdowns under stress",
+        "Fight-or-flight adrenaline spikes"
+      ],
+      "integration_exercises": [
+        "Starfish / Turtle Exercise (contracting into curled ball, then slowly extending into starfish on exhale)",
+        "Deep proprioceptive joint compressions with slow diaphragmatic breathing"
+      ]
+    },
+    "Spinal_Galant": {
+      "name": "Spinal Galant Reflex",
+      "retained_signs": [
+        "Severe squirming / fidgeting when chair back touches lower spine",
+        "Sensitivity to waistbands and clothing tags",
+        "Bedwetting beyond typical age"
+      ],
+      "integration_exercises": [
+        "Snow Angels on firm floor mat (slow rhythmic arm and leg abduction/adduction)",
+        "Back rolls on foam roller or large yoga ball"
+      ]
+    },
+    "Palmar_Grasp": {
+      "name": "Palmar Grasp Reflex",
+      "retained_signs": [
+        "White-knuckle tight pencil grip",
+        "Mouth movements (tongue out) while using hands/scissors",
+        "Hand cramping and early fatigue during handwriting"
+      ],
+      "integration_exercises": [
+        "Finger Spider Push-ups (pressing fingertip pads together without palms touching)",
+        "Squeezing and rolling therapy putty / atta dough balls with individual fingers"
+      ]
+    }
+  },
+  "adl_self_care_protocols": {
+    "bathing_and_hygiene": {
+      "title": "Bucket and Mug Bathing Routine",
+      "steps": [
+        "Turn on tap to fill bucket halfway; check temperature with parent",
+        "Scoop water with mug using bilateral hand grip",
+        "Pour water over shoulders, avoiding direct face splashing",
+        "Apply soap using circular scrubbing motions on arms and legs",
+        "Rinse and dry with cotton towel starting from face to feet"
+      ],
+      "adaptations": "Use mild fragrance-free soap; keep water lukewarm; visual strip on bathroom tile"
+    },
+    "dressing_and_fasteners": {
+      "title": "School Uniform & Dressing Sequence",
+      "steps": [
+        "Undergarments -> T-shirt/Shirt -> Shorts/Skirt -> Socks -> Shoes",
+        "Fastener Mastery Progression: Velcro -> Large 1-inch buttons -> Zippers with loop pull -> Small buttons -> Shoe laces"
+      ],
+      "adaptations": "Color-coded seam tags inside collar for orientation; ring-pull attachment on zipper sliders"
+    },
+    "feeding_and_cutlery": {
+      "title": "Self-Feeding & Oral Motor Independence",
+      "steps": [
+        "Postural positioning: 90-90-90 seated alignment with footplate support",
+        "Scooping with adapted curved spoon into steel katori",
+        "Sipping water from dual-handle steel cup or weighted tumbler",
+        "Chewing crunchy solid foods bilaterally before swallowing"
+      ],
+      "adaptations": "Non-slip silicone mat under plate; weighted handle cutlery for motor tremor"
+    }
+  },
+  "phonological_awareness_levels": [
+    {
+      "level": 1,
+      "skill": "Word Awareness in Spoken Sentences",
+      "benchmark": "Taps 1 block for each word heard in a 4-to-5 word sentence."
+    },
+    {
+      "level": 2,
+      "skill": "Rhyme Recognition",
+      "benchmark": "Correctly identifies if word pairs rhyme (e.g. \"cat-hat\" vs \"cat-sun\") with 80% accuracy."
+    },
+    {
+      "level": 3,
+      "skill": "Rhyme Production",
+      "benchmark": "Generates 3 rhyming words when given an anchor word (e.g. \"pin -> win, tin, bin\")."
+    },
+    {
+      "level": 4,
+      "skill": "Syllable Blending",
+      "benchmark": "Blends 2-to-3 spoken syllables together (e.g. \"mon-key\" -> \"monkey\")."
+    },
+    {
+      "level": 5,
+      "skill": "Syllable Segmentation & Counting",
+      "benchmark": "Claps or counts syllables in 2-to-4 syllable words (e.g. \"e-le-phant\" = 3)."
+    },
+    {
+      "level": 6,
+      "skill": "Syllable Deletion",
+      "benchmark": "Deletes one syllable from a compound word (e.g. \"say pancake without cake\" -> \"pan\")."
+    },
+    {
+      "level": 7,
+      "skill": "Onset-Rime Blending",
+      "benchmark": "Blends initial onset consonant with rime vowel-coda (e.g. \"/b/ - /at/\" -> \"bat\")."
+    },
+    {
+      "level": 8,
+      "skill": "Initial Phoneme Isolation",
+      "benchmark": "Identifies the opening speech sound in spoken words (e.g. \"What is the first sound in sun?\" -> \"/s/\")."
+    },
+    {
+      "level": 9,
+      "skill": "Final Phoneme Isolation",
+      "benchmark": "Identifies ending consonant sound in spoken words (e.g. \"What is the last sound in cup?\" -> \"/p/\")."
+    },
+    {
+      "level": 10,
+      "skill": "Phoneme Blending (3-sound CVC)",
+      "benchmark": "Blends segmented phonemes into words (e.g. \"/m/ - /a/ - /t/\" -> \"mat\")."
+    },
+    {
+      "level": 11,
+      "skill": "Phoneme Segmentation (3-to-4 sounds)",
+      "benchmark": "Segments spoken words into individual sounds (e.g. \"frog\" -> \"/f/ /r/ /o/ /g/\")."
+    },
+    {
+      "level": 12,
+      "skill": "Phoneme Substitution & Manipulation",
+      "benchmark": "Changes one sound to form a new word (e.g. \"change the /c/ in cat to /h/\" -> \"hat\")."
+    }
+  ],
+  "write_bright_motor_protocols": {
+    "pencil_grip_maturation": [
+      "Palmar Supinate (1-1.5 yrs) -> Digital Pronate (2-3 yrs) -> Static Tripod/Quadrupod (3.5-4 yrs) -> Dynamic Tripod (4.5-6 yrs)"
+    ],
+    "in_hand_manipulation": [
+      "Finger-to-Palm Translation: Picking up 3 coins one by one and holding in palm",
+      "Palm-to-Finger Translation: Moving a coin from palm to fingertips to insert into piggy bank",
+      "Shift: Walking fingers down a pencil barrel to prepare for writing",
+      "Rotation: Flipping a pencil to use the eraser and flipping back without table stabilization"
+    ],
+    "scissor_skills_progression": [
+      "Stage 1: Snipping paper strips with scissors held thumbs-up",
+      "Stage 2: Cutting across a 6-inch straight bold line",
+      "Stage 3: Cutting curved lines and large circles (rotating paper with helper hand)",
+      "Stage 4: Cutting complex geometric shapes with 1/8 inch precision"
+    ]
+  }
+}

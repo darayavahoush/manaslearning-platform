@@ -134,7 +134,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
             </div>
             <div className="itw-footer-sub mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-black/70">
               <span>© <Year /> Manas Learning. All rights reserved.</span>
-              {[['Terms of Service', '/terms-of-service'], ['Privacy Policy', '/privacy-policy'], ['Cancellation and Refund Policy', '/cancellation-refund-policy'], ['Delete your account', '/delete-your-account']].map(([l, h]) => (
+              {[['Terms of Service', '/terms-of-service'], ['Privacy Policy', '/privacy-policy'], ['Cancellation and Refund Policy', '/cancellation-refund-policy'], ['Booking & Rebooking Policy', '/booking-policy'], ['Delete your account', '/delete-your-account']].map(([l, h]) => (
                 <a key={l} href={LIVE + h} className="underline hover:text-card-blue transition-colors">{l}</a>
               ))}
             </div>

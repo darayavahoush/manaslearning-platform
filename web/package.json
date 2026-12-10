@@ -27,6 +27,7 @@
     "unpdf": "^3.0.0"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.11",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

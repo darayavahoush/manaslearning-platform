@@ -32,6 +32,9 @@ export async function proxy(req: NextRequest) {
     const headers = new Headers()
     req.headers.forEach((v, k) => { if (!SKIP_REQ.includes(k) && !k.startsWith('x-vercel') && !k.startsWith('x-forwarded') && !k.startsWith('x-middleware')) headers.set(k, v) })
     headers.set('accept-encoding', 'identity')
+    if (req.headers.has('origin')) headers.set('origin', LIVE)
+    const ref = req.headers.get('referer')
+    if (ref) headers.set('referer', ref.replace(`${protocol}//${host}`, LIVE))
     const xff = req.headers.get('x-forwarded-for')
     if (xff) headers.set('x-forwarded-for', xff)
 

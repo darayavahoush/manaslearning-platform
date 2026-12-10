@@ -124,7 +124,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
                 </nav>
                 <nav aria-label="Footer consultation">
                   <ul className="space-y-3 text-xl text-black">
-                    {[['Free Consultation', '/consultation'], ['Expert Consultation', '/consultation'], ['Ask Milo', '/milo'], ['Join Community', 'https://chat.whatsapp.com/IeobE2Zx5HMBft0xQEK7Vh?mode=gi_t']].map(([l, h]) => (
+                    {[['Free Consultation', 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'], ['Expert Consultation', 'https://calendly.com/manasivalluri/expert-consultation'], ['Ask Milo', '/milo'], ['Join Community', 'https://chat.whatsapp.com/IeobE2Zx5HMBft0xQEK7Vh?mode=gi_t']].map(([l, h]) => (
                       <li key={l}><a href={h} className="itw-footer-link hover:text-card-blue transition-colors">{l}</a></li>
                     ))}
                   </ul>

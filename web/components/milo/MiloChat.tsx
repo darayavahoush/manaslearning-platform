@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import MiloAvatar from './MiloAvatar'
 
 const API = process.env.NEXT_PUBLIC_MILO_API || '/api/milo'
-const HUMAN_URL = '/consultation'
+const HUMAN_URL = 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'
 
 const STARTERS = [
   'What is stimming?',
@@ -22,7 +22,7 @@ type NavTarget = {
 
 const NAV_SHORTCUTS: NavTarget[] = [
   {label: 'Dyslexia: Words on Paper Experience', url: '/experience', badge: 'Interactive'},
-  {label: 'Book Consultation', url: '/consultation', badge: 'Consultation'},
+  {label: 'Book Consultation', url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6', badge: 'Consultation'},
   {label: 'Assessments Hub', url: '/assessments'},
 ]
 
@@ -34,7 +34,7 @@ function findNavTargets(text: string): NavTarget[] {
     found.push({label: 'Try Dyslexia Experience', url: '/experience', badge: 'Interactive'})
   }
   if (lower.includes('consult') || lower.includes('therapist') || lower.includes('doctor') || lower.includes('counsel') || lower.includes('appointment')) {
-    found.push({label: 'Book a Consultation', url: '/consultation', badge: 'Direct'})
+    found.push({label: 'Book a Consultation', url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6', badge: 'Direct'})
   }
   if (lower.includes('assess') || lower.includes('screening') || lower.includes('test') || lower.includes('diagnos')) {
     found.push({label: 'View Available Assessments', url: '/assessments'})
@@ -63,7 +63,7 @@ const FAST_ANSWERS = [
   {
     match: /therapist|when should i see a therapist|when to see a therapist|consult a therapist|specialist/i,
     reply: "It's a wonderful idea to consult a specialist or therapist whenever you notice persistent challenges that affect your child's daily comfort, communication, or learning. Common times to seek guidance include delays in speech milestones, intense reactions to sounds or textures, difficulty with motor skills or handwriting, or frequent emotional overwhelm during everyday routines. Early guidance is gentle, playful, and gives your child tools to thrive. You can always book a consultation with our team right here on the site!",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Clinical guidance on milestones and therapy', doc_url: '/consultation'}]
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Clinical guidance on milestones and therapy', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /phonics jungle|phonics app/i,
@@ -73,12 +73,12 @@ const FAST_ANSWERS = [
   {
     match: /what is stimming|stimming/i,
     reply: "Stimming—short for self-stimulatory behavior—refers to repetitive movements, sounds, or actions like hand-flapping, rocking, humming, repeating phrases, or spinning objects. Children use stimming to regulate their sensory systems, calm big emotions, express excitement, or focus their attention. Stimming is a natural and helpful coping mechanism; unless a behavior causes physical harm or distress, it should be respected and supported rather than suppressed.",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Stimming and sensory regulation', doc_url: '/consultation'}]
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Stimming and sensory regulation', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /sensory integration|sensory processing/i,
     reply: "Sensory integration is how the brain receives, organizes, and responds to signals from all our senses—including sight, sound, touch, taste, smell, movement (vestibular), and body position (proprioception). For many neurodiverse children, sensory input can feel magnified or muted. Sensory integration support helps children feel safe and regulated in their bodies through tailored sensory activities, calming spaces, and practical accommodations.",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Sensory integration and regulation', doc_url: '/consultation'}]
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Sensory integration and regulation', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /in their world|experience|simulations?|dyslexia/i,
@@ -87,13 +87,13 @@ const FAST_ANSWERS = [
   },
   {
     match: /founder|manasi|valluri|who started|who created|who runs/i,
-    reply: "Manas Learning was founded by Manasi Valluri, a passionate pediatric developmental specialist and special educator with over 15+ years of clinical and educational experience. Based in Chennai, India, she established Manas Learning to provide holistic, empathetic, and evidence-based support spanning speech, sensory integration, dyslexia, ADHD, and personalized learning plans. You can book a consultation directly via our Consultation page (/consultation)!",
-    sources: [{source: 'Manas Learning Founder Bio', section: '', snippet: 'Manasi Valluri, Founder & Director', doc_url: '/consultation'}]
+    reply: "Manas Learning was founded by Manasi Valluri, a passionate pediatric developmental specialist and special educator with over 15+ years of clinical and educational experience. Based in Chennai, India, she established Manas Learning to provide holistic, empathetic, and evidence-based support spanning speech, sensory integration, dyslexia, ADHD, and personalized learning plans. You can book a consultation directly via our Consultation page (https://calendar.app.google/Exsr5Uj7nEH67iKC6)!",
+    sources: [{source: 'Manas Learning Founder Bio', section: '', snippet: 'Manasi Valluri, Founder & Director', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /what is manas learning|services|where is your centre|where are you located|chennai/i,
     reply: "Manas Learning is an inclusive pediatric child development and learning centre based in Chennai, India. We partner with families and schools to provide Speech & Language therapy, Remedial Education (Dyslexia, Dyscalculia, Dysgraphia), Sensory Integration (Autism, ADHD), School Readiness/IEP guidance, and Parent Coaching. We also offer online consultations globally and create assistive tools like Vaaksudhi and Vaakify.",
-    sources: [{source: 'Manas Learning Overview', section: '', snippet: 'About Manas Learning Centre', doc_url: '/consultation'}]
+    sources: [{source: 'Manas Learning Overview', section: '', snippet: 'About Manas Learning Centre', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /vaaksudhi|vaaksiddhi|vaksudhi|breathing app/i,
@@ -107,12 +107,12 @@ const FAST_ANSWERS = [
   },
   {
     match: /how do i book|book a consultation|appointment|pricing|cost/i,
-    reply: "You can easily book a consultation through our Consultation page (/consultation), offering Free Discovery Consultations as well as 1-on-1 Expert Consultations with our founder Manasi Valluri and senior specialists.",
-    sources: [{source: 'Manas Learning Consultations', section: '', snippet: 'Consultation booking options', doc_url: '/consultation'}]
+    reply: "You can easily book a consultation through our Consultation page (https://calendar.app.google/Exsr5Uj7nEH67iKC6), offering Free Discovery Consultations as well as 1-on-1 Expert Consultations with our founder Manasi Valluri and senior specialists.",
+    sources: [{source: 'Manas Learning Consultations', section: '', snippet: 'Consultation booking options', doc_url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'}]
   },
   {
     match: /assessments?|tests?|screeners?/i,
-    reply: "You can explore our developmental assessments and screeners at /assessments, and book a consultation at /consultation to discuss any concerns about your child.",
+    reply: "You can explore our developmental assessments and screeners at /assessments, and book a consultation at https://calendar.app.google/Exsr5Uj7nEH67iKC6 to discuss any concerns about your child.",
     sources: [{source: 'Manas Clinical Assessments', section: '', snippet: 'Assessments Hub', doc_url: '/assessments'}]
   }
 ]

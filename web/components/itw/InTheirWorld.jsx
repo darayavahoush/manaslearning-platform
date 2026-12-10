@@ -5143,7 +5143,7 @@ function DyslexiaModule({ onBack, onNavigate }) {
             {/* Bottom Actions */}
             <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
               <a
-                href="/consultation"
+                href="https://calendly.com/manasivalluri/expert-consultation" target="_blank" rel="noopener noreferrer"
                 className="itw-dys-btn-primary"
                 style={{ padding: "12px 24px", textDecoration: "none" }}
               >

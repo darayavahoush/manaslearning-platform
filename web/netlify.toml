@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm run build && rm -rf public/web-static && mkdir -p public/web-static/_next && cp -r .next/static public/web-static/_next/static"
   publish = ".next"
 
 [[plugins]]

@@ -44,7 +44,7 @@ export default function MiloWidget() {
             <p className="text-[11.5px] text-white/90">Pediatric Learning Companion</p>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
-            <a href="/consult" className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold hover:bg-white/30 transition text-white">Free Consultation</a>
+            <a href="/consultation" className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold hover:bg-white/30 transition text-white">Book Consultation</a>
             <button
               type="button"
               onClick={() => setBig(!big)}

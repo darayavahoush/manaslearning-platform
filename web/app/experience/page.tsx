@@ -2,19 +2,12 @@ import type { Metadata } from 'next'
 import ItwClient from '../../components/itw/ItwClient'
 
 export const metadata: Metadata = {
-  title: 'In Their World — Interactive Neurodiversity & Learning Simulations | Manas Learning',
+  title: 'In Their World: Dyslexia — Interactive Reading Simulation | Manas Learning',
   description:
-    'Step into their world for a few minutes. Interactive first-person simulations and illustrated storybooks exploring sensory processing (Autism), attentional regulation (ADHD), phonological decoding (Dyslexia), speech pacing (AAC), dyscalculia, dysgraphia, and inclusive classroom support.',
+    'Step into a dyslexic reader’s world for a few minutes. Interactive letter scramble, mirror confusion, visual crowding, and evidence-based classroom accommodations by Manas Learning.',
   keywords: [
-    'neurodiversity simulations',
-    'autism sensory experience',
-    'ADHD focus simulator',
+    'dyslexia simulation',
     'dyslexia reading decoding',
-    'speech delay AAC simulator',
-    'dyscalculia math manipulatives',
-    'dysgraphia motor fatigue',
-    'auditory processing disorder',
-    'Down syndrome school inclusion',
     'inclusive education India',
     'special education Chennai',
     'Manas Learning In Their World',
@@ -24,7 +17,7 @@ export const metadata: Metadata = {
     title: 'In Their World — Experience What They Feel | Manas Learning',
     description:
       'First-person interactive simulations and illustrated storybooks of autism, ADHD, dyslexia, and speech differences. Evidence-grounded, empathetic and paired with practical accommodations.',
-    url: 'https://web-vert-nu-vcsh56lv8l.vercel.app/experience',
+    url: 'https://www.manaslearning.com/experience',
     siteName: 'Manas Learning',
     images: [
       {

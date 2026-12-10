@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
 import type {Metadata} from 'next'
-import Script from 'next/script'
 import {Poppins, Patrick_Hand} from 'next/font/google'
 import './globals.css'
 import {Year} from './Year'
@@ -65,7 +64,7 @@ const BASE = 'https://www.manaslearning.com'
 const LIVE = BASE
 const NAV: [string, string][] = [
   ['Home', '/'], ['About Us', '/#about'], ['Services', '/#services'], ['Experience', '/experience'],
-  ['Assessments', '/assessments'], ['Gamified Quests', '/gamified-assessments'], ['Blogs', LIVE + '/blogs'], ['Videos', LIVE + '/videos'], ['Book a Consultation', '/consult'], ['Contact Us', '/#contact'],
+  ['Assessments', '/assessments'], ['Blogs', LIVE + '/blogs'], ['Videos', LIVE + '/videos'], ['Contact Us', '/#contact'],
 ]
 const SOCIAL = [
   {label: 'LinkedIn', Icon: FaLinkedinIn, href: 'https://www.linkedin.com/company/manaslearning/', bg: 'bg-[#0a66c2] hover:bg-[#084e96]'},
@@ -118,14 +117,14 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
               <div className="flex gap-16 md:gap-24">
                 <nav aria-label="Footer navigation">
                   <ul className="space-y-3 text-xl text-black">
-                    {[['Assessments', '/assessments'], ['Gamified Quests', '/gamified-assessments'], ['Know More', LIVE + '/conditions'], ['About', '/#about'], ['Services', '/#services'], ['Experience', '/experience'], ['Blogs', LIVE + '/blogs'], ['Videos', LIVE + '/videos'], ['Locate Centres', 'https://www.google.com/maps/search/?api=1&query=Olympia+Opaline+Navalur+Chennai']].map(([l, h]) => (
+                    {[['Assessments', '/assessments'], ['Know More', LIVE + '/conditions'], ['About', '/#about'], ['Services', '/#services'], ['Experience', '/experience'], ['Blogs', LIVE + '/blogs'], ['Videos', LIVE + '/videos'], ['Locate Centres', 'https://www.google.com/maps/search/?api=1&query=Olympia+Opaline+Navalur+Chennai']].map(([l, h]) => (
                       <li key={l}><a href={h} className="itw-footer-link hover:text-card-blue transition-colors">{l}</a></li>
                     ))}
                   </ul>
                 </nav>
                 <nav aria-label="Footer consultation">
                   <ul className="space-y-3 text-xl text-black">
-                    {[['Free Consultation', '/consult'], ['Expert Consultation', '/consult'], ['Ask Milo', '/milo'], ['Join Community', 'https://chat.whatsapp.com/IeobE2Zx5HMBft0xQEK7Vh?mode=gi_t']].map(([l, h]) => (
+                    {[['Free Consultation', '/consultation'], ['Expert Consultation', '/consultation'], ['Ask Milo', '/milo'], ['Join Community', 'https://chat.whatsapp.com/IeobE2Zx5HMBft0xQEK7Vh?mode=gi_t']].map(([l, h]) => (
                       <li key={l}><a href={h} className="itw-footer-link hover:text-card-blue transition-colors">{l}</a></li>
                     ))}
                   </ul>
@@ -134,14 +133,13 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
             </div>
             <div className="itw-footer-sub mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-black/70">
               <span>© <Year /> Manas Learning. All rights reserved.</span>
-              {[['Terms of Service', '/terms-of-service'], ['Privacy Policy', '/privacy-policy'], ['Cancellation and Refund Policy', '/cancellation-refund-policy'], ['Booking & Rebooking Policy', '/booking-policy'], ['Delete your account', '/delete-your-account']].map(([l, h]) => (
+              {[['Terms of Service', '/terms-of-service'], ['Privacy Policy', '/privacy-policy'], ['Cancellation and Refund Policy', '/cancellation-refund-policy'], ['Delete your account', '/delete-your-account']].map(([l, h]) => (
                 <a key={l} href={LIVE + h} className="underline hover:text-card-blue transition-colors">{l}</a>
               ))}
             </div>
           </div>
         </footer>
         <MiloWidget />
-        <Script src="/api/i18n/client" strategy="afterInteractive" />
       </body>
     </html>
   )

@@ -3683,7 +3683,7 @@ function advanceActiveDyslexiaPairIndex() {
 function FlowCrumbs({ name, onBack }) {
   return (
     <nav className="itw-crumbs" aria-label="Breadcrumb">
-      <button type="button" className="itw-crumb-link" onClick={onBack}>Experience What They Feel</button>
+      <a href="/" className="itw-crumb-link" onClick={(e) => { if (onBack) { e.preventDefault(); onBack(); } }}>Manas Learning</a>
       <span aria-hidden="true">›</span>
       <span aria-current="page">{name}</span>
     </nav>
@@ -5143,7 +5143,7 @@ function DyslexiaModule({ onBack, onNavigate }) {
             {/* Bottom Actions */}
             <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
               <a
-                href="/consult"
+                href="/consultation"
                 className="itw-dys-btn-primary"
                 style={{ padding: "12px 24px", textDecoration: "none" }}
               >
@@ -5155,27 +5155,18 @@ function DyslexiaModule({ onBack, onNavigate }) {
                 className="itw-dys-btn-secondary"
                 style={{ padding: "12px 24px", textDecoration: "none" }}
               >
-                Take a Free Clinical Screening
+                Take a Clinical Screening
               </a>
-
-              <button
-                type="button"
-                className="itw-dys-btn-secondary"
-                style={{ padding: "12px 24px" }}
-                onClick={() => onNavigate("speech")}
-              >
-                Next Experience: Speech & Language →
-              </button>
             </div>
           </div>
         )}
       </div>
 
-      {/* Return to experiences footer */}
+      {/* Return to Manas Learning footer */}
       <div className="itw-flow-nav itw-flow-nav-center" style={{ marginTop: 30 }}>
-        <button type="button" className="itw-cta itw-cta-line" onClick={onBack}>
-          ← Back to All Experiences
-        </button>
+        <a href="/" className="itw-cta itw-cta-line" style={{ textDecoration: "none" }}>
+          ← Back to Manas Learning
+        </a>
       </div>
     </section>
   );
@@ -9157,22 +9148,9 @@ function DayThroughMyEyesStory({ onBack, onNavigate }) {
 }
 
 export default function InTheirWorld() {
-  const [view, setView] = useState(() => {
-    if (typeof window !== "undefined") {
-      const p = new URLSearchParams(window.location.search);
-      const mod = p.get("module") || window.location.hash.replace("#", "");
-      if (mod && ["autism", "adhd", "dyslexia", "speech", "dyscalculia", "dysgraphia", "auditory", "executive", "downsyndrome", "dayineyes"].includes(mod)) return mod;
-    }
-    return "landing";
-  });
-  const [soundOn, setSoundOn] = useState(() => {
-    if (typeof window !== "undefined") {
-      const p = new URLSearchParams(window.location.search);
-      const mod = p.get("module") || window.location.hash.replace("#", "");
-      if (["autism", "adhd", "auditory"].includes(mod)) return true;
-    }
-    return false;
-  });
+  // Official release serves only the Dyslexia module of In Their World.
+  const [view, setView] = useState("dyslexia");
+  const [soundOn, setSoundOn] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return false;
     const saved = window.localStorage.getItem("itw-dark-mode");
@@ -9226,15 +9204,17 @@ export default function InTheirWorld() {
 
   const goBack = () => {
     audio.stopAll();
-    setView("landing");
+    if (typeof window !== "undefined") {
+      window.location.href = "/";
+    }
   };
-  const navigate = (key) => {
+  const navigate = () => {
     audio.stopAll();
-    setView(key);
+    setView("dyslexia");
   };
 
   const accentTable = darkMode ? ACCENT_HEX_DARK : ACCENT_HEX;
-  const glow = `rgba(${accentTable[view] || accentTable.landing}, .16)`;
+  const glow = `rgba(${accentTable.dyslexia}, .16)`;
   const settings = useMemo(() => ({ soundOn, setSoundOn }), [soundOn, setSoundOn]);
 
   return (
@@ -9244,57 +9224,9 @@ export default function InTheirWorld() {
         <div className="itw-ambient" style={{ "--itw-glow": glow }} aria-hidden="true" />
         <div className="itw-app">
           <SettingsBar soundOn={soundOn} setSoundOn={setSoundOn} darkMode={darkMode} setDarkMode={setDarkMode} />
-          {view === "landing" && <Landing onSelect={setView} />}
-          {view === "autism" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <AutismModule key="autism" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "adhd" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <AdhdModule key="adhd" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "dyslexia" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <DyslexiaModule key="dyslexia" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "speech" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <SpeechModule key="speech" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "dyscalculia" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <DyscalculiaModule key="dyscalculia" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "dysgraphia" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <DysgraphiaModule key="dysgraphia" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "auditory" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <AuditoryProcessingModule key="auditory" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "executive" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <ExecutiveFunctioningModule key="executive" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "downsyndrome" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <DownSyndromeStory key="downsyndrome" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
-          {view === "dayineyes" && (
-            <ModuleErrorBoundary onBack={goBack}>
-              <DayThroughMyEyesStory key="dayineyes" onBack={goBack} onNavigate={navigate} />
-            </ModuleErrorBoundary>
-          )}
+          <ModuleErrorBoundary onBack={goBack}>
+            <DyslexiaModule key="dyslexia" onBack={goBack} onNavigate={navigate} />
+          </ModuleErrorBoundary>
         </div>
       </div>
     </SettingsContext.Provider>

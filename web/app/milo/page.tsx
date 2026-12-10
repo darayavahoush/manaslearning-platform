@@ -17,7 +17,7 @@ export default function MiloPage() {
           </div>
           <p className="text-xs text-white/90">Ask me anything · Here to help</p>
         </div>
-        <a href="/consult" className="ml-auto rounded-full bg-white/20 px-3 py-1 text-sm font-medium hover:bg-white/30 transition">Book a consultation</a>
+        <a href="/consultation" className="ml-auto rounded-full bg-white/20 px-3 py-1 text-sm font-medium hover:bg-white/30 transition">Book a consultation</a>
       </header>
       <div className="min-h-0 flex-1"><MiloChat /></div>
     </main>

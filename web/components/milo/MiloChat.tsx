@@ -5,13 +5,13 @@ import ReactMarkdown from 'react-markdown'
 import MiloAvatar from './MiloAvatar'
 
 const API = process.env.NEXT_PUBLIC_MILO_API || '/api/milo'
-const HUMAN_URL = '/consult'
+const HUMAN_URL = '/consultation'
 
 const STARTERS = [
   'What is stimming?',
   'What is sensory integration?',
   'When should I see a therapist?',
-  'Explore In Their World experiences',
+  'Try Dyslexia: In Their World experience',
 ]
 
 type NavTarget = {
@@ -21,62 +21,20 @@ type NavTarget = {
 }
 
 const NAV_SHORTCUTS: NavTarget[] = [
-  {label: 'In Their World Experiences', url: '/experience', badge: 'Interactive'},
-  {label: 'ADHD: Study Desk', url: '/experience?module=adhd'},
-  {label: 'Autism: Sensory Worlds', url: '/experience?module=autism'},
-  {label: 'Dyslexia: Words on Paper', url: '/experience?module=dyslexia'},
-  {label: 'Speech & Language', url: '/experience?module=speech'},
-  {label: 'Dyscalculia: Do the Math', url: '/experience?module=dyscalculia'},
-  {label: 'Dysgraphia: Write It Down', url: '/experience?module=dysgraphia'},
-  {label: 'Auditory Processing', url: '/experience?module=auditory'},
-  {label: 'Executive Functioning', url: '/experience?module=executive'},
-  {label: 'Book Consultation', url: '/consult', badge: 'Free'},
+  {label: 'Dyslexia: Words on Paper Experience', url: '/experience', badge: 'Interactive'},
+  {label: 'Book Consultation', url: '/consultation', badge: 'Consultation'},
   {label: 'Assessments Hub', url: '/assessments'},
-  {label: 'Gamified ADHD Assessment', url: '/assessments/adhd', badge: 'New'},
-  {label: 'Gamified Autism Profile', url: '/assessments/autism', badge: 'New'},
 ]
 
 function findNavTargets(text: string): NavTarget[] {
   const lower = text.toLowerCase()
   const found: NavTarget[] = []
 
-  if (lower.includes('adhd test') || lower.includes('adhd assessment') || lower.includes('focustrack')) {
-    found.push({label: 'Take FocusTrack ADHD Assessment', url: '/assessments/adhd', badge: 'Gamified'})
-  }
-  if (lower.includes('autism test') || lower.includes('autism assessment') || lower.includes('prism')) {
-    found.push({label: 'Take PRISM Autism Assessment', url: '/assessments/autism', badge: 'Gamified'})
-  }
-  if (lower.includes('adhd') || lower.includes('attention') || lower.includes('focus') || lower.includes('tabs')) {
-    found.push({label: 'Try ADHD Experience', url: '/experience?module=adhd'})
-  }
-  if (lower.includes('autism') || lower.includes('sensory') || lower.includes('stimming') || lower.includes('overload')) {
-    found.push({label: 'Try Autism Sensory World', url: '/experience?module=autism'})
-  }
-  if (lower.includes('dyslexia') || lower.includes('reading') || lower.includes('decoding')) {
-    found.push({label: 'Try Dyslexia Experience', url: '/experience?module=dyslexia'})
-  }
-  if (lower.includes('speech') || lower.includes('stutter') || lower.includes('language') || lower.includes('words')) {
-    found.push({label: 'Try Speech & Language Experience', url: '/experience?module=speech'})
-  }
-  if (lower.includes('dyscalculia') || lower.includes('math') || lower.includes('numbers') || lower.includes('calculation')) {
-    found.push({label: 'Try Dyscalculia Experience', url: '/experience?module=dyscalculia'})
-  }
-  if (lower.includes('dysgraphia') || lower.includes('writing') || lower.includes('handwriting') || lower.includes('pencil')) {
-    found.push({label: 'Try Dysgraphia Experience', url: '/experience?module=dysgraphia'})
-  }
-  if (lower.includes('auditory') || lower.includes('hearing') || lower.includes('listening') || lower.includes('noise')) {
-    found.push({label: 'Try Auditory Processing Experience', url: '/experience?module=auditory'})
-  }
-  if (lower.includes('executive') || lower.includes('planning') || lower.includes('priorit') || lower.includes('organis')) {
-    found.push({label: 'Try Executive Functioning Experience', url: '/experience?module=executive'})
-  }
-  if (lower.includes('experience') || lower.includes('in their world') || lower.includes('explore') || lower.includes('simulation')) {
-    if (!found.some(f => f.url === '/experience')) {
-      found.unshift({label: 'Explore All Experiences', url: '/experience', badge: 'All 8'})
-    }
+  if (lower.includes('dyslexia') || lower.includes('reading') || lower.includes('decoding') || lower.includes('experience') || lower.includes('in their world') || lower.includes('explore') || lower.includes('simulation')) {
+    found.push({label: 'Try Dyslexia Experience', url: '/experience', badge: 'Interactive'})
   }
   if (lower.includes('consult') || lower.includes('therapist') || lower.includes('doctor') || lower.includes('counsel') || lower.includes('appointment')) {
-    found.push({label: 'Book a Free Consultation', url: '/consult', badge: 'Direct'})
+    found.push({label: 'Book a Consultation', url: '/consultation', badge: 'Direct'})
   }
   if (lower.includes('assess') || lower.includes('screening') || lower.includes('test') || lower.includes('diagnos')) {
     found.push({label: 'View Available Assessments', url: '/assessments'})
@@ -104,8 +62,8 @@ function polishMiloReply(text: string): string {
 const FAST_ANSWERS = [
   {
     match: /therapist|when should i see a therapist|when to see a therapist|consult a therapist|specialist/i,
-    reply: "It's a wonderful idea to consult a specialist or therapist whenever you notice persistent challenges that affect your child's daily comfort, communication, or learning. Common times to seek guidance include delays in speech milestones, intense reactions to sounds or textures, difficulty with motor skills or handwriting, or frequent emotional overwhelm during everyday routines. Early guidance is gentle, playful, and gives your child tools to thrive. You can always book a free consultation with our team right here on the site!",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Clinical guidance on milestones and therapy', doc_url: '/consult'}]
+    reply: "It's a wonderful idea to consult a specialist or therapist whenever you notice persistent challenges that affect your child's daily comfort, communication, or learning. Common times to seek guidance include delays in speech milestones, intense reactions to sounds or textures, difficulty with motor skills or handwriting, or frequent emotional overwhelm during everyday routines. Early guidance is gentle, playful, and gives your child tools to thrive. You can always book a consultation with our team right here on the site!",
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Clinical guidance on milestones and therapy', doc_url: '/consultation'}]
   },
   {
     match: /phonics jungle|phonics app/i,
@@ -115,27 +73,27 @@ const FAST_ANSWERS = [
   {
     match: /what is stimming|stimming/i,
     reply: "Stimming—short for self-stimulatory behavior—refers to repetitive movements, sounds, or actions like hand-flapping, rocking, humming, repeating phrases, or spinning objects. Children use stimming to regulate their sensory systems, calm big emotions, express excitement, or focus their attention. Stimming is a natural and helpful coping mechanism; unless a behavior causes physical harm or distress, it should be respected and supported rather than suppressed.",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Stimming and sensory regulation', doc_url: '/consult'}]
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Stimming and sensory regulation', doc_url: '/consultation'}]
   },
   {
     match: /sensory integration|sensory processing/i,
     reply: "Sensory integration is how the brain receives, organizes, and responds to signals from all our senses—including sight, sound, touch, taste, smell, movement (vestibular), and body position (proprioception). For many neurodiverse children, sensory input can feel magnified or muted. Sensory integration support helps children feel safe and regulated in their bodies through tailored sensory activities, calming spaces, and practical accommodations.",
-    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Sensory integration and regulation', doc_url: '/consult'}]
+    sources: [{source: 'Manas Learning Clinical Guidance', section: '', snippet: 'Sensory integration and regulation', doc_url: '/consultation'}]
   },
   {
-    match: /in their world|experience|simulations?/i,
-    reply: "In Their World is our interactive simulation suite at /experience designed to build genuine empathy for what neurodiverse children navigate every day. It features 8 hands-on modules (Autism, ADHD, Dyslexia, Speech & Language, Dyscalculia, Dysgraphia, Auditory Processing, and Executive Functioning) plus 2 illustrated storybooks ('A Day Through My Eyes' and 'Aarav's Day'). You can try them out anytime!",
-    sources: [{source: 'Manas Learning In Their World', section: '', snippet: 'Interactive simulation suite', doc_url: '/experience'}]
+    match: /in their world|experience|simulations?|dyslexia/i,
+    reply: "In Their World: Dyslexia at /experience lets parents and educators experience the real-time cognitive overhead of letter scramble, mirror confusion (b/d, p/q), visual crowding, and reading fatigue, along with evidence-based accommodations and dyslexic strengths.",
+    sources: [{source: 'Manas Learning In Their World (Dyslexia)', section: '', snippet: 'Interactive Dyslexia simulation', doc_url: '/experience'}]
   },
   {
     match: /founder|manasi|valluri|who started|who created|who runs/i,
-    reply: "Manas Learning was founded by Manasi Valluri, a passionate pediatric developmental specialist and special educator with over 15+ years of clinical and educational experience. Based in Chennai, India, she established Manas Learning to provide holistic, empathetic, and evidence-based support spanning speech, sensory integration, dyslexia, ADHD, and personalized learning plans. You can book an expert consultation directly with her via our Book a Consultation page (/consult)!",
-    sources: [{source: 'Manas Learning Founder Bio', section: '', snippet: 'Manasi Valluri, Founder & Director', doc_url: '/consult'}]
+    reply: "Manas Learning was founded by Manasi Valluri, a passionate pediatric developmental specialist and special educator with over 15+ years of clinical and educational experience. Based in Chennai, India, she established Manas Learning to provide holistic, empathetic, and evidence-based support spanning speech, sensory integration, dyslexia, ADHD, and personalized learning plans. You can book a consultation directly via our Consultation page (/consultation)!",
+    sources: [{source: 'Manas Learning Founder Bio', section: '', snippet: 'Manasi Valluri, Founder & Director', doc_url: '/consultation'}]
   },
   {
     match: /what is manas learning|services|where is your centre|where are you located|chennai/i,
     reply: "Manas Learning is an inclusive pediatric child development and learning centre based in Chennai, India. We partner with families and schools to provide Speech & Language therapy, Remedial Education (Dyslexia, Dyscalculia, Dysgraphia), Sensory Integration (Autism, ADHD), School Readiness/IEP guidance, and Parent Coaching. We also offer online consultations globally and create assistive tools like Vaaksudhi and Vaakify.",
-    sources: [{source: 'Manas Learning Overview', section: '', snippet: 'About Manas Learning Centre', doc_url: '/consult'}]
+    sources: [{source: 'Manas Learning Overview', section: '', snippet: 'About Manas Learning Centre', doc_url: '/consultation'}]
   },
   {
     match: /vaaksudhi|vaaksiddhi|vaksudhi|breathing app/i,
@@ -149,22 +107,12 @@ const FAST_ANSWERS = [
   },
   {
     match: /how do i book|book a consultation|appointment|pricing|cost/i,
-    reply: "You can easily book a consultation through our Book a Consultation page (/consult)! We offer a Free Discovery Consultation to discuss your initial questions, and comprehensive 1-on-1 Expert Consultations directly with our founder Manasi Valluri and senior specialists.",
-    sources: [{source: 'Manas Learning Consultations', section: '', snippet: 'Consultation booking options', doc_url: '/consult'}]
-  },
-  {
-    match: /adhd assessment|adhd test|focustrack/i,
-    reply: "Manas FocusTrack is a play-based attention quest for children (a spotting game, a steering game, a sequence-memory game and a patience game) at /assessments/adhd. It gives parents a plain-language summary of counts and reaction speeds from one session. It is not a diagnosis and does not compare your child with other children. If you have concerns, please talk to a paediatrician or qualified clinician, or book a consultation at /consult.",
-    sources: [{source: 'Manas Clinical Assessments', section: '', snippet: 'Manas FocusTrack ADHD Battery', doc_url: '/assessments/adhd'}]
-  },
-  {
-    match: /autism assessment|autism test|prism/i,
-    reply: "Manas PRISM is a play-based social and sensory quest for children (a gaze-following game, a feelings-matching game, a comfort sanctuary and a sorting game) at /assessments/autism. It gives parents a plain-language summary of what their child chose and how quickly. It is not a diagnosis. If you have concerns, please talk to a paediatrician or qualified clinician, or book a consultation at /consult.",
-    sources: [{source: 'Manas Clinical Assessments', section: '', snippet: 'Manas PRISM Autism Profile', doc_url: '/assessments/autism'}]
+    reply: "You can easily book a consultation through our Consultation page (/consultation), offering Free Discovery Consultations as well as 1-on-1 Expert Consultations with our founder Manasi Valluri and senior specialists.",
+    sources: [{source: 'Manas Learning Consultations', section: '', snippet: 'Consultation booking options', doc_url: '/consultation'}]
   },
   {
     match: /assessments?|tests?|screeners?/i,
-    reply: "You can find our play-based activities at /assessments: Manas FocusTrack (attention) and Manas PRISM (social and sensory comfort), plus screeners for reading, math, handwriting, speech and sensory processing. These are screening-style activities, not diagnoses. For concerns about your child, a consultation at /consult is the best next step.",
+    reply: "You can explore our developmental assessments and screeners at /assessments, and book a consultation at /consultation to discuss any concerns about your child.",
     sources: [{source: 'Manas Clinical Assessments', section: '', snippet: 'Assessments Hub', doc_url: '/assessments'}]
   }
 ]

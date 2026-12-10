@@ -2,31 +2,24 @@ import {NextRequest, NextResponse} from 'next/server'
 import {MILO_SNIPPET} from './lib/milo-snippet'
 import {SITE_PATCH} from './lib/site-patch'
 
-// One project, one domain: the live manaslearning.com is reverse-proxied for every path this app does not own,
-// with Milo injected and every booking link pointed at our /consult page.
+// Official release mode: reverse-proxies www.manaslearning.com for every path except:
+// 1) Milo chatbot (/milo, /api/milo, widget injected on live pages)
+// 2) Vaaksudhi & Vaakify cards below Phonics Jungle (/decor/apps-patch.js)
+// 3) Dyslexia-only In Their World (/experience, redirected from /experience-what-they-feel)
 const LIVE = process.env.LIVE_ORIGIN || 'https://www.manaslearning.com'
 
-// Paths served by this Next app itself. Everything else comes from the live site.
+// Paths served by this Next app itself. Everything else comes directly from www.manaslearning.com.
 const OWN = [
-  '/consult', '/milo', '/experience', '/confirm', '/team', '/my', '/pay', '/booking-policy',
-  '/gamified-assessments',
-  '/api/i18n', '/api/types', '/api/availability', '/api/slots', '/api/book', '/api/confirm', '/api/team', '/api/milo', '/api/auth', '/api/my', '/api/pay', '/api/cron', '/api/assessments', '/api/iep',
-  '/web-static', '/logo.png', '/decor', '/quests', '/sounds', '/favicon.ico', '/_next/static/immutable',
+  '/milo', '/experience',
+  '/api/milo',
+  '/web-static', '/logo.png', '/decor', '/favicon.ico', '/_next/static/immutable',
   '/_next/webpack-hmr', '/__nextjs',
 ]
 const owns = (p: string) => {
-  // /assessments is NOT owned so it proxies directly to the live site's original assessments catalog
-  if (p === '/assessments' || p === '/assessments/') return false
-  if (p.startsWith('/assessments/')) return true
-  if (p.startsWith('/gamified-assessments')) return true
-  if (p.startsWith('/quests/') || p === '/quests') return true
   if (OWN.some((o) => p === o || p.startsWith(o + '/'))) return true
-  // Static media video files stored in public/videos
-  if (p.startsWith('/videos/') && /\.(mp4|webm|ogg|mov)$/i.test(p)) return true
   return false
 }
 
-const BOOKING = /https:(?:\\?\/){2}(?:calendly\.com\/manasivalluri\/expert-consultation|calendar\.app\.google\/Exsr5Uj7nEH67iKC6)[^"'\\<\s)]*/g
 const SKIP_REQ = ['host', 'connection', 'content-length', 'accept-encoding', 'origin', 'referer']
 const SKIP_RES = ['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'content-security-policy', 'strict-transport-security', 'set-cookie']
 
@@ -51,7 +44,7 @@ export async function proxy(req: NextRequest) {
     const out = new Headers()
     r.headers.forEach((v, k) => {
       if (SKIP_RES.includes(k)) return
-      if (k === 'location') v = v.replace(LIVE, `${protocol}//${host}`).replace(BOOKING, '/consult')
+      if (k === 'location') v = v.replace(LIVE, `${protocol}//${host}`)
       out.set(k, v)
     })
     const cookies = (r.headers as Headers & {getSetCookie?: () => string[]}).getSetCookie?.() ?? []
@@ -63,17 +56,15 @@ export async function proxy(req: NextRequest) {
       if (type.includes('text/html')) {
         const FONT_PRELOAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">'
         if (b.includes('</head>')) b = b.replace('</head>', () => FONT_PRELOAD + '</head>')
-        const inj = SITE_PATCH + (MILO_SNIPPET || '') + '<script src="/decor/apps-patch.js?v=16" defer></script><script src="/api/i18n/client" defer></script>'
+        const inj = SITE_PATCH + (MILO_SNIPPET || '') + '<script src="/decor/apps-patch.js?v=16" defer></script>'
         b = b.includes('</body>') ? b.replace('</body>', () => inj + '</body>') : b + inj
       }
-      b = b.replace(BOOKING, '/consult')
       b = b.replace(/(["'(])\/experience-what-they-feel(?![\w-])/g, '$1/experience')
       return new Response(b, {status: r.status, headers: out})
     }
     return new Response(r.body, {status: r.status, headers: out})
   } catch {
-    // live site unreachable: fall back to this app's own page for "/", otherwise a clear error
-    return pathname === '/' ? NextResponse.next() : new Response('Could not reach manaslearning.com', {status: 502})
+    return new Response('Could not reach manaslearning.com', {status: 502})
   }
 }
 

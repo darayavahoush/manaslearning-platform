@@ -138,6 +138,7 @@ export default function TeamPortal() {
   // Data & Workspace
   const [data, setData] = useState<{ staff: Staff[]; types: ConsultType[]; bookings: Booking[] } | null>(null)
   const [activeStaffId, setActiveStaffId] = useState<string>('all')
+  const [activeCenter, setActiveCenter] = useState<string>('all')
   const [activeTab, setActiveTab] = useState<'availability' | 'calendar' | 'leaves' | 'quick-book' | 'admin-members'>('availability')
 
   // Calendar navigation
@@ -803,11 +804,11 @@ export default function TeamPortal() {
                   {currentUser.name}
                 </span>
                 {currentUser.isAdmin ? (
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
                     Administrator
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
+                  <span className="flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-pulse" />
                     Live on /consult
                   </span>
@@ -818,6 +819,15 @@ export default function TeamPortal() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <a
+              href="/team/iep-planner"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-300 bg-teal-50 px-3.5 py-1.5 text-xs font-bold text-teal-800 hover:bg-teal-100 transition shadow-xs"
+              title="Launch Clinical IEP & 60-Minute Session Planner"
+            >
+              <span>⚡</span>
+              <span>IEP & 60-Min Planner</span>
+            </a>
+
             <a
               href="/consult"
               target="_blank"
@@ -930,24 +940,40 @@ export default function TeamPortal() {
             )}
           </div>
 
-          {/* Admin Switch View Pill */}
-          {currentUser.isAdmin && (
-            <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="text-gray-400">View As:</span>
+          {/* Regional Center Switcher & Admin Switch View Pill */}
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <div className="flex items-center gap-1.5">
+              <span className="text-gray-400">Center:</span>
               <select
-                value={activeStaffId}
-                onChange={(e) => setActiveStaffId(e.target.value)}
-                className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-bold text-gray-800"
+                value={activeCenter}
+                onChange={(e) => setActiveCenter(e.target.value)}
+                className="rounded-lg border border-teal-300 bg-teal-50/80 px-2.5 py-1 text-xs font-bold text-teal-900 focus:outline-none focus:ring-1 focus:ring-teal-500"
               >
-                <option value="all">All Specialists (Overview)</option>
-                {allStaff.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
+                <option value="all">All Hubs (Chennai &amp; BLR)</option>
+                <option value="chennai">📍 Chennai Centre</option>
+                <option value="blr">📍 Bangalore (BLR) Centre</option>
+                <option value="online">🌐 Online Telepractice</option>
               </select>
             </div>
-          )}
+
+            {currentUser.isAdmin && (
+              <div className="flex items-center gap-1.5">
+                <span className="text-gray-400">View As:</span>
+                <select
+                  value={activeStaffId}
+                  onChange={(e) => setActiveStaffId(e.target.value)}
+                  className="rounded-lg border border-gray-300 bg-white px-2.5 py-1 text-xs font-bold text-gray-800 focus:outline-none focus:ring-1 focus:ring-primary"
+                >
+                  <option value="all">All Specialists (Overview)</option>
+                  {allStaff.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* ------------------------------------------------------------- */}
@@ -1011,7 +1037,7 @@ export default function TeamPortal() {
                         />
                         <span className="font-patrick text-lg font-bold text-gray-800 w-28">{dayFull}</span>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                             isWorking ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-600'
                           }`}
                         >
@@ -1121,7 +1147,7 @@ export default function TeamPortal() {
                         }`}
                       >
                         <span>{s.split(' ')[0]} {s.split(' ')[1]}</span>
-                        <span className="text-[10px] uppercase tracking-wider">
+                        <span className="text-xs uppercase tracking-wider">
                           {isReserved ? 'Reserved' : 'Available'}
                         </span>
                       </div>
@@ -1130,7 +1156,7 @@ export default function TeamPortal() {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400">
+              <div className="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-400">
                 Formula: Shift start to end, 45 min consult + 15 min buffer.
               </div>
             </div>
@@ -1196,7 +1222,7 @@ export default function TeamPortal() {
 
                     <div className="space-y-2 flex-1">
                       {dayBookings.length === 0 ? (
-                        <div className="text-center py-8 text-[11px] text-gray-400">No bookings</div>
+                        <div className="text-center py-8 text-xs text-gray-400">No bookings</div>
                       ) : (
                         dayBookings.map((b) => (
                           <div
@@ -1206,8 +1232,8 @@ export default function TeamPortal() {
                           >
                             <div className="font-bold text-blue-900">{hmTime(b.startAt)} - {hmTime(b.endAt)}</div>
                             <div className="font-semibold text-gray-800 truncate">{b.childName} ({b.childAge || 'child'})</div>
-                            <div className="text-[11px] text-gray-500 truncate">{b.concern}</div>
-                            <span className="mt-1 inline-block rounded-md bg-blue-200/60 px-1.5 py-0.5 text-[9px] font-bold uppercase text-blue-900">
+                            <div className="text-xs text-gray-500 truncate">{b.concern}</div>
+                            <span className="mt-1 inline-block rounded-md bg-blue-200/60 px-1.5 py-0.5 text-xs font-bold uppercase text-blue-900">
                               {b.status}
                             </span>
                           </div>
@@ -1302,7 +1328,7 @@ export default function TeamPortal() {
                           <div className="text-xs font-bold text-gray-800">
                             {labelDate(l.from)} — {labelDate(l.to)}
                           </div>
-                          <div className="text-[11px] text-gray-500">All consult slots blocked</div>
+                          <div className="text-xs text-gray-500">All consult slots blocked</div>
                         </div>
                       </div>
 
@@ -1647,7 +1673,7 @@ export default function TeamPortal() {
                       <button
                         type="button"
                         onClick={() => handleToggleActive(member)}
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${
                           member.active ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'
                         }`}
                       >
@@ -1674,7 +1700,7 @@ export default function TeamPortal() {
                       {member.consultTypeIds?.map((tid) => (
                         <span
                           key={tid}
-                          className="rounded-md bg-cream-dark px-2 py-0.5 text-[10px] font-bold text-text-brown"
+                          className="rounded-md bg-cream-dark px-2 py-0.5 text-xs font-bold text-text-brown"
                         >
                           {tid === 'free-counselling' ? 'Free Counselling' : tid === 'expert-consultation' ? 'Expert Consult' : 'IEP'}
                         </span>

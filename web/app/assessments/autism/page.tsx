@@ -14,6 +14,7 @@ import Link from 'next/link'
 import KeeperFeedback from '../../../components/assessments/KeeperFeedback'
 import EndReport from '../../../components/assessments/report/EndReport'
 import CognitiveDossierView from '../../../components/assessments/report/CognitiveDossierView'
+import ManasReportFormat from '../../../components/assessments/report/ManasReportFormat'
 import {useAttentionCamera} from '../../../components/assessments/camera/useAttentionCamera'
 import CameraConsent, {CameraBadge} from '../../../components/assessments/camera/CameraConsent'
 import LookingGame from '../../../components/assessments/camera/LookingGame'
@@ -443,7 +444,7 @@ function LanternProgressTrail({stage}: {stage: string}) {
                   <span className="text-xs font-bold">{i + 1}</span>
                 )}
               </div>
-              <span className={`text-[11px] font-bold mt-1.5 flex items-center gap-1 ${isCurrent ? 'text-teal-900 font-extrabold' : 'text-slate-600'}`}>
+              <span className={`text-xs font-bold mt-1.5 flex items-center gap-1 ${isCurrent ? 'text-teal-900 font-extrabold' : 'text-slate-600'}`}>
                 <span>{st.icon}</span>
                 <span>{st.label}</span>
               </span>
@@ -1245,8 +1246,8 @@ function __McInner() {
             >
               <div className="absolute inset-0 rounded-[30px] bg-gradient-to-b from-[#1C2C22]/90 via-[#16251C]/95 to-[#0E1A13]/95 border-2 border-emerald-400/40 shadow-2xl backdrop-blur-md group-hover:border-amber-300/80 group-hover:bg-[#203628]/95 group-hover:shadow-[0_0_30px_rgba(251,191,36,0.35)] transition-all">
                 <div className="absolute inset-x-3 top-0 h-2 rounded-t-[20px] bg-emerald-400/25 blur-[1px]" />
-                <span className="absolute top-1.5 left-2.5 text-[11px] opacity-75 pointer-events-none">🌿</span>
-                <span className="absolute top-1.5 right-2.5 text-[10px] opacity-75 pointer-events-none">✨</span>
+                <span className="absolute top-1.5 left-2.5 text-xs opacity-75 pointer-events-none">🌿</span>
+                <span className="absolute top-1.5 right-2.5 text-xs opacity-75 pointer-events-none">✨</span>
               </div>
               <div className="relative z-10 w-full h-[76%] flex items-center justify-center p-1">
                 <ForestSpriteFaceSvg emotion={o} className="h-full w-full max-h-24 max-w-24 drop-shadow-md" />
@@ -1314,7 +1315,7 @@ function __McInner() {
                 height={44}
               />
               <div className="text-left">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-300 block">
                   Aria
                 </span>
                 <p className="text-xs sm:text-sm font-bold text-teal-100 leading-tight">
@@ -1791,7 +1792,7 @@ function __McInner() {
                     <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 top-0 h-[82%] z-20 flex flex-col items-center justify-center">
                       <div className="w-16 h-full rounded-2xl bg-gradient-to-b from-[#C49A6C] via-[#B28757] to-[#8C6237] border-2 border-[#EAD7B8] shadow-2xl flex flex-col items-center justify-between py-2 px-1 opacity-95">
                         <span className="text-xs">🏛️</span>
-                        <span className="text-[10px] font-bold text-amber-100 tracking-wider uppercase text-center leading-tight">Palace Pillar</span>
+                        <span className="text-xs font-bold text-amber-100 tracking-wider uppercase text-center leading-tight">Palace Pillar</span>
                         <span className="text-xs">🌿</span>
                       </div>
                     </div>
@@ -2159,7 +2160,7 @@ function __McInner() {
                       className="h-11 w-11 rounded-xl object-cover border border-teal-300/40 shrink-0"
                     />
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-teal-300 block">
                         Aria Guide
                       </span>
                       <p className="font-patrick text-lg sm:text-xl text-amber-100 font-bold leading-tight" aria-live="polite">
@@ -2274,7 +2275,7 @@ function __McInner() {
                         onChange={(e) => { setSensoryLight(Number(e.target.value)); bumpAdjust('light') }}
                         className="w-full accent-amber-400 cursor-pointer"
                       />
-                      <span className="block mt-2 text-[11px] font-semibold text-teal-100/80">
+                      <span className="block mt-2 text-xs font-semibold text-teal-100/80">
                         {(sensoryLight ?? 5) <= 3
                           ? '🕯️ Soft Glow'
                           : (sensoryLight ?? 5) <= 7
@@ -2301,7 +2302,7 @@ function __McInner() {
                         onChange={(e) => { setSensorySound(Number(e.target.value)); bumpAdjust('sound') }}
                         className="w-full accent-teal-400 cursor-pointer"
                       />
-                      <span className="block mt-2 text-[11px] font-semibold text-teal-100/80">
+                      <span className="block mt-2 text-xs font-semibold text-teal-100/80">
                         {(sensorySound ?? 5) <= 3
                           ? '💧 Whisper Drizzle'
                           : (sensorySound ?? 5) <= 7
@@ -2328,7 +2329,7 @@ function __McInner() {
                         onChange={(e) => { setSensoryTouch(Number(e.target.value)); bumpAdjust('texture') }}
                         className="w-full accent-emerald-400 cursor-pointer"
                       />
-                      <span className="block mt-2 text-[11px] font-semibold text-teal-100/80">
+                      <span className="block mt-2 text-xs font-semibold text-teal-100/80">
                         {(sensoryTouch ?? 5) <= 4
                           ? '🪶 Light Feather'
                           : (sensoryTouch ?? 5) <= 7
@@ -2453,7 +2454,7 @@ function __McInner() {
                 >
                   <span className="text-3xl">🎨</span>
                   <span className="text-lg font-bold">COLORS</span>
-                  <span className="text-[11px] font-semibold text-rose-300">🔴 Red & 🔵 Blue</span>
+                  <span className="text-xs font-semibold text-rose-300">🔴 Red & 🔵 Blue</span>
                 </button>
                 <button
                   type="button"
@@ -2462,7 +2463,7 @@ function __McInner() {
                 >
                   <span className="text-3xl">🔷</span>
                   <span className="text-lg font-bold">SHAPES</span>
-                  <span className="text-[11px] font-semibold text-sky-300">⭐ Stars & ⭕ Circles</span>
+                  <span className="text-xs font-semibold text-sky-300">⭐ Stars & ⭕ Circles</span>
                 </button>
               </div>
             </div>
@@ -2547,7 +2548,7 @@ function __McInner() {
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🌸</span>
                   <div className="text-left">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 block">
+                    <span className="text-xs font-bold uppercase tracking-wider text-teal-300 block">
                       Social Thinking & Perspective
                     </span>
                     <span className="font-patrick text-xl sm:text-2xl font-bold text-amber-200">
@@ -2664,9 +2665,9 @@ function __McInner() {
                         <LeafGlyphSvg className="w-5 h-5" />
                       </div>
                       <div>
-                        <strong className="text-xs font-bold text-[#0F172A] block">{badge.name}</strong>
-                        <span className="text-[11px] text-[#64748B] leading-tight block mt-0.5">{badge.desc}</span>
-                        <span className="text-[10px] font-bold text-teal-700 block mt-1">{badge.rank}</span>
+                        <strong className="text-sm font-bold text-[#0F172A] block">{badge.name}</strong>
+                        <span className="text-xs sm:text-sm text-[#64748B] leading-snug block mt-0.5">{badge.desc}</span>
+                        <span className="text-xs font-bold text-teal-700 block mt-1">{badge.rank}</span>
                       </div>
                     </div>
                   ))}
@@ -2676,13 +2677,13 @@ function __McInner() {
                   <button
                     type="button"
                     onClick={() => setShowClinicalDossier(!showClinicalDossier)}
-                    className="rounded-full bg-gradient-to-r from-slate-900 to-slate-800 text-white px-8 py-3 text-xs font-bold shadow-md hover:bg-slate-700 transition-all"
+                    className="rounded-full bg-gradient-to-r from-slate-900 to-slate-800 text-white px-8 py-3 text-sm font-bold shadow-md hover:bg-slate-700 transition-all cursor-pointer"
                   >
-                    {showClinicalDossier ? 'Hide grown-up summary' : 'View grown-up summary →'}
+                    {showClinicalDossier ? 'Hide detailed clinical dossier' : 'View detailed clinical dossier →'}
                   </button>
                   <Link
                     href="/consult"
-                    className="rounded-full bg-gradient-to-r from-[#05B076] to-[#049A68] text-white px-8 py-3 text-xs font-bold shadow-md hover:scale-105 transition-all"
+                    className="rounded-full bg-gradient-to-r from-[#05B076] to-[#049A68] text-white px-8 py-3 text-sm font-bold shadow-md hover:scale-105 transition-all"
                   >
                     Schedule Specialist Review →
                   </Link>
@@ -2699,6 +2700,17 @@ function __McInner() {
             {agentResult && showClinicalDossier && (() => { const a: any = agentResult; return (
               <div className="mb-4 flex flex-wrap items-center justify-center gap-3"><ClinicianReportButton quest="autism" nickname={a.childName} age={a.childAge} generatedOn={a.clinicalReport?.generatedOn} rows={a.clinicalReport?.indices ?? []} clinicianQuestions={a.clinicalReport?.questions ?? []} measures={a.record?.measures} sortingCards={a.record?.sortingCards} gazeRounds={a.record?.gazeRounds} feelingsRounds={a.record?.feelingsRounds} parentCard={a.record?.parentCard} showRounds={a.record?.showRounds} />{a.record && <SessionRecordDownload record={a.record} />}</div>
             ) })()}
+            {/* STANDARDIZED MANAS ASSESSMENT REPORT (PDF & IEP-READY) */}
+            {agentResult?.clinicalReport && (
+              <div className="mb-8">
+                <ManasReportFormat
+                  quest="autism"
+                  childName={(agentResult as {childName: string}).childName || guardianName || 'Explorer'}
+                  childAge={(agentResult as {childAge?: number | null}).childAge ?? guardianAge ?? null}
+                  clinicalReport={agentResult.clinicalReport}
+                />
+              </div>
+            )}
             {/* PERSONALISED REPORT FOR THE PARENT: built from this session, shown only once a clinician has checked the wording */}
             {agentResult && (agentResult as {record?: unknown}).record && (
               <div className="mb-8"><EndReport record={(agentResult as {record: any}).record} name={(agentResult as {childName: string}).childName} /></div>

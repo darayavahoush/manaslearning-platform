@@ -9,6 +9,7 @@ import { usePlayEvents } from "../../../components/assessments/play-events";
 import { AmbientToggle } from "../../../components/assessments/QuestFX";
 import WelcomeWizard, { type Cls } from "../../../components/assessments/WelcomeWizard";
 import CognitiveDossierView from "../../../components/assessments/report/CognitiveDossierView";
+import ManasReportFormat from "../../../components/assessments/report/ManasReportFormat";
 
 // Original quiet sound effects normalized to comfortable quiet listening
 function playAudio(type: 'hit' | 'chime' | 'miss' | 'tap' | 'complete') {
@@ -772,7 +773,16 @@ function McInner() {
           </div>
 
           {clinicalReport ? (
-            <CognitiveDossierView quest="dyslexia" childName={nick.trim() || "Explorer"} clinicalReport={clinicalReport} />
+            <div className="space-y-8">
+              <ManasReportFormat
+                quest="dyslexia"
+                childName={nick.trim() || "Explorer"}
+                childAge={age ? Number(age) : null}
+                clinicalReport={clinicalReport}
+                pointsCollected={ink}
+              />
+              <CognitiveDossierView quest="dyslexia" childName={nick.trim() || "Explorer"} clinicalReport={clinicalReport} />
+            </div>
           ) : reportRecord ? (
             <div className="rounded-3xl border-2 border-indigo-300 bg-white p-6 md:p-10 shadow-2xl">
               <EndReport record={reportRecord} name={nick.trim() || "Explorer"} />

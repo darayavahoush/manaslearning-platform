@@ -39,11 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-/data
-
-# keep the template
-!.env.example
-/data*/
+# local data files (keep clinical knowledge bank tracked)
+/data/db.json
+/data/outbox/
 public/sounds/*
 !public/sounds/teacher_*.mp3
 public/videos/

@@ -124,8 +124,8 @@ export function CameraBadge({status, videoRef, onStop, large = false}: {status: 
     >
       <video ref={videoRef} muted playsInline className={`rounded-xl object-cover ${large ? 'h-36 w-28' : 'h-14 w-11'}`} style={{transform: 'scaleX(-1)'}} />
       <div className="flex flex-col items-start">
-        <span className="flex items-center gap-1 text-[11px] font-bold"><span className="h-2 w-2 rounded-full bg-red-500" />Camera on</span>
-        <button type="button" onClick={onStop} className="text-[11px] underline">Stop camera</button>
+        <span className="flex items-center gap-1 text-xs font-bold"><span className="h-2 w-2 rounded-full bg-red-500" />Camera on</span>
+        <button type="button" onClick={onStop} className="text-xs underline">Stop camera</button>
       </div>
     </div>
   )

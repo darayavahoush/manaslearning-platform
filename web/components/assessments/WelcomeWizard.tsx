@@ -151,18 +151,18 @@ export default function WelcomeWizard(p: Props) {
 
                   {/* Persona Badge */}
                   {cls.badge && (
-                    <span className="absolute top-2.5 left-2.5 rounded-full bg-slate-900/85 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-amber-200 shadow-md border border-amber-300/30">
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-slate-900/85 backdrop-blur-md px-3 py-1 text-xs font-bold text-amber-200 shadow-md border border-amber-300/30">
                       {cls.badge}
                     </span>
                   )}
 
                   {/* Selected Pill */}
                   {on ? (
-                    <span className={`absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase shadow-sm ${T.badge}`}>
+                    <span className={`absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase shadow-sm ${T.badge}`}>
                       <span>★</span> Chosen
                     </span>
                   ) : (
-                    <span className="absolute top-2.5 right-2.5 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute top-2.5 right-2.5 rounded-full bg-black/60 backdrop-blur-sm px-2.5 py-1 text-xs font-bold text-white opacity-0 group-hover:opacity-100 transition-opacity">
                       Tap to Pick
                     </span>
                   )}
@@ -178,7 +178,7 @@ export default function WelcomeWizard(p: Props) {
                       {cls.desc}
                     </p>
                   </div>
-                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                  <div className="mt-3 pt-2 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-slate-500">
                     <span className={`inline-block h-2 w-2 rounded-full ${on ? (p.theme === 'amber' ? 'bg-amber-500' : p.theme === 'indigo' ? 'bg-indigo-600' : 'bg-teal-600') : 'bg-slate-300'}`} />
                     <span>{on ? 'Ready for Adventure!' : 'Tap to Select'}</span>
                   </div>

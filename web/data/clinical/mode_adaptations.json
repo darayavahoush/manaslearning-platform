@@ -1,0 +1,700 @@
+{
+  "online_rules": [
+    {
+      "Category": "Setup",
+      "Rule": "O1",
+      "Title": "Prepare the space",
+      "What to do": "Quiet corner, child seated on a stable chair or floor mat with feet supported, adult beside the child, clutter and toys not in use out of sight, door closed or pets removed."
+    },
+    {
+      "Category": "Setup",
+      "Rule": "O2",
+      "Title": "Camera",
+      "What to do": "Phone or tablet on a stand at the child's eye level, about 1 to 1.5 metres away. Landscape mode. Show the child's face and the table for table tasks, or the child's whole body for movement tasks. Place the parent in view."
+    },
+    {
+      "Category": "Setup",
+      "Rule": "O3",
+      "Title": "Light and sound",
+      "What to do": "Light from the front or side, not behind the child. Test sound before the session. Use speaker, not earphones, for children with hearing devices or sound sensitivity. Mute other devices."
+    },
+    {
+      "Category": "Setup",
+      "Rule": "O4",
+      "Title": "Materials ready",
+      "What to do": "Send the list 24 hours before (from the activity's Online or home version). Use only things already at home. Put materials in a tray or basket within reach of the parent."
+    },
+    {
+      "Category": "Setup",
+      "Rule": "O5",
+      "Title": "Tech backup",
+      "What to do": "Agree a back-up plan: phone call if video fails, a printed home card, and a rescheduling time. Keep a fully charged phone and a charger ready. For low data, use audio plus photos or short videos instead of continuous video."
+    },
+    {
+      "Category": "Structure",
+      "Rule": "O6",
+      "Title": "Default length and shape",
+      "What to do": "45 minutes: parent welcome and set-up 5, movement or sensory 7, block A 10, break 3, block B 10, break 3, caregiver coaching and home card 7. Shorten to 20 to 30 minutes for young children or low attention. Change to match the child, not the clock."
+    },
+    {
+      "Category": "Structure",
+      "Rule": "O7",
+      "Title": "Break every 10 to 12 minutes",
+      "What to do": "Use a movement or heavy-work break by the parent. Keep the screen off during breaks where possible."
+    },
+    {
+      "Category": "Structure",
+      "Rule": "O8",
+      "Title": "Young children",
+      "What to do": "For children under about 3 years, or those who do not look at a screen, coach the parent to play with the child on the floor. The child does not need to watch the screen."
+    },
+    {
+      "Category": "Structure",
+      "Rule": "O9",
+      "Title": "Predictable start and end",
+      "What to do": "Start with the same greeting and picture schedule (A79). End with a calming close (A37) and the home card."
+    },
+    {
+      "Category": "Parent role",
+      "Rule": "O10",
+      "Title": "Parent is the hands",
+      "What to do": "The parent sets up, demonstrates the child's actions, gives physical help and prompts, and records the tally. The therapist leads the plan and coaches, and does not rely on the child following a screen."
+    },
+    {
+      "Category": "Parent role",
+      "Rule": "O11",
+      "Title": "Coaching, not testing",
+      "What to do": "Praise the parent's specific actions. Give one correction at a time. Ask the parent to try, then adjust. Avoid long explanations during the child's task."
+    },
+    {
+      "Category": "Parent role",
+      "Rule": "O12",
+      "Title": "Prompt hierarchy",
+      "What to do": "Teach the parent the prompt levels (full physical, partial physical, model, gestural, verbal, independent) and ask them to use the lowest prompt that works and wait 5 to 10 seconds."
+    },
+    {
+      "Category": "Parent role",
+      "Rule": "O13",
+      "Title": "Hands-on activities",
+      "What to do": "Deep pressure, oromotor massage, blanket wrap and similar activities are done by the parent with coaching, with the child's consent signals in view. Skip them online if the parent is uncomfortable or the child's condition needs a clinician's hands (see tags)."
+    },
+    {
+      "Category": "Screen use",
+      "Rule": "O14",
+      "Title": "Keep the screen useful",
+      "What to do": "Use the screen for coaching, modelling and visuals. Avoid long passive viewing. Turn the screen away or off during movement and break tasks. Limit total screen time for young children."
+    },
+    {
+      "Category": "Screen use",
+      "Rule": "O15",
+      "Title": "Digital materials",
+      "What to do": "Share slides, letters and word cards on screen only when the child needs a visual model; the child still writes, builds and moves with real materials."
+    },
+    {
+      "Category": "Data",
+      "Rule": "O16",
+      "Title": "Simple parent tally",
+      "What to do": "Give the parent one or two things to count per activity (for example 'times the child said stop', 'words read correctly'). The therapist records the rest."
+    },
+    {
+      "Category": "Data",
+      "Rule": "O17",
+      "Title": "Recordings",
+      "What to do": "Record only with signed consent and store videos on the agreed platform. Delete videos once the review is done unless the family agrees otherwise. Do not post or share in groups."
+    },
+    {
+      "Category": "Condition",
+      "Rule": "O18",
+      "Title": "Use the tag rules",
+      "What to do": "Look up the condition rules before every session (for example, no trampoline-type jumping for a child with Down syndrome until medical clearance is recorded; no flashing visuals for a child with epilepsy; face and lighting for lip reading with a hearing loss)."
+    },
+    {
+      "Category": "Condition",
+      "Rule": "O19",
+      "Title": "Sensory and distress",
+      "What to do": "If the child is dysregulated, stop the task, use the regulation routine (A32 or A37), and end early if needed. Note it on the log."
+    },
+    {
+      "Category": "Condition",
+      "Rule": "O20",
+      "Title": "Hands-on assessments",
+      "What to do": "Do not run reflex or feeding assessments online. Use online time for history, function, and coaching."
+    }
+  ],
+  "home_rules": [
+    {
+      "Category": "Materials",
+      "Rule": "H1",
+      "Title": "Household first",
+      "What to do": "Use items found in an Indian household: steel katoris and plates, mugs and buckets, cooking dough, rice and dal, cloth, clothes pegs, newspaper, cushions, chalk, tape. Do not require buying equipment."
+    },
+    {
+      "Category": "Materials",
+      "Rule": "H2",
+      "Title": "Replace, do not improvise unsafe equipment",
+      "What to do": "Do not hang swings from fans or door frames, do not use beds as trampolines, and do not stack unstable furniture. Use the safe substitutes in the substitution table."
+    },
+    {
+      "Category": "Materials",
+      "Rule": "H3",
+      "Title": "Food, allergy and choking",
+      "What to do": "Use food items only with the caregiver's permission and allergy check. Avoid whole nuts, popcorn, hard sweets, whole grapes and similar items for young children. Keep small objects away from children who mouth things."
+    },
+    {
+      "Category": "Space",
+      "Rule": "H4",
+      "Title": "Safe space",
+      "What to do": "Clear floor space, shoes off for movement, away from stairs, balconies, hot kitchens, gas, pressure cookers, cleaning chemicals and medicines. Keep sharp tools and hot items out of reach."
+    },
+    {
+      "Category": "Space",
+      "Rule": "H5",
+      "Title": "Floor seating",
+      "What to do": "Many homes use floor seating. Use a firm mat, a low table or desk, back support and foot support (a stool or a pile of books). Raise paper on a book or board for writing."
+    },
+    {
+      "Category": "Routines",
+      "Rule": "H6",
+      "Title": "Embed in daily routines",
+      "What to do": "Attach each task to a routine the family already has (bath, getting dressed, tiffin packing, cooking, shopping, laundry, mealtime, bedtime). Use the India_Home_Routines table."
+    },
+    {
+      "Category": "Routines",
+      "Rule": "H7",
+      "Title": "Dose",
+      "What to do": "3 tasks a week, 10 to 15 minutes a day in total, 5 to 6 days a week, in short bursts. Quality and consistency count more than long sessions."
+    },
+    {
+      "Category": "Routines",
+      "Rule": "H8",
+      "Title": "Home card",
+      "What to do": "Give a one-page home card with the 3 tasks, steps, the level version, what to count, safety notes, and when to call the therapist. Keep it short and in the family's preferred language."
+    },
+    {
+      "Category": "Caregiver",
+      "Rule": "H9",
+      "Title": "Caregiver load",
+      "What to do": "Ask who can help (mother, father, grandparents, older siblings, a trained helper). Offer a simple version for elders who are not literate in English. Do not add more than the family can sustain."
+    },
+    {
+      "Category": "Caregiver",
+      "Rule": "H10",
+      "Title": "Gentle with feelings",
+      "What to do": "Name what the family is already doing well. Do not make caregivers feel they must do therapy all day. Offer weekly check-ins."
+    },
+    {
+      "Category": "Language",
+      "Rule": "H11",
+      "Title": "Home language",
+      "What to do": "Give prompts in the child's strongest language, and use songs, rhymes, stories and games from the family's culture. Do not ask families to drop their home language."
+    },
+    {
+      "Category": "Language",
+      "Rule": "H12",
+      "Title": "Literacy languages",
+      "What to do": "Teach school-language literacy through the same routines. For multilingual homes, keep targets for language disorder in the child's strongest language and literacy in the school language."
+    },
+    {
+      "Category": "Safety",
+      "Rule": "H13",
+      "Title": "Supervision",
+      "What to do": "An adult is within reach for all movement, oral and messy tasks. Stop for pain, distress, dizziness, nausea, breathing problems or a seizure, and follow the family's action plan."
+    },
+    {
+      "Category": "Safety",
+      "Rule": "H14",
+      "Title": "Know when to call",
+      "What to do": "Give the family clear signs to contact the therapist or a doctor: loss of a skill, a new seizure, choking or coughing on food, injury, or persistent distress."
+    },
+    {
+      "Category": "Review",
+      "Rule": "H15",
+      "Title": "Log and review",
+      "What to do": "A simple weekly log (days done, what went well, what was hard). The therapist reviews it at the weekly check-in and changes the plan."
+    }
+  ],
+  "material_substitutions": [
+    {
+      "Centre equipment or material": "Trampoline",
+      "Online or home substitute": "Jumping on the spot on a firm floor, hopping over a rolled towel, or jumping on floor tape marks",
+      "India-friendly note": "Use a terrace or courtyard with shoes off, or a clear floor",
+      "Safety note": "Do not use a bed or a loose mattress. Clearance first for Down syndrome and epilepsy (see tag T2)."
+    },
+    {
+      "Centre equipment or material": "Sensory swing",
+      "Online or home substitute": "Rocking on a parent's lap, a rocking chair, or a seated sway on a large ball with an adult holding",
+      "India-friendly note": "Seat on a floor mat and sway slowly",
+      "Safety note": "Do not hang swings from ceiling fans, hooks or door frames. Clearance first for epilepsy and cardiac conditions (T1)."
+    },
+    {
+      "Centre equipment or material": "Ball pool",
+      "Online or home substitute": "A big tub or bucket of crumpled newspaper balls, soft balls or dry rice with hidden objects",
+      "India-friendly note": "Newspaper balls cost nothing; steel basin for dry rice or dal",
+      "Safety note": "Small hidden objects are a choking risk for children who mouth things. Check allergies for food items."
+    },
+    {
+      "Centre equipment or material": "Crash pad",
+      "Online or home substitute": "Stack of cushions and folded blankets against a wall, on the floor",
+      "India-friendly note": "Use bed pillows and a folded dhurrie or quilt on the floor",
+      "Safety note": "Keep low, no head-first landings, adult spots. Clearance first for neck or spine concerns (T2)."
+    },
+    {
+      "Centre equipment or material": "Balance beam",
+      "Online or home substitute": "Masking tape, chalk or rope line on the floor, later a wide plank on the floor",
+      "India-friendly note": "Chalk line on a terrace or courtyard",
+      "Safety note": "Keep it on the floor. Clear space and shoes off."
+    },
+    {
+      "Centre equipment or material": "Yoga ball or compression ball",
+      "Online or home substitute": "Firm hugs, rolling a large pillow or soft football over arms and legs, pressing with palms",
+      "India-friendly note": "Use a soft ball from the house",
+      "Safety note": "Child gives consent and can say or show 'stop'. Never on the face or chest (T3)."
+    },
+    {
+      "Centre equipment or material": "Blanket wrap",
+      "Online or home substitute": "A cotton sheet or soft dupatta wrapped loosely, with face and head free",
+      "India-friendly note": "Soft cotton from the household",
+      "Safety note": "Never cover the face. Check breathing and comfort. Stop for distress (T3)."
+    },
+    {
+      "Centre equipment or material": "Weighted lap pad",
+      "Online or home substitute": "A folded towel across the lap, or a light cloth bag of rice",
+      "India-friendly note": "Sew a small cloth bag of rice",
+      "Safety note": "Only short periods with supervision; follow the OT's advice on weight."
+    },
+    {
+      "Centre equipment or material": "Floor and wall sticker paths",
+      "Online or home substitute": "Masking tape, chalk, paper footprints, newspaper sheets, or kolam or rangoli patterns drawn with chalk or flour",
+      "India-friendly note": "Kolam or rangoli dots and lines on the floor give a path and a pre-writing pattern",
+      "Safety note": "Wet floors are slippery; use dry, flat surfaces."
+    },
+    {
+      "Centre equipment or material": "Wall hand trail",
+      "Online or home substitute": "Paper handprints or sticky notes on a wall or door",
+      "India-friendly note": "Use old newspaper cut-outs",
+      "Safety note": "Check the wall is clear and the child can push safely."
+    },
+    {
+      "Centre equipment or material": "Texture bins",
+      "Online or home substitute": "Steel plates or bowls with dry rice, dal, rajma, dough, wet and dry cloth, kitchen sponges, sand from a clean garden",
+      "India-friendly note": "Common kitchen items",
+      "Safety note": "Check allergies. Avoid peanuts. Keep small items from mouthing children (T5, T8)."
+    },
+    {
+      "Centre equipment or material": "Sand or shaving-foam tray",
+      "Online or home substitute": "Flour, rice flour, besan or soap lather in a steel plate or a tray",
+      "India-friendly note": "Rice flour or atta works well for writing",
+      "Safety note": "Supervise mouthing; use gentle soap only."
+    },
+    {
+      "Centre equipment or material": "Mirror",
+      "Online or home substitute": "Hand mirror, dressing table mirror or a bathroom mirror",
+      "India-friendly note": "Use the bathroom mirror during brushing",
+      "Safety note": "Stable and shatter-safe; avoid glass for young children."
+    },
+    {
+      "Centre equipment or material": "Oromotor tools and chewy tube",
+      "Online or home substitute": "Clean cloth or soft toothbrush, safe crunchy food (cucumber sticks, bread crust, khakra)",
+      "India-friendly note": "Use foods the family already uses",
+      "Safety note": "Wash hands. No hard foods for young children. Stop for gagging or coughing; refer for feeding concerns (T4)."
+    },
+    {
+      "Centre equipment or material": "Bubbles, pinwheels, feathers",
+      "Online or home substitute": "Soap water with a straw or wire loop, a paper pinwheel, cotton wool or tissue",
+      "India-friendly note": "Dish soap and steel straw or paper straw",
+      "Safety note": "Do not drink the soap solution. Supervise young children."
+    },
+    {
+      "Centre equipment or material": "Letter tiles and cards",
+      "Online or home substitute": "Paper or cardboard cards, magnetic letters on the fridge, newspaper letter cut-outs",
+      "India-friendly note": "Cut cardboard from boxes",
+      "Safety note": "Keep sizes large for young children."
+    },
+    {
+      "Centre equipment or material": "Number manipulatives",
+      "Online or home substitute": "Dal, beans, buttons, pebbles, bottle caps, steel katoris, ice-cream sticks, bangles, coins",
+      "India-friendly note": "Dal and rice for counting; katoris for sorting",
+      "Safety note": "Small items are a choking risk for young children."
+    },
+    {
+      "Centre equipment or material": "Board games",
+      "Online or home substitute": "Ludo, snakes and ladders, carrom, pallanguzhi (mancala), cards, dumb charades, antakshari",
+      "India-friendly note": "Common family games",
+      "Safety note": "Adapt the rules to the child's level; keep sessions short."
+    },
+    {
+      "Centre equipment or material": "Visual schedule",
+      "Online or home substitute": "Chart paper with printed photos, sticky notes on a door or fridge, or a whiteboard",
+      "India-friendly note": "Use family photos and drawings",
+      "Safety note": "Keep it simple and consistent."
+    },
+    {
+      "Centre equipment or material": "Visual timer",
+      "Online or home substitute": "Phone timer, kitchen timer, sand timer or a drawn clock",
+      "India-friendly note": "Use a kitchen timer",
+      "Safety note": "Show time as a shrinking bar or a sand timer for young children."
+    },
+    {
+      "Centre equipment or material": "Token chart",
+      "Online or home substitute": "Stars or stickers on chart paper",
+      "India-friendly note": "Hand-drawn chart",
+      "Safety note": "Keep rewards small and agreed in advance."
+    },
+    {
+      "Centre equipment or material": "Play kitchen or shop",
+      "Online or home substitute": "Steel katoris, spoons, packaging, a cloth doll, a toy doctor kit",
+      "India-friendly note": "Real kitchen items for pretend play",
+      "Safety note": "No hot or sharp items."
+    },
+    {
+      "Centre equipment or material": "Puppets",
+      "Online or home substitute": "Socks, paper bag puppets, finger puppets drawn on paper",
+      "India-friendly note": "Make with the child",
+      "Safety note": "Remove small decorations that could be swallowed."
+    },
+    {
+      "Centre equipment or material": "Dressing board",
+      "Online or home substitute": "Buttons on an old shirt, a zip jacket on a chair, shoelaces on a shoe box",
+      "India-friendly note": "School uniform and own clothes",
+      "Safety note": "Use real clothing at the right time of day."
+    },
+    {
+      "Centre equipment or material": "Child scissors and craft",
+      "Online or home substitute": "Child-safe scissors, newspaper, old magazines, paper",
+      "India-friendly note": "Newspaper cutting",
+      "Safety note": "Supervise sharp tools (T9)."
+    },
+    {
+      "Centre equipment or material": "Slanted board",
+      "Online or home substitute": "A thick book or file folder under the paper, or a clipboard on a pillow",
+      "India-friendly note": "Hardcover book or a pillow",
+      "Safety note": "Check posture: feet supported, back supported."
+    },
+    {
+      "Centre equipment or material": "Sound beacon (low vision)",
+      "Online or home substitute": "Phone alarm, a bell or wind chime placed at a fixed spot, a rope guide",
+      "India-friendly note": "Steel bell or spoon on a katori",
+      "Safety note": "Keep sounds soft; keep floors clear."
+    },
+    {
+      "Centre equipment or material": "Calendar box (touch cues)",
+      "Online or home substitute": "A shoebox or tiffin box with real object cues (cup, towel, shoe)",
+      "India-friendly note": "Use objects from the home routine",
+      "Safety note": "Keep objects safe and unbreakable."
+    },
+    {
+      "Centre equipment or material": "Ball and bean bags",
+      "Online or home substitute": "Rolled socks, newspaper balls, a soft cricket ball or tennis ball, cloth bags of rice",
+      "India-friendly note": "Use soft balls indoors",
+      "Safety note": "Clear breakable items."
+    },
+    {
+      "Centre equipment or material": "Heavy-work equipment",
+      "Online or home substitute": "Carry a laundry basket, water bottles or a vegetable bag, push a chair with a cushion on the floor, wall push-ups, kneading dough, wringing a wet towel, hanging clothes with pegs",
+      "India-friendly note": "Daily chores give natural heavy work",
+      "Safety note": "Keep loads light and short; no weighted backpacks unless the OT advises."
+    }
+  ],
+  "india_home_routines": [
+    {
+      "Routine": "Waking and getting ready",
+      "When": "Morning",
+      "What to do": "Stretch, wall pushes and jumping on the spot, then wash face and brush teeth with a picture sequence (A76, A49)",
+      "Domains": "SI, GM, ADL, ATT",
+      "Example goal links": "SI-07, ADL-03, ADL-02",
+      "Caution": "Keep the room clear; supervise wet floors."
+    },
+    {
+      "Routine": "Bath with bucket and mug",
+      "When": "Morning or evening",
+      "What to do": "Child fills and pours water with a mug, washes arms and legs, dries with a towel, names body parts",
+      "Domains": "ADL, SI, FM, LEX",
+      "Example goal links": "ADL-02, SI-02, FM-06, LRC-02",
+      "Caution": "Check water temperature; adult within reach; no hot water."
+    },
+    {
+      "Routine": "Dressing and uniform",
+      "When": "Morning",
+      "What to do": "Buttons, zips, belt, socks and shoes with the fastener practice (A50); child tells the order",
+      "Domains": "ADL, FM, MEM, LRC",
+      "Example goal links": "ADL-04, FM-06",
+      "Caution": "Allow extra time; praise effort."
+    },
+    {
+      "Routine": "Packing tiffin and school bag",
+      "When": "Morning or night",
+      "What to do": "Use a picture checklist to pack books, bottle and tiffin; child ticks each item",
+      "Domains": "ATT, MEM, ADL",
+      "Example goal links": "ATT-04, ATT-09, MEM-06",
+      "Caution": "Keep the checklist the same every day."
+    },
+    {
+      "Routine": "Breakfast",
+      "When": "Morning",
+      "What to do": "Practise chewing, sipping from a steel tumbler or cup, and asking for more in words, signs or pictures",
+      "Domains": "OM, ADL, LEX",
+      "Example goal links": "OM-05, ADL-05, LEX-01",
+      "Caution": "Upright seat; watch for coughing or choking."
+    },
+    {
+      "Routine": "School run, bus or auto",
+      "When": "Morning and afternoon",
+      "What to do": "Count vehicles, name colours, notice sounds (A38), talk about places, practise road rules",
+      "Domains": "LRC, LEX, NUM, BEH",
+      "Example goal links": "LRC-09, NUM-01, BEH-02",
+      "Caution": "Child stays seated; no distractions for the driver."
+    },
+    {
+      "Routine": "Kneading dough and rolling chapati",
+      "When": "Cooking time",
+      "What to do": "Squeeze and knead dough, roll small balls, flatten with the palm or a small rolling pin",
+      "Domains": "FM, SI, ATT, LRC",
+      "Example goal links": "FM-02, FM-08, SI-05",
+      "Caution": "Hot stoves and tawa out of reach; wash hands."
+    },
+    {
+      "Routine": "Sorting rice, dal and vegetables",
+      "When": "Cooking time",
+      "What to do": "Pick out small stones or husks, sort dal by size, peel peas, wash vegetables",
+      "Domains": "FM, COG, ATT",
+      "Example goal links": "FM-01, COG-01, ATT-03",
+      "Caution": "Small items are a choking risk for young children; supervise."
+    },
+    {
+      "Routine": "Setting plates and serving",
+      "When": "Mealtime",
+      "What to do": "Place one katori per person, count plates, carry items to the table, pour water",
+      "Domains": "NUM, LRC, ADL, SI",
+      "Example goal links": "NUM-01, LRC-03, ADL-08",
+      "Caution": "Hot dishes only by adults."
+    },
+    {
+      "Routine": "Floor-sitting meals",
+      "When": "Mealtime",
+      "What to do": "Sit with back and foot support, eat with hands or spoon, use words for requests, take conversation turns",
+      "Domains": "ADL, OM, LEX, PRAG",
+      "Example goal links": "ADL-05, LEX-03, PRAG-02",
+      "Caution": "Check posture; no distraction from screens."
+    },
+    {
+      "Routine": "Market and shop visit",
+      "When": "Weekly",
+      "What to do": "Name vegetables, count and weigh, carry a light bag, pay with coins, say please and thank you",
+      "Domains": "LEX, NUM, SI, PRAG",
+      "Example goal links": "LEX-04, NUM-08, PRAG-03",
+      "Caution": "Hold hands near roads; crowd noise may be tiring."
+    },
+    {
+      "Routine": "Sweeping, wiping and watering plants",
+      "When": "Daily chores",
+      "What to do": "Child-sized sweeping, wiping the table, filling a mug and watering plants",
+      "Domains": "SI, GM, ADL, ATT",
+      "Example goal links": "SI-07, GM-07, ADL-08",
+      "Caution": "No chemicals or phenyl; sweep with soft brooms."
+    },
+    {
+      "Routine": "Hanging and folding clothes",
+      "When": "Daily chores",
+      "What to do": "Hand clothes pegs, hang small items, match socks, fold towels, sort by person or colour",
+      "Domains": "FM, COG, MEM, SI",
+      "Example goal links": "FM-01, COG-03, MEM-03",
+      "Caution": "Keep clothes lines low; adult helps with heights."
+    },
+    {
+      "Routine": "Washing small steel items",
+      "When": "Daily chores",
+      "What to do": "Wash plates and katoris with a sponge, rinse and place on the rack",
+      "Domains": "ADL, FM, SI",
+      "Example goal links": "ADL-08, FM-06",
+      "Caution": "Supervise sharp knives; keep floors dry."
+    },
+    {
+      "Routine": "Arranging footwear",
+      "When": "Daily",
+      "What to do": "Pair up shoes and sandals, line them up, name owners",
+      "Domains": "COG, NUM, LEX",
+      "Example goal links": "COG-01, NUM-05",
+      "Caution": "Keep walkways clear."
+    },
+    {
+      "Routine": "Kolam or rangoli",
+      "When": "Festivals and daily",
+      "What to do": "Draw dots and lines with chalk or flour; follow simple patterns; copy shapes",
+      "Domains": "FM, WRI, COG, ATT",
+      "Example goal links": "FM-03, WRI-01, COG-05",
+      "Caution": "Use dry surfaces; no hot lamps near children."
+    },
+    {
+      "Routine": "Songs, rhymes and stories in home language",
+      "When": "Evening",
+      "What to do": "Sing, clap syllables, retell stories with grandparents, do action songs, play antakshari",
+      "Domains": "LRC, LEX, LIT, MEM, PRAG",
+      "Example goal links": "LIT-02, LRC-06, LEX-08",
+      "Caution": "Choose songs the child enjoys; do not force speech."
+    },
+    {
+      "Routine": "Traditional games",
+      "When": "Evening",
+      "What to do": "Hopscotch, skipping, ludo, snakes and ladders, carrom, pallanguzhi, hide-and-seek, simple card games",
+      "Domains": "GM, PRAG, ATT, NUM",
+      "Example goal links": "GM-05, PRAG-02, NUM-01",
+      "Caution": "Marbles and small pieces are choking risks for young children."
+    },
+    {
+      "Routine": "Family visits and gatherings",
+      "When": "Weekends and festivals",
+      "What to do": "Practise greetings, waiting, joining a group, and a calm-down break in a quiet room",
+      "Domains": "PRAG, BEH, SI",
+      "Example goal links": "PRAG-03, BEH-02, SI-06",
+      "Caution": "Plan a quiet corner; accept that the child may need breaks."
+    },
+    {
+      "Routine": "Homework",
+      "When": "Afternoon or evening",
+      "What to do": "Short work sprints with a visual timer and a movement break; read aloud for 10 minutes (A66, A71)",
+      "Domains": "ATT, LIT, WRI, NUM",
+      "Example goal links": "ATT-06, LIT-10, WRI-06",
+      "Caution": "Sit with back and foot support; use paper on a book to raise it."
+    },
+    {
+      "Routine": "Evening wash and hair oiling or massage",
+      "When": "Evening",
+      "What to do": "If the family does it and the child likes it, a gentle oil massage or head massage, with consent, as a calming routine",
+      "Domains": "SI, BEH",
+      "Example goal links": "SI-05, BEH-07",
+      "Caution": "Check for oil allergy or skin sensitivity; stop if the child pulls away."
+    },
+    {
+      "Routine": "Bedtime routine",
+      "When": "Night",
+      "What to do": "Dim the light, deep pressure, slow breathing, a fixed story or lullaby (A78)",
+      "Domains": "SI, BEH, OM",
+      "Example goal links": "SI-05, SI-07, OM-06",
+      "Caution": "Same order every night; keep the room safe."
+    },
+    {
+      "Routine": "Travel by train or long journey",
+      "When": "Occasional",
+      "What to do": "Window counting, I-spy, sound hunts, snack time with requests, a calm kit",
+      "Domains": "ATT, LRC, LEX, BEH",
+      "Example goal links": "ATT-03, LRC-09, BEH-02",
+      "Caution": "Keep seatbelts or railings in use; no unsupervised window seats."
+    }
+  ],
+  "block_templates": [
+    {
+      "Session block": "Welcome ritual",
+      "Camera view (online)": "Wide shot showing the child's whole body and the floor path",
+      "Parent role (online)": "Lays the tape or paper path, follows it with the child, hands the child the schedule cards",
+      "Therapist role (online)": "Greets the child, previews the schedule, coaches the parent on set-up and the consent cue",
+      "Parent prep time": "3 to 5 min",
+      "Home approach": "Use the path from the doorway to the kitchen or room with tape or chalk; same greeting each day"
+    },
+    {
+      "Session block": "Sensory room",
+      "Camera view (online)": "Side-on full-body shot, parent visible",
+      "Parent role (online)": "Provides the movement or pressure input with household items, watches the child's comfort and signals",
+      "Therapist role (online)": "Chooses the input, sets the grade, watches arousal and the stop signal, coaches pace and intensity",
+      "Parent prep time": "5 min",
+      "Home approach": "Short heavy-work or movement burst at a fixed time (see home routines); no hanging equipment"
+    },
+    {
+      "Session block": "Speech-embedded academic block",
+      "Camera view (online)": "Close shot of the face and mouth, with a second view of the table if possible",
+      "Parent role (online)": "Sits beside the child, holds the mirror, models the mouth movements, and gives the cues",
+      "Therapist role (online)": "Models sounds and mouth shapes, coaches cue levels, listens for accuracy",
+      "Parent prep time": "2 to 3 min",
+      "Home approach": "5 minutes of oromotor and sound work before a meal or reading, in front of a mirror"
+    },
+    {
+      "Session block": "12-minute break",
+      "Camera view (online)": "Wide shot for movement tasks",
+      "Parent role (online)": "Leads the short break exercise with the child",
+      "Therapist role (online)": "Gives the break instruction, watches form and arousal",
+      "Parent prep time": "1 min",
+      "Home approach": "Use a household movement, heavy-work or attention game"
+    },
+    {
+      "Session block": "Language and cognitive block",
+      "Camera view (online)": "Table-top shot of hands and materials, plus the face",
+      "Parent role (online)": "Sets out the materials, acts as the hands, repeats the therapist's prompts",
+      "Therapist role (online)": "Leads the activity, models language, coaches the parent's prompts and wait time",
+      "Parent prep time": "3 to 5 min",
+      "Home approach": "Play or conversation during meals, play, bath or shopping"
+    },
+    {
+      "Session block": "Remedial academic block",
+      "Camera view (online)": "Over-the-shoulder or angled shot of the paper, with the face visible at intervals",
+      "Parent role (online)": "Sets up the writing surface and posture, handles materials, prompts and checks",
+      "Therapist role (online)": "Presents the task on screen if needed, watches posture and accuracy, coaches the parent",
+      "Parent prep time": "3 to 5 min",
+      "Home approach": "10-minute homework or reading routine at a fixed time"
+    },
+    {
+      "Session block": "Closing",
+      "Camera view (online)": "Face shot",
+      "Parent role (online)": "Joins the calming routine and listens to the summary",
+      "Therapist role (online)": "Leads the close, reviews the home card and answers questions",
+      "Parent prep time": "1 min",
+      "Home approach": "Same calming close at the end of homework or bedtime"
+    },
+    {
+      "Session block": "Online session",
+      "Camera view (online)": "Face and table shot",
+      "Parent role (online)": "Sets up the device and seat; follows the warm-up",
+      "Therapist role (online)": "Runs the warm-up or show-and-tell and coaches",
+      "Parent prep time": "5 min",
+      "Home approach": "Not applicable at home"
+    },
+    {
+      "Session block": "Home program routine",
+      "Camera view (online)": "Optional check-in video",
+      "Parent role (online)": "Does the routine each day and logs it",
+      "Therapist role (online)": "Designs the routine, checks in weekly",
+      "Parent prep time": "5 min",
+      "Home approach": "Daily routine at the stated time"
+    }
+  ],
+  "parent_scripts": [
+    {
+      "Situation": "Starting the session",
+      "What the therapist says": "'Hello. Please sit beside your child with the toys put away. We will do a short greeting, check the schedule, and then 3 activities. I will show you first, then you try, and I will help.'"
+    },
+    {
+      "Situation": "Explaining the activity",
+      "What the therapist says": "'Today's goal is [goal in plain words]. For [time], we will [activity]. You will [parent action]. Watch for [child signal].'"
+    },
+    {
+      "Situation": "Giving a prompt",
+      "What the therapist says": "'Give the instruction once. Wait 5 to 10 seconds. If your child does not respond, show them or guide their hand. Praise the effort, not only the answer.'"
+    },
+    {
+      "Situation": "When the child resists",
+      "What the therapist says": "'It is okay. Stop for a moment and offer a choice between two. If your child is upset, we will take a break and come back with an easier version.'"
+    },
+    {
+      "Situation": "Deep pressure or oral work",
+      "What the therapist says": "'Ask your child first and let them show or say stop. Stay close. If they pull away, stop. Never cover their face. We will go slowly.'"
+    },
+    {
+      "Situation": "Safety check",
+      "What the therapist says": "'Before we move, check the floor is clear, shoes off, and you are within reach. If your child is dizzy, in pain, or breathing is difficult, stop and call me.'"
+    },
+    {
+      "Situation": "Recording progress",
+      "What the therapist says": "'Please count [thing]. After today, write one thing that went well and one thing that was hard. We will use it on Friday.'"
+    },
+    {
+      "Situation": "Ending the session",
+      "What the therapist says": "'Great work. Let's do the calming close together. Here are your 3 home tasks. Please do them at [times]. If anything feels unsafe, stop and call.'"
+    },
+    {
+      "Situation": "Involving grandparents or siblings",
+      "What the therapist says": "'Please share the card with [person]. Here is a one-minute version they can use: [simple steps in the home language].'"
+    },
+    {
+      "Situation": "Technical problem",
+      "What the therapist says": "'If the video stops, I will call you. If the call also fails, please use the printed card and practise without the screen. We will reschedule if needed.'"
+    }
+  ]
+}

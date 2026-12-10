@@ -1,0 +1,2426 @@
+{
+  "conditions": [
+    {
+      "Module": "ASD",
+      "Condition": "Autism Spectrum Disorder",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "autism, autistic, ASD, Asperger, PDD, on the spectrum",
+      "Goal-bank priority domains": "PRAG, LEX, BEH, SI, ADL, ATT",
+      "Safety flags to confirm": "Elopement and road safety; self-injury; mouthing or pica hazards; seizure history.",
+      "Sections": "11",
+      "Items": "168"
+    },
+    {
+      "Module": "ADHD",
+      "Condition": "Attention Deficit Hyperactivity Disorder",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "ADHD, ADD, hyperactive, inattentive, impulsive",
+      "Goal-bank priority domains": "ATT, BEH, MEM, WRI, PRAG",
+      "Safety flags to confirm": "Impulsive risk-taking (heights, roads); medication timing and side effects.",
+      "Sections": "12",
+      "Items": "123"
+    },
+    {
+      "Module": "SLD",
+      "Condition": "Specific Learning Disabilities (dyslexia, dysgraphia, dyscalculia)",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "dyslexia, dysgraphia, dyscalculia, learning disability, SLD, LD, reading difficulty, spelling difficulty",
+      "Goal-bank priority domains": "LIT, WRI, NUM, MEM, ATT, LRC",
+      "Safety flags to confirm": "School refusal and distress around reading and writing.",
+      "Sections": "10",
+      "Items": "100"
+    },
+    {
+      "Module": "DS",
+      "Condition": "Down Syndrome",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "Down syndrome, Down's, trisomy 21, T21",
+      "Goal-bank priority domains": "LEX, SP, OM, GM, FM, ADL, COG",
+      "Safety flags to confirm": "Neck or spine instability signs before trampoline, crash pad, rolling or neck-loading; cardiac clearance before exertion; sleep apnoea; hearing and thyroid status.",
+      "Sections": "11",
+      "Items": "121"
+    },
+    {
+      "Module": "ID",
+      "Condition": "Intellectual Disability (mild to profound)",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "intellectual disability, ID, mental retardation, MR, low IQ, cognitive delay, borderline intellectual",
+      "Goal-bank priority domains": "COG, ADL, LEX, BEH, LRC, MEM",
+      "Safety flags to confirm": "Seizure plan; challenging behaviour; choking and swallowing safety.",
+      "Sections": "10",
+      "Items": "159"
+    },
+    {
+      "Module": "CP",
+      "Condition": "Cerebral Palsy",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "cerebral palsy, CP, spastic, diplegia, hemiplegia, quadriplegia, athetoid, dystonic",
+      "Goal-bank priority domains": "GM, FM, OM, LEX, ADL, SI",
+      "Safety flags to confirm": "Seizure plan; hip and spine precautions; choking and aspiration; positioning; pain; handling and transfers.",
+      "Sections": "14",
+      "Items": "131"
+    },
+    {
+      "Module": "VI",
+      "Condition": "Visual Impairment and Blindness",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "blind, low vision, visual impairment, CVI, cortical visual impairment, nystagmus",
+      "Goal-bank priority domains": "GM, SI, LEX, ADL, LIT, COG",
+      "Safety flags to confirm": "Environment hazards; sensory room layout and contrast; orientation before moving equipment.",
+      "Sections": "13",
+      "Items": "134"
+    },
+    {
+      "Module": "DHH",
+      "Condition": "Deaf and Hard of Hearing",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "deaf, hard of hearing, hearing loss, hearing impairment, cochlear implant, hearing aid",
+      "Goal-bank priority domains": "LRC, LEX, SP, LIT, GM, PRAG",
+      "Safety flags to confirm": "Balance and vestibular caution; device safety around water and impact; remove or check devices before swinging and ball pool.",
+      "Sections": "12",
+      "Items": "132"
+    },
+    {
+      "Module": "DB",
+      "Condition": "Deafblindness (dual sensory impairment)",
+      "In IEP Manual": "Yes",
+      "Agent match keywords": "deafblind, deaf-blind, dual sensory",
+      "Goal-bank priority domains": "LEX, LRC, GM, ADL, SI, COG",
+      "Safety flags to confirm": "Orientation and anticipation before movement; touch cues; environment hazards.",
+      "Sections": "11",
+      "Items": "117"
+    },
+    {
+      "Module": "GDD",
+      "Condition": "Global Developmental Delay (under 5 years, or not yet classified)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "global developmental delay, GDD, developmental delay, delayed milestones",
+      "Goal-bank priority domains": "GM, FM, LEX, LRC, COG, PRAG, ADL",
+      "Safety flags to confirm": "Regression, seizures and feeding safety; review diagnosis by about age 5 for ID, ASD or other.",
+      "Sections": "6",
+      "Items": "35"
+    },
+    {
+      "Module": "SLC",
+      "Condition": "Speech and Language Disorders (DLD, CAS, phonological, stuttering)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "speech delay, language delay, DLD, SLI, apraxia, CAS, stuttering, stammering, articulation, late talker",
+      "Goal-bank priority domains": "SP, OM, LEX, LRC, LIT, PRAG",
+      "Safety flags to confirm": "Hearing status; feeding and oral safety during oromotor work.",
+      "Sections": "10",
+      "Items": "56"
+    },
+    {
+      "Module": "DCD",
+      "Condition": "Developmental Coordination Disorder (dyspraxia)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "dyspraxia, DCD, clumsy, poor coordination",
+      "Goal-bank priority domains": "GM, FM, WRI, ADL, SI, ATT",
+      "Safety flags to confirm": "Fall risk; fatigue; avoid public failure in group motor tasks.",
+      "Sections": "6",
+      "Items": "31"
+    },
+    {
+      "Module": "SPD",
+      "Condition": "Sensory Processing Difficulties (stand-alone or co-occurring)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "sensory processing, sensory seeking, sensory avoiding, SPD, sensory issues",
+      "Goal-bank priority domains": "SI, BEH, ATT, ADL, OM",
+      "Safety flags to confirm": "Gradual exposure only, with the child's consent; stop signals; seizure and cardiac history before vestibular input.",
+      "Sections": "7",
+      "Items": "35"
+    },
+    {
+      "Module": "EPI",
+      "Condition": "Epilepsy and Seizure Disorders",
+      "In IEP Manual": "New",
+      "Agent match keywords": "epilepsy, seizures, fits, convulsions",
+      "Goal-bank priority domains": "MEM, ATT, COG, BEH, SI, GM",
+      "Safety flags to confirm": "Seizure action plan on file; know triggers; no unsupervised swinging, trampoline, water or heights; time medication and drowsiness.",
+      "Sections": "5",
+      "Items": "26"
+    },
+    {
+      "Module": "ANX",
+      "Condition": "Anxiety and Selective Mutism",
+      "In IEP Manual": "New",
+      "Agent match keywords": "anxiety, selective mutism, not speaking at school, school refusal, phobia, panic",
+      "Goal-bank priority domains": "BEH, LEX, PRAG, SI, ATT",
+      "Safety flags to confirm": "No pressure to speak; avoid forced exposure; school avoidance and distress signs.",
+      "Sections": "5",
+      "Items": "31"
+    },
+    {
+      "Module": "OTH",
+      "Condition": "Other genetic syndromes or multiple disabilities (e.g. Fragile X, Williams, Prader-Willi, Angelman, Rett, 22q11)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "Fragile X, Williams, Prader-Willi, Angelman, Rett, 22q11, syndrome, multiple disabilities",
+      "Goal-bank priority domains": "COG, ADL, LEX, GM, BEH",
+      "Safety flags to confirm": "Syndrome-specific medical precautions per specialist letter (e.g. feeding and weight, seizures, spine).",
+      "Sections": "3",
+      "Items": "18"
+    },
+    {
+      "Module": "CORE",
+      "Condition": "Core profile (every child)",
+      "In IEP Manual": "New",
+      "Agent match keywords": "all",
+      "Goal-bank priority domains": "all",
+      "Safety flags to confirm": "Safety screen and red flags",
+      "Sections": "6",
+      "Items": "49"
+    }
+  ],
+  "comorbidity_routing": [
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Intellectual disability or global delay",
+      "Module(s) to trigger": "ID, GDD",
+      "Question for the agent to ask": "Has anyone assessed IQ or developmental level? Does learning look slower than expected in more than one area?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Does your child use words or sentences? Do speech sounds seem unclear?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Does your child have trouble sitting, waiting or paying attention beyond what is expected?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Anxiety",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Does worry, fear or avoidance affect daily routines?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Sensory processing difficulties",
+      "Module(s) to trigger": "SPD",
+      "Question for the agent to ask": "Does your child avoid or seek certain sounds, textures, movement or foods?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Epilepsy",
+      "Module(s) to trigger": "EPI",
+      "Question for the agent to ask": "Has your child ever had a seizure?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Motor coordination difficulty",
+      "Module(s) to trigger": "DCD",
+      "Question for the agent to ask": "Is your child clumsy or slow with writing, buttons or sports?"
+    },
+    {
+      "Condition": "ASD",
+      "Commonly co-occurring (screen only)": "Sleep, feeding and bowel problems",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "How are sleep, eating and toileting?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Specific learning disability",
+      "Module(s) to trigger": "SLD",
+      "Question for the agent to ask": "Is reading, spelling, writing or maths much weaker than other subjects?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Developmental coordination disorder",
+      "Module(s) to trigger": "DCD",
+      "Question for the agent to ask": "Is your child clumsy or has messy handwriting?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Does your child struggle to follow long instructions or express ideas?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Anxiety or low mood",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Does your child seem worried, sad or avoid school?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Are social interaction and routines difficult beyond attention?"
+    },
+    {
+      "Condition": "ADHD",
+      "Commonly co-occurring (screen only)": "Sleep problems",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Does your child sleep well?"
+    },
+    {
+      "Condition": "SLD",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Is attention or restlessness a concern?"
+    },
+    {
+      "Condition": "SLD",
+      "Commonly co-occurring (screen only)": "Language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Did speech start late or is oral expression weak?"
+    },
+    {
+      "Condition": "SLD",
+      "Commonly co-occurring (screen only)": "Developmental coordination disorder (for writing)",
+      "Module(s) to trigger": "DCD",
+      "Question for the agent to ask": "Is handwriting slow, messy or tiring?"
+    },
+    {
+      "Condition": "SLD",
+      "Commonly co-occurring (screen only)": "Anxiety and school avoidance",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Does your child avoid school, reading or tests?"
+    },
+    {
+      "Condition": "SLD",
+      "Commonly co-occurring (screen only)": "Vision or hearing problems",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Have vision and hearing been tested recently?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Intellectual disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Has a developmental or IQ assessment been done?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Speech and language disorder including apraxia-like features",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Is speech hard to understand despite understanding more than the child can say?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Motor difficulty and low muscle tone",
+      "Module(s) to trigger": "CP, DCD items on motor",
+      "Question for the agent to ask": "How are walking, balance and hand skills?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Hearing loss or fluid in ears",
+      "Module(s) to trigger": "DHH, Core health",
+      "Question for the agent to ask": "When was hearing last tested?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Vision problems",
+      "Module(s) to trigger": "VI, Core health",
+      "Question for the agent to ask": "When were the eyes last examined?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Sleep apnoea",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Does your child snore or stop breathing at night?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Thyroid or heart condition",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Any heart or thyroid conditions or recent tests?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Neck or spine instability",
+      "Module(s) to trigger": "Safety screen",
+      "Question for the agent to ask": "Has a doctor advised any exercise limits for the neck?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Autism or ADHD",
+      "Module(s) to trigger": "ASD, ADHD",
+      "Question for the agent to ask": "Does your child show repetitive behaviours or significant attention difficulty?"
+    },
+    {
+      "Condition": "DS",
+      "Commonly co-occurring (screen only)": "Regression in adolescence or young adulthood",
+      "Module(s) to trigger": "Red flags",
+      "Question for the agent to ask": "Has your child lost skills recently?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Are social communication and repetitive behaviours a concern?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Is attention or overactivity beyond developmental level?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Epilepsy",
+      "Module(s) to trigger": "EPI",
+      "Question for the agent to ask": "Has your child had seizures?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Speech and language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "How does your child communicate?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Motor delay or CP",
+      "Module(s) to trigger": "CP, DCD",
+      "Question for the agent to ask": "How are walking and hand skills?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Challenging behaviour",
+      "Module(s) to trigger": "BEH",
+      "Question for the agent to ask": "What does the child do when upset? What happens before and after?"
+    },
+    {
+      "Condition": "ID",
+      "Commonly co-occurring (screen only)": "Genetic syndrome",
+      "Module(s) to trigger": "OTH",
+      "Question for the agent to ask": "Has a genetic test been done?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Intellectual disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Has cognition been assessed using methods that do not rely on speech or hand use?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Epilepsy",
+      "Module(s) to trigger": "EPI",
+      "Question for the agent to ask": "Has your child had seizures?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Visual impairment including CVI",
+      "Module(s) to trigger": "VI",
+      "Question for the agent to ask": "Does your child have trouble using vision in busy settings?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Hearing loss",
+      "Module(s) to trigger": "DHH",
+      "Question for the agent to ask": "Has hearing been tested?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Feeding and swallowing difficulty",
+      "Module(s) to trigger": "Core health, CP oral motor",
+      "Question for the agent to ask": "Does your child cough or choke when eating or drinking?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Communication difficulty or anarthria",
+      "Module(s) to trigger": "SLC, AAC",
+      "Question for the agent to ask": "How does your child communicate needs?"
+    },
+    {
+      "Condition": "CP",
+      "Commonly co-occurring (screen only)": "Pain or hip problems",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Does your child have pain or has a hip X-ray been done?"
+    },
+    {
+      "Condition": "VI",
+      "Commonly co-occurring (screen only)": "Additional disability: hearing, motor, intellectual, autism",
+      "Module(s) to trigger": "DHH, GDD, ID, ASD",
+      "Question for the agent to ask": "Does your child have any other difficulty with hearing, movement or learning?"
+    },
+    {
+      "Condition": "VI",
+      "Commonly co-occurring (screen only)": "Delayed language and concept development",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Are word meanings and concepts developing slower than expected?"
+    },
+    {
+      "Condition": "VI",
+      "Commonly co-occurring (screen only)": "Motor delay",
+      "Module(s) to trigger": "GDD, DCD",
+      "Question for the agent to ask": "When did your child sit and walk?"
+    },
+    {
+      "Condition": "DHH",
+      "Commonly co-occurring (screen only)": "Language and literacy delay",
+      "Module(s) to trigger": "SLC, SLD",
+      "Question for the agent to ask": "Is language or reading behind for the child's hearing and age?"
+    },
+    {
+      "Condition": "DHH",
+      "Commonly co-occurring (screen only)": "Vision loss (e.g. Usher)",
+      "Module(s) to trigger": "VI",
+      "Question for the agent to ask": "Any night-vision or peripheral-vision concerns?"
+    },
+    {
+      "Condition": "DHH",
+      "Commonly co-occurring (screen only)": "Balance or motor delay",
+      "Module(s) to trigger": "DCD, GM",
+      "Question for the agent to ask": "Does your child have balance problems?"
+    },
+    {
+      "Condition": "DHH",
+      "Commonly co-occurring (screen only)": "Additional disability",
+      "Module(s) to trigger": "ID, ASD, CP",
+      "Question for the agent to ask": "Any other developmental condition?"
+    },
+    {
+      "Condition": "DHH",
+      "Commonly co-occurring (screen only)": "Social-emotional difficulty",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Is your child isolated or anxious at school?"
+    },
+    {
+      "Condition": "DB",
+      "Commonly co-occurring (screen only)": "Cognitive disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Has cognition been assessed using methods that suit dual sensory loss?"
+    },
+    {
+      "Condition": "DB",
+      "Commonly co-occurring (screen only)": "Motor delay",
+      "Module(s) to trigger": "CP, GDD",
+      "Question for the agent to ask": "How are movement and balance?"
+    },
+    {
+      "Condition": "DB",
+      "Commonly co-occurring (screen only)": "Medical complexity or syndrome",
+      "Module(s) to trigger": "OTH",
+      "Question for the agent to ask": "Any syndrome (CHARGE, Usher, rubella)?"
+    },
+    {
+      "Condition": "DB",
+      "Commonly co-occurring (screen only)": "Behaviour related to communication",
+      "Module(s) to trigger": "BEH",
+      "Question for the agent to ask": "What does your child do when needs are not understood?"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication or repetitive behaviours?"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "Intellectual disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Review at about age 5 after reliable testing"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "Speech and language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Late talking?"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "CP or motor disorder",
+      "Module(s) to trigger": "CP, DCD",
+      "Question for the agent to ask": "Muscle tone or movement differences?"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "Hearing or vision loss",
+      "Module(s) to trigger": "DHH, VI",
+      "Question for the agent to ask": "Tests done?"
+    },
+    {
+      "Condition": "GDD",
+      "Commonly co-occurring (screen only)": "Epilepsy",
+      "Module(s) to trigger": "EPI",
+      "Question for the agent to ask": "Seizures?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social interaction, play and repetitive behaviours?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "ID or global delay",
+      "Module(s) to trigger": "ID, GDD",
+      "Question for the agent to ask": "Other skills also delayed?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "Hearing loss",
+      "Module(s) to trigger": "DHH",
+      "Question for the agent to ask": "Hearing test result?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "Learning disability (reading and spelling)",
+      "Module(s) to trigger": "SLD",
+      "Question for the agent to ask": "Family history; early literacy skills?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Attention and activity?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "Feeding or oromotor difficulty",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Drooling, chewing, picky eating?"
+    },
+    {
+      "Condition": "SLC",
+      "Commonly co-occurring (screen only)": "Social anxiety or selective mutism",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Speaks differently at home and outside?"
+    },
+    {
+      "Condition": "DCD",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Attention and impulsivity?"
+    },
+    {
+      "Condition": "DCD",
+      "Commonly co-occurring (screen only)": "Specific learning disability",
+      "Module(s) to trigger": "SLD",
+      "Question for the agent to ask": "Reading, writing or maths difficulty?"
+    },
+    {
+      "Condition": "DCD",
+      "Commonly co-occurring (screen only)": "Anxiety or low confidence",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Avoids games or sport?"
+    },
+    {
+      "Condition": "DCD",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication and routines?"
+    },
+    {
+      "Condition": "DCD",
+      "Commonly co-occurring (screen only)": "Speech difficulty (CAS)",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Unclear speech?"
+    },
+    {
+      "Condition": "SPD",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication and repetitive behaviour?"
+    },
+    {
+      "Condition": "SPD",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Attention and activity?"
+    },
+    {
+      "Condition": "SPD",
+      "Commonly co-occurring (screen only)": "Anxiety",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Worry about noise, crowds or change?"
+    },
+    {
+      "Condition": "SPD",
+      "Commonly co-occurring (screen only)": "Feeding difficulty",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Very limited diet?"
+    },
+    {
+      "Condition": "SPD",
+      "Commonly co-occurring (screen only)": "Hearing or vision problems",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Tested?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "Intellectual disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Learning level?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Attention?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "Anxiety or low mood",
+      "Module(s) to trigger": "ANX",
+      "Question for the agent to ask": "Mood and worry?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "Sleep disturbance",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Sleep pattern?"
+    },
+    {
+      "Condition": "EPI",
+      "Commonly co-occurring (screen only)": "Learning or memory problems",
+      "Module(s) to trigger": "SLD, MEM",
+      "Question for the agent to ask": "School performance?"
+    },
+    {
+      "Condition": "ANX",
+      "Commonly co-occurring (screen only)": "Autism",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication and rigid routines?"
+    },
+    {
+      "Condition": "ANX",
+      "Commonly co-occurring (screen only)": "Language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Does the child understand and express well in their strongest language?"
+    },
+    {
+      "Condition": "ANX",
+      "Commonly co-occurring (screen only)": "Learning disability",
+      "Module(s) to trigger": "SLD",
+      "Question for the agent to ask": "School difficulties?"
+    },
+    {
+      "Condition": "ANX",
+      "Commonly co-occurring (screen only)": "ADHD",
+      "Module(s) to trigger": "ADHD",
+      "Question for the agent to ask": "Attention and impulsivity?"
+    },
+    {
+      "Condition": "ANX",
+      "Commonly co-occurring (screen only)": "Sensory processing difficulties",
+      "Module(s) to trigger": "SPD",
+      "Question for the agent to ask": "Noise, crowds, textures?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Intellectual disability",
+      "Module(s) to trigger": "ID",
+      "Question for the agent to ask": "Level of functioning?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Autism features",
+      "Module(s) to trigger": "ASD",
+      "Question for the agent to ask": "Social communication and routines?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Epilepsy",
+      "Module(s) to trigger": "EPI",
+      "Question for the agent to ask": "Seizures?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Speech and language disorder",
+      "Module(s) to trigger": "SLC",
+      "Question for the agent to ask": "Communication?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Feeding and growth concerns",
+      "Module(s) to trigger": "Core health",
+      "Question for the agent to ask": "Weight and eating?"
+    },
+    {
+      "Condition": "OTH",
+      "Commonly co-occurring (screen only)": "Motor difficulty",
+      "Module(s) to trigger": "CP, DCD",
+      "Question for the agent to ask": "Walking and hand skills?"
+    }
+  ],
+  "skill_ladder": [
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Tolerates one familiar sensory input (swing, texture, pressure) for 30 seconds with adult support",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Shows a clear sign of liking or disliking an input (smile, reach, pull away)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Calms within 5 minutes with adult-led rocking or deep pressure",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Accepts 3 different inputs in a session with no more than 1 prompt each",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Uses a word, gesture or picture to ask for 'more' or 'stop'",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Moves from high arousal to calm with a familiar strategy and an adult cue",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Completes a 4-station sensory circuit in order with minimal prompts",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Chooses one calming and one alerting strategy",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Tolerates a noisy or busy setting for 10 minutes using a strategy",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Starts a regulating strategy before escalation without being prompted",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Describes how the body feels (too fast, too slow) and picks a fix",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "SI",
+      "Domain name": "Sensory Integration and Regulation",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Uses regulating strategies across home, centre and school",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Sits, or stands with support, for 1 minute during play",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Changes position (sit to stand, roll) with help",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Reaches and shifts weight to get a toy",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Walks or moves 5 metres independently on level ground",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Climbs on and off low furniture or steps with help",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Rolls or throws a ball with two hands",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Walks on a line or low beam for 3 metres with minimal support",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Jumps with both feet 5 times",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Copies a 3-step movement sequence",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Hops on each foot or skips for 5 steps",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Catches a small ball on 4 of 5 throws",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "GM",
+      "Domain name": "Gross Motor, Balance and Motor Planning",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Completes an 8-station movement circuit smoothly",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Reaches, grasps and releases a large object",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Transfers an object from hand to hand",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Holds a crayon in any grasp and makes marks",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Picks up small items with a pincer grasp",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Imitates lines and circles",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Stacks 6 blocks or threads large beads",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Copies a cross and a square, and cuts along a line",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Uses a functional pencil grasp for 5 minutes",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Fastens large buttons or a zip",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Writes own name and letters with control",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Cuts out shapes accurately",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "FM",
+      "Domain name": "Fine Motor and Pre-Writing",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Uses both hands together (cuts while holding paper)",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Accepts touch around the face and mouth for 10 seconds",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Closes the lips around a spoon or straw with help",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Produces a gentle puff of air",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Chews soft solids with lips mostly closed",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Imitates kiss, smile and tongue-out movements",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Blows bubbles or a feather for 3 seconds",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Imitates a 3-step lip and tongue sequence",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Sustains an exhale for 5 seconds on a straw",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Keeps lips closed at rest for 3 minutes",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Alternates tongue and lip movements quickly",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Controls saliva in all tasks",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "OM",
+      "Domain name": "Oromotor and Feeding",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Chews varied textures safely",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Produces vowels or early sounds (b, m, p) in play",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Imitates sounds and syllables",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Vocalises with intent (calls, protests)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Says CV and CVC words with some correct consonants",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Is understood by familiar listeners about half the time",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Imitates two-syllable words",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Produces target sounds in words about 80% of the time",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Is understood by unfamiliar listeners about 75% of the time",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Says three-syllable words keeping every syllable",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Produces target sounds correctly in sentences and conversation",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Self-corrects speech errors",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "SP",
+      "Domain name": "Speech Sounds and Phonology",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Speech is clear in all settings",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Orients to own name or voice",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Responds to familiar words with gesture (come, bye)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Follows a one-step direction with a gesture",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Follows one-step directions without gesture",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Points to 20 named objects or pictures",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Understands in, on, under, big and small",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Follows two-step related directions",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Answers who, what and where about a picture or short story",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Understands same and different",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Follows three-step or conditional directions",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Answers why and inference questions",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LRC",
+      "Domain name": "Receptive Language and Listening",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Understands simple non-literal language",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Communicates a want by gesture, look, picture or sound",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Imitates a gesture or sound",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Chooses between two items",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Uses 20 or more words, signs or symbols",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Combines two words or symbols",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Requests and protests in a recognisable form",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Uses sentences of 4 to 5 words",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Asks simple questions",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Describes a picture in 2 or 3 sentences",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Tells a story with beginning, middle and end",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Explains with 'because'",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LEX",
+      "Domain name": "Expressive Language and AAC",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Keeps a conversation going for 5 or more turns",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Tolerates a familiar adult nearby during play",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Looks or smiles in response to an adult",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Shares attention to an object briefly",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Takes turns in a simple game with an adult",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Greets or says goodbye in some form",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Imitates play actions",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Plays a 3-step pretend sequence",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Stays on topic for 3 turns",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Identifies basic emotions in others",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Cooperates with a peer for 10 minutes",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Repairs a misunderstanding",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "PRAG",
+      "Domain name": "Social Communication and Play",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Understands another person's point of view in a simple scenario",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Accepts adult presence and a basic routine with support",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Shows distress with a recognisable signal",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Settles with a familiar comfort",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Moves between two activities with visual support",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Waits 30 seconds with a visual",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Responds to a simple 'stop'",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Accepts one routine change with a warning",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Uses a calm-down strategy when prompted",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Uses a 'break' or 'help' signal instead of challenging behaviour",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Uses a calm-down strategy independently",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Self-monitors own behaviour",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "BEH",
+      "Domain name": "Behaviour and Emotional Regulation",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Manages frustration without aggression across settings",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Looks at or touches a preferred item for 10 to 15 seconds",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Orients to a loud or new stimulus",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Stays near the task with adult support for 1 minute",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Attends to an adult-led task for 3 minutes with prompts",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Follows a 2-picture schedule",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Finds a target among 3 items",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Sustains a task for 10 minutes with no more than 2 prompts",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Finds targets among distractors on 80% of trials",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Starts a task within 10 seconds",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Sustains 15 minutes or more and self-monitors",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Switches between two rules or tasks",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ATT",
+      "Domain name": "Attention and Executive Function",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Plans a 3-step task with a checklist",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Looks for a hidden or dropped object",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Anticipates a familiar routine step",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Imitates an action after a short delay",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Recalls 2 of 3 items after 10 seconds",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Repeats 2 words or digits",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Follows a familiar 2-step routine from memory",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Recalls 3 of 4 items after 10 seconds",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Repeats 4 digits forward",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Remembers and performs 3 steps",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Repeats 3 digits backward",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Uses a memory strategy (rehearse, chunk, picture)",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "MEM",
+      "Domain name": "Memory",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Holds information in mind during reading or mental maths",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Shows cause and effect (presses, shakes, drops)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Matches identical objects",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Uses an object for its purpose (cup, brush)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Sorts by colour or shape",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Completes a 6 to 12 piece puzzle",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Solves a simple problem with a tool",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Sorts by category and names it",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Sequences 3 or 4 pictures",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Finds the odd one out",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Solves a 2-step puzzle with a strategy",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Explains cause and effect",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "COG",
+      "Domain name": "Cognitive and Visual Perceptual",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Plans and checks own solution",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Shows interest in books and pictures",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Listens to sounds and rhymes",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Matches environmental sounds",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Claps syllables and gives the first sound of a word",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Knows sounds of 8 letters",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Blends 2 or 3 sounds into a word",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Reads CVC and 30 sight words",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Reads words with digraphs and silent e",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Divides two-syllable words",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Reads a 50-word passage at 90% accuracy",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Answers comprehension questions",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "LIT",
+      "Domain name": "Phonics and Reading",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Uses roots and affixes to read new words",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Makes marks and traces lines",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Imitates strokes",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Holds a writing tool in the hand",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Copies shapes and letters",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Writes own name",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Forms letters from the correct starting point",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Spells CVC words from dictation",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Writes a sentence with a capital and full stop",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Keeps letters on the baseline with spacing",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Writes a paragraph",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Spells words using rule patterns",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "WRI",
+      "Domain name": "Writing and Spelling",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Proofreads own work",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Shows awareness of more and less",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Counts 1 to 3 objects",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Matches quantity to a picture",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Counts 10 objects one to one",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Recognises numerals 0 to 10",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Adds and subtracts within 5 with objects",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Understands number and place value to 99",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Adds and subtracts within 20",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Tells time to the hour and half hour and knows coins",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Regroups within 99",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Recalls tables 2, 5 and 10",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "NUM",
+      "Domain name": "Numeracy",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Solves word problems",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L1",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Takes part passively in routines (holds out arms, opens mouth)",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L1",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Finger-feeds or opens the mouth for a spoon",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L1",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Shows a need (wet, hungry) in some way",
+      "Goal bank level": "L1 Foundation"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L2",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Feeds with a spoon with spills",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L2",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Helps with dressing steps",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L2",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Washes and dries hands with prompts",
+      "Goal bank level": "L2 Early"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L3",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Dresses with minimal help",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L3",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Brushes teeth with a visual",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L3",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Completes the toileting routine with a verbal prompt",
+      "Goal bank level": "L3 Developing"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L4",
+      "Anchor": "1",
+      "Anchor (child can ...)": "Completes personal care independently across routines",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L4",
+      "Anchor": "2",
+      "Anchor (child can ...)": "Completes a chore with a checklist",
+      "Goal bank level": "L4 Advanced"
+    },
+    {
+      "Domain": "ADL",
+      "Domain name": "Self-Care and Daily Living",
+      "Level": "L4",
+      "Anchor": "3",
+      "Anchor (child can ...)": "Handles simple money, time and safety tasks in the community",
+      "Goal bank level": "L4 Advanced"
+    }
+  ],
+  "placement_rules": [
+    {
+      "Rule": "1",
+      "Title": "Place each domain separately",
+      "What to do": "Never give the child one overall level. Each of the 16 domains gets its own level from the ladder. Age is recorded for context only and never used to choose goals."
+    },
+    {
+      "Rule": "2",
+      "Title": "Level meets rule (2 of 3 anchors)",
+      "What to do": "A child meets a level when at least 2 of its 3 anchors are met to that level's criterion (see level definitions). Test 3 trials per anchor, over at least 2 sessions or 2 settings when possible."
+    },
+    {
+      "Rule": "3",
+      "Title": "Start, ceiling and floor",
+      "What to do": "Start at the level the reports suggest. If the level is met, test the next level up. Stop at the first level not met (ceiling). If the starting level is not met, test downward until a level is met (floor). Placement = the highest level met where all lower levels are also met."
+    },
+    {
+      "Rule": "4",
+      "Title": "Use at least two sources",
+      "What to do": "Combine direct observation, caregiver or teacher report, and documents. If any two sources differ by more than one level, place at the lower level as 'provisional' and re-observe in the next 2 sessions."
+    },
+    {
+      "Rule": "5",
+      "Title": "Standardise the test conditions",
+      "What to do": "Child is rested and regulated, with a familiar adult, preferred items, and a quiet space. Do not assess on days of illness, poor sleep, seizure or medication change; reschedule instead."
+    },
+    {
+      "Rule": "6",
+      "Title": "Remove access barriers before judging skill",
+      "What to do": "Use AAC, visual supports, extra time, larger or tactile materials and alternative response methods (pointing, eye gaze, switch). Record the access method used. Never lower a language or cognition level because speech, vision, hearing or movement limits the way the child can answer."
+    },
+    {
+      "Rule": "7",
+      "Title": "Prompt level and consistency count",
+      "What to do": "Record the prompt used (full physical to independent). A skill that is inconsistent (under 50%) or needs heavy prompts is placed one level lower than where it appears occasionally."
+    },
+    {
+      "Rule": "8",
+      "Title": "Generalisation",
+      "What to do": "Level 4 requires success in 2 or more settings or with 2 or more people. If a skill is seen only with one person or place, cap the placement at L3."
+    },
+    {
+      "Rule": "9",
+      "Title": "Splinter skills and rote performance",
+      "What to do": "Rote recall, scripts or hyperlexia are recorded as strengths. Place on use with understanding (for example comprehension), not on rote output."
+    },
+    {
+      "Rule": "10",
+      "Title": "Regression flag",
+      "What to do": "If the child has lost a skill in the last 3 months, place on current performance, tick the regression flag, and refer to a doctor first (see core red flags)."
+    },
+    {
+      "Rule": "11",
+      "Title": "Developmental level, not age, sets expectations",
+      "What to do": "Interpret attention, play and behaviour against the child's developmental level (for example attention span at L2 is minutes, not an age norm). Record chronological age and the developmental level side by side."
+    },
+    {
+      "Rule": "12",
+      "Title": "Map placement to goals",
+      "What to do": "Choose short-term goals at the placement level (L1 to L4) in the goal bank. Add one stretch goal at the next level at most. For Level 0 use pre-skill support goals. Above L4 use grade or age curriculum."
+    },
+    {
+      "Rule": "13",
+      "Title": "Choose goals across domains",
+      "What to do": "Pick 4 to 6 goals. Safety and health first, then communication (access), then the domains with the largest effect on daily life and family priorities, then academics. Ensure each goal links to an activity in the 60-minute session."
+    },
+    {
+      "Rule": "14",
+      "Title": "Review",
+      "What to do": "Re-place every 12 weeks, after any hospital stay, seizure change, medication change or loss of skill, and when a new report arrives."
+    },
+    {
+      "Rule": "",
+      "Title": "Level definitions",
+      "What to do": ""
+    },
+    {
+      "Rule": "0",
+      "Title": "Not yet emerging",
+      "What to do": "Skill not seen even with full physical support, or no safe way to test. Use pre-skill goals: sensory preparation, prompt reduction, attention to the person."
+    },
+    {
+      "Rule": "1",
+      "Title": "Foundation (L1)",
+      "What to do": "Skill emerges with full or partial physical help or a direct model, or in under 50% of opportunities even with prompts."
+    },
+    {
+      "Rule": "2",
+      "Title": "Early (L2)",
+      "What to do": "Skill occurs in 50% to 79% of opportunities with gesture or verbal prompts, or reliably in one familiar setting with a familiar adult."
+    },
+    {
+      "Rule": "3",
+      "Title": "Developing (L3)",
+      "What to do": "Skill occurs in 80% or more of structured trials with no more than 1 verbal prompt, in one setting."
+    },
+    {
+      "Rule": "4",
+      "Title": "Advanced (L4)",
+      "What to do": "Skill occurs in 80% or more of trials without prompts, across at least 2 settings or people, on 3 sessions. Above L4: use grade or age curriculum (for spelling, the Grade Map)."
+    },
+    {
+      "Rule": "",
+      "Title": "Prompt hierarchy (record the prompt used)",
+      "What to do": ""
+    },
+    {
+      "Rule": "1",
+      "Title": "Full physical",
+      "What to do": "Adult moves the child's body through the action"
+    },
+    {
+      "Rule": "2",
+      "Title": "Partial physical",
+      "What to do": "Light touch or guidance at the wrist, elbow or shoulder"
+    },
+    {
+      "Rule": "3",
+      "Title": "Model",
+      "What to do": "Adult shows the action for the child to copy"
+    },
+    {
+      "Rule": "4",
+      "Title": "Gestural",
+      "What to do": "Point, gesture or visual cue"
+    },
+    {
+      "Rule": "5",
+      "Title": "Verbal",
+      "What to do": "Direct spoken cue ('put it in')"
+    },
+    {
+      "Rule": "6",
+      "Title": "Indirect",
+      "What to do": "Hint or question ('what next?')"
+    },
+    {
+      "Rule": "7",
+      "Title": "Independent",
+      "What to do": "No prompt"
+    }
+  ]
+}

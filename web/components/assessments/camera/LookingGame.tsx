@@ -180,15 +180,15 @@ export default function LookingGame({
           <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto mb-6">
             <div className="flex flex-col items-center p-2.5 rounded-2xl bg-black/40 border border-teal-400/30">
               <span className="text-2xl mb-1">⭐</span>
-              <span className="text-[11px] font-bold text-amber-200">1. Spot star</span>
+              <span className="text-xs font-bold text-amber-200">1. Spot star</span>
             </div>
             <div className="flex flex-col items-center p-2.5 rounded-2xl bg-black/40 border border-teal-400/30">
               <span className="text-2xl mb-1">👀</span>
-              <span className="text-[11px] font-bold text-teal-200">2. Follow eyes</span>
+              <span className="text-xs font-bold text-teal-200">2. Follow eyes</span>
             </div>
             <div className="flex flex-col items-center p-2.5 rounded-2xl bg-black/40 border border-teal-400/30">
               <span className="text-2xl mb-1">🌸</span>
-              <span className="text-[11px] font-bold text-emerald-200">3. Garden fun!</span>
+              <span className="text-xs font-bold text-emerald-200">3. Garden fun!</span>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export default function LookingGame({
                 className="h-12 w-12 rounded-xl object-cover border border-teal-300/50 shadow-sm transition-all"
               />
               <div className="text-left">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-teal-300 block">
                   Aria the Alchemist
                 </span>
                 <p className="font-patrick text-2xl sm:text-3xl text-amber-100 font-bold leading-tight" aria-live="polite">
@@ -349,11 +349,11 @@ export default function LookingGame({
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-teal-400/30 bg-gradient-to-t from-[#081510]/95 via-[#0C1E17]/85 to-transparent px-5 py-2.5 text-xs text-teal-200/90">
               <div className="flex items-center gap-2">
                 <span className="text-sm">🏛️</span>
-                <span className="font-semibold text-[11px] text-teal-100">
+                <span className="font-semibold text-xs text-teal-100">
                   The Lantern Garden • Starlight Observatory
                 </span>
               </div>
-              <span className="rounded-full bg-black/50 px-3 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-300/30">
+              <span className="rounded-full bg-black/50 px-3 py-0.5 text-xs font-bold text-amber-300 border border-amber-300/30">
                 Natural Visual Gaze
               </span>
             </div>
@@ -448,7 +448,7 @@ function Star({x, label}: {x: string; label?: string}) {
       </div>
 
       {label && (
-        <span className="mt-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-[11px] font-bold text-amber-200 shadow-md">
+        <span className="mt-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-amber-300/40 text-xs font-bold text-amber-200 shadow-md">
           {label}
         </span>
       )}

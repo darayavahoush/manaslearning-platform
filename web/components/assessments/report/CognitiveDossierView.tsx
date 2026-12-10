@@ -45,7 +45,7 @@ export default function CognitiveDossierView({quest, childName, clinicalReport}:
       {/* Top Clinical Dossier Header */}
       <div className="border-b border-[#E2E8F0] pb-6 mb-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
             Clinical Pediatric Dossier • {clinicalReport.generatedOn}
           </span>
           <span className="text-xs font-semibold text-slate-500">
@@ -206,7 +206,7 @@ export default function CognitiveDossierView({quest, childName, clinicalReport}:
                 <div key={domain.id} className="rounded-2xl border-2 border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                         {domain.chapterName}
                       </span>
                       <h4 className="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
@@ -228,14 +228,14 @@ export default function CognitiveDossierView({quest, childName, clinicalReport}:
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
                     {domain.indicators.map((ind, i) => (
                       <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
                           {ind.label}
                         </span>
                         <div className="font-mono text-base font-bold text-slate-900 mt-0.5">
                           {ind.value}
                         </div>
                         {ind.context && (
-                          <span className="text-[10px] text-slate-500 block mt-0.5 leading-tight">
+                          <span className="text-xs text-slate-500 block mt-0.5 leading-tight">
                             {ind.context}
                           </span>
                         )}
@@ -264,8 +264,8 @@ export default function CognitiveDossierView({quest, childName, clinicalReport}:
               <div key={i} className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
                 <strong className="text-sm text-[#0F172A] block">{idx.name}</strong>
                 <div className="font-mono font-bold text-sm mt-1" style={{color: accentColor}}>{idx.value}</div>
-                <span className="text-[11px] text-[#64748B] block mt-1">{idx.detail}</span>
-                <span className="text-[11px] text-[#475569] block mt-2 leading-relaxed">{idx.note}</span>
+                <span className="text-xs text-[#64748B] block mt-1">{idx.detail}</span>
+                <span className="text-sm text-[#475569] block mt-2 leading-relaxed">{idx.note}</span>
               </div>
             ))}
           </div>

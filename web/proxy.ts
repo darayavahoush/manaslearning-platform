@@ -8,9 +8,9 @@ const LIVE = process.env.LIVE_ORIGIN || 'https://www.manaslearning.com'
 
 // Paths served by this Next app itself. Everything else comes from the live site.
 const OWN = [
-  '/consult', '/milo', '/experience', '/confirm', '/team', '/my', '/pay',
+  '/consult', '/milo', '/experience', '/confirm', '/team', '/my', '/pay', '/booking-policy',
   '/gamified-assessments',
-  '/api/i18n', '/api/types', '/api/availability', '/api/slots', '/api/book', '/api/confirm', '/api/team', '/api/milo', '/api/auth', '/api/my', '/api/pay', '/api/cron', '/api/assessments',
+  '/api/i18n', '/api/types', '/api/availability', '/api/slots', '/api/book', '/api/confirm', '/api/team', '/api/milo', '/api/auth', '/api/my', '/api/pay', '/api/cron', '/api/assessments', '/api/iep',
   '/web-static', '/logo.png', '/decor', '/quests', '/sounds', '/favicon.ico', '/_next/static/immutable',
   '/_next/webpack-hmr', '/__nextjs',
 ]

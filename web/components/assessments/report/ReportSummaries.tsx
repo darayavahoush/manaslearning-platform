@@ -1,5 +1,6 @@
 'use client'
 import {useState} from 'react'
+import Link from 'next/link'
 import type {Roadmap} from '../roadmap/generate'
 import {TEXT as ROADMAP_TEXT} from '../roadmap/library'
 import {GAME_NOTE} from '../ClinicianReport'
@@ -898,7 +899,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
                     <span className="text-xl">{ds.icon}</span>
                     <h4 className="text-sm font-bold text-slate-900 leading-tight">{ds.name}</h4>
                   </div>
-                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border text-white ${
+                  <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border text-white ${
                     ds.badge === 'Solid Foundation'
                       ? 'bg-emerald-600 border-emerald-500'
                       : ds.badge === 'Emerging / Needs Support'
@@ -922,7 +923,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
                   <span className="font-bold text-slate-900">What this alludes to: </span>
                   {ds.alludesTo}
                 </p>
-                <p className="text-[11px] text-slate-500 font-semibold bg-white p-1.5 rounded-lg border border-slate-200">
+                <p className="text-sm text-slate-500 font-semibold bg-white p-1.5 rounded-lg border border-slate-200">
                   🔬 Gameplay Telemetry: {ds.evidence}
                 </p>
               </div>
@@ -1039,7 +1040,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             <div className="rounded-2xl border border-amber-300 bg-gradient-to-b from-amber-50 to-white p-3.5 text-center shadow-xs">
               <span className="text-3xl mb-1 block">💡</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900">Hyperfocus & Passion</strong>
-              <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+              <p className="mt-1 text-sm text-slate-600 leading-snug">
                 Dives deep into topics of interest with remarkable sustained dedication and curiosity.
               </p>
             </div>
@@ -1047,7 +1048,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             <div className="rounded-2xl border border-teal-300 bg-gradient-to-b from-teal-50 to-white p-3.5 text-center shadow-xs">
               <span className="text-3xl mb-1 block">🔍</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900">Pattern Acuity</strong>
-              <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+              <p className="mt-1 text-sm text-slate-600 leading-snug">
                 Spots intricate visual alignments, systemic connections, and details others overlook.
               </p>
             </div>
@@ -1055,7 +1056,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             <div className="rounded-2xl border border-purple-300 bg-gradient-to-b from-purple-50 to-white p-3.5 text-center shadow-xs">
               <span className="text-3xl mb-1 block">🎨</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900">Lateral Innovation</strong>
-              <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+              <p className="mt-1 text-sm text-slate-600 leading-snug">
                 Approaches challenges through non-linear, imaginative thinking rather than rigid rote rules.
               </p>
             </div>
@@ -1063,7 +1064,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             <div className="rounded-2xl border border-emerald-300 bg-gradient-to-b from-emerald-50 to-white p-3.5 text-center shadow-xs">
               <span className="text-3xl mb-1 block">🛡️</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900">Authentic Integrity</strong>
-              <p className="mt-1 text-[11px] text-slate-600 leading-snug">
+              <p className="mt-1 text-sm text-slate-600 leading-snug">
                 Engages peers with genuine transparency, honest emotion, and deep loyalty.
               </p>
             </div>
@@ -1081,7 +1082,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <span className="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 1: Setup</span>
+              <span className="text-xs font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 1: Setup</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900 mb-1">Environmental Calming</strong>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Establish an uncluttered study desk, dim harsh overhead lights, and set up a cozy recharge corner with quiet comfort items.
@@ -1089,7 +1090,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <span className="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 2: Routines</span>
+              <span className="text-xs font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 2: Routines</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900 mb-1">Routine Bridges</strong>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Implement visual 5-minute countdown timers before transitions. Use "First / Then" boards to make activity shifts predictable and painless.
@@ -1097,7 +1098,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <span className="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 3: Chunking</span>
+              <span className="text-xs font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 3: Chunking</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900 mb-1">Task Scaffolding</strong>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Break homework and chores into 1-to-2 visual steps. Embed 2-minute movement breaks (jumping jacks, animal walks) between work intervals.
@@ -1105,7 +1106,7 @@ export function ParentSummary({record, name, roadmap}: {record: ReportRecord; na
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <span className="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 4: Celebration</span>
+              <span className="text-xs font-extrabold text-teal-800 uppercase tracking-wider block mb-1">Week 4: Celebration</span>
               <strong className="block text-xs sm:text-sm font-bold text-slate-900 mb-1">Co-Regulation & Pride</strong>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Practice joint calming breathing games. Celebrate daily effort and persistence over flawless speed or perfect scores.
@@ -1386,7 +1387,7 @@ export function PsychometricsAndDsmSection({record, name}: {record: ReportRecord
                   <td className="py-3.5 px-3">
                     <strong className="block text-slate-900 font-bold">{m.domain}</strong>
                     <span className="text-xs text-slate-500 font-medium block mt-0.5">{m.construct}</span>
-                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md inline-block mt-1">
+                    <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md inline-block mt-1">
                       Raw: {m.rawMetric}
                     </span>
                   </td>
@@ -1401,7 +1402,7 @@ export function PsychometricsAndDsmSection({record, name}: {record: ReportRecord
                   </td>
                   <td className="py-3.5 px-3 text-center">
                     <span className="text-base font-extrabold text-slate-900">{m.percentile}th %ile</span>
-                    <span className="block text-[11px] text-slate-500 font-mono mt-0.5">{m.ci95}</span>
+                    <span className="block text-xs text-slate-500 font-mono mt-0.5">{m.ci95}</span>
                   </td>
                   <td className="py-3.5 px-3">
                     <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${
@@ -1442,7 +1443,7 @@ export function PsychometricsAndDsmSection({record, name}: {record: ReportRecord
                   <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 bg-white border border-slate-300 px-2.5 py-0.5 rounded-md">
                     {m.dsmCriteria.split(':')[0]}
                   </span>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                     m.tScore >= 45 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900 font-semibold'
                   }`}>
                     {m.tScore >= 45 ? '✓ Benchmark Met' : '⚠ Area of Observed Difference'}
@@ -1469,15 +1470,15 @@ export function PsychometricsAndDsmSection({record, name}: {record: ReportRecord
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-700">
             <div className="bg-white p-3 rounded-xl border border-slate-200">
               <strong className="block font-bold text-slate-900 mb-0.5">Signal Detection (d')</strong>
-              <p className="text-[11px] text-slate-500">Separates genuine attention sensitivity from impulsive guessing bias.</p>
+              <p className="text-sm text-slate-500">Separates genuine attention sensitivity from impulsive guessing bias.</p>
             </div>
             <div className="bg-white p-3 rounded-xl border border-slate-200">
               <strong className="block font-bold text-slate-900 mb-0.5">Intra-Individual Variability (IIV)</strong>
-              <p className="text-[11px] text-slate-500">Reaction time fluctuation coefficient—the premier hallmark of executive regulation.</p>
+              <p className="text-sm text-slate-500">Reaction time fluctuation coefficient—the premier hallmark of executive regulation.</p>
             </div>
             <div className="bg-white p-3 rounded-xl border border-slate-200">
               <strong className="block font-bold text-slate-900 mb-0.5">Interference Cost (RT Delta)</strong>
-              <p className="text-[11px] text-slate-500">Calculates millisecond delay incurred when resolving conflicting flanker stimuli.</p>
+              <p className="text-sm text-slate-500">Calculates millisecond delay incurred when resolving conflicting flanker stimuli.</p>
             </div>
           </div>
         </div>
@@ -1571,21 +1572,21 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
             <div className="grid grid-cols-3 gap-3 w-full sm:w-auto">
               <div className="p-3.5 rounded-2xl bg-white border border-slate-200 text-center shadow-xs">
                 <span className="text-2xl mb-1 block">💻</span>
-                <span className="text-[11px] font-bold text-slate-500 block uppercase">Task Lab</span>
+                <span className="text-xs font-bold text-slate-500 block uppercase">Task Lab</span>
                 <span className={`text-xs font-extrabold px-2 py-0.5 rounded-full inline-block mt-1 ${taskFlag ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
                   {taskFlag ? 'Flagged' : 'Typical'}
                 </span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white border border-slate-200 text-center shadow-xs">
                 <span className="text-2xl mb-1 block">🏡</span>
-                <span className="text-[11px] font-bold text-slate-500 block uppercase">Home Scale</span>
+                <span className="text-xs font-bold text-slate-500 block uppercase">Home Scale</span>
                 <span className={`text-xs font-extrabold px-2 py-0.5 rounded-full inline-block mt-1 ${homeFlag ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
                   {homeFlag ? 'Criteria Met' : 'Sub-Clinical'}
                 </span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white border border-slate-200 text-center shadow-xs">
                 <span className="text-2xl mb-1 block">🏫</span>
-                <span className="text-[11px] font-bold text-slate-500 block uppercase">School Grid</span>
+                <span className="text-xs font-bold text-slate-500 block uppercase">School Grid</span>
                 <span className={`text-xs font-extrabold px-2 py-0.5 rounded-full inline-block mt-1 ${schoolFlag ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
                   {schoolFlag ? `${teacherFlaggedCount}/6 Factors` : 'Low Risk'}
                 </span>
@@ -1639,7 +1640,7 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
                     {inattentivePositive} of 9 symptoms marked Often / Very Often
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2">
+                <p className="text-sm text-slate-500 mt-2">
                   DSM-5-TR Criterion A1: Requires 6 or more symptoms persisting for &ge; 6 months to a degree inconsistent with developmental level.
                 </p>
               </div>
@@ -1658,7 +1659,7 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
                     {hyperactivePositive} of 9 symptoms marked Often / Very Often
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2">
+                <p className="text-sm text-slate-500 mt-2">
                   DSM-5-TR Criterion A2: Requires 6 or more symptoms persisting for &ge; 6 months with direct negative impact on social and academic functioning.
                 </p>
               </div>
@@ -1668,7 +1669,7 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
             <div className="overflow-x-auto rounded-2xl border border-slate-200">
               <table className="w-full min-w-[36rem] border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b-2 border-slate-300 bg-slate-100/90 text-slate-700 uppercase font-bold text-[11px] tracking-wider">
+                  <tr className="border-b-2 border-slate-300 bg-slate-100/90 text-slate-700 uppercase font-bold text-xs tracking-wider">
                     <th className="py-3 px-4 w-12 text-center">#</th>
                     <th className="py-3 px-4">Behavioral Symptom Description (DSM-5-TR Criterion)</th>
                     <th className="py-3 px-3 text-center">Never (0)</th>
@@ -1690,7 +1691,7 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
                         <td className="py-3 px-4 text-center font-bold text-slate-500 font-mono">{item.id}</td>
                         <td className="py-3 px-4">
                           <span className="font-semibold text-slate-900 block">{item.text}</span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">
+                          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">
                             {item.domain === 'inattention' ? 'Criterion A1 • Inattention' : 'Criterion A2 • Hyperactivity/Impulsivity'}
                           </span>
                         </td>
@@ -1766,7 +1767,7 @@ export function ParentAndTeacherTriangulationSection({record, name}: {record: Re
                       <span className="text-sm font-semibold text-slate-900 block leading-snug">
                         {tItem.text}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1 block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1 block">
                         Domain: {tItem.domain}
                       </span>
                     </div>
@@ -1820,7 +1821,7 @@ export function LaboratoryBiometricsSection({record, name}: {record: ReportRecor
             <span className={`inline-block text-xs font-extrabold px-3 py-1 rounded-full border mt-1 ${bio.dPrimeColor}`}>
               {bio.dPrimeTier}
             </span>
-            <p className="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Gaussian distance between signal and noise distributions. $d&apos; &gt; 1.6$ reflects intact target discrimination.
             </p>
           </div>
@@ -1836,7 +1837,7 @@ export function LaboratoryBiometricsSection({record, name}: {record: ReportRecor
             <span className="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300 mt-1">
               {bio.biasType}
             </span>
-            <p className="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               {bio.biasDescription}
             </p>
           </div>
@@ -1852,7 +1853,7 @@ export function LaboratoryBiometricsSection({record, name}: {record: ReportRecor
             <span className={`inline-block text-xs font-extrabold px-3 py-1 rounded-full border mt-1 ${bio.iivColor}`}>
               {bio.iivTier}
             </span>
-            <p className="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Standard deviation of reaction times. Intra-individual variability is a core biomarker of attentional stability.
             </p>
           </div>
@@ -1868,7 +1869,7 @@ export function LaboratoryBiometricsSection({record, name}: {record: ReportRecor
             <span className={`inline-block text-xs font-extrabold px-3 py-1 rounded-full border mt-1 ${bio.motorRestlessness.restlessnessColor}`}>
               {bio.motorRestlessness.restlessnessTier}
             </span>
-            <p className="text-[11px] text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
               Head displacement and postural shifts captured during continuous performance task blocks.
             </p>
           </div>
@@ -1885,24 +1886,24 @@ export function LaboratoryBiometricsSection({record, name}: {record: ReportRecor
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             <div className="p-3 rounded-xl bg-white border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 uppercase block">Block 1: Baseline</span>
+              <span className="text-xs font-bold text-slate-500 uppercase block">Block 1: Baseline</span>
               <span className="text-base font-extrabold text-slate-900 font-mono mt-0.5 block">RT ~ 420 ms</span>
-              <span className="text-[10px] text-emerald-700 font-semibold">Peak Vigilance</span>
+              <span className="text-xs text-emerald-700 font-semibold">Peak Vigilance</span>
             </div>
             <div className="p-3 rounded-xl bg-white border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 uppercase block">Block 2: Plateau</span>
+              <span className="text-xs font-bold text-slate-500 uppercase block">Block 2: Plateau</span>
               <span className="text-base font-extrabold text-slate-900 font-mono mt-0.5 block">RT ~ 445 ms</span>
-              <span className="text-[10px] text-emerald-700 font-semibold">Steady Pacing</span>
+              <span className="text-xs text-emerald-700 font-semibold">Steady Pacing</span>
             </div>
             <div className="p-3 rounded-xl bg-white border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 uppercase block">Block 3: Challenge</span>
+              <span className="text-xs font-bold text-slate-500 uppercase block">Block 3: Challenge</span>
               <span className="text-base font-extrabold text-slate-900 font-mono mt-0.5 block">RT ~ 480 ms</span>
-              <span className="text-[10px] text-amber-700 font-semibold">Mild Drift</span>
+              <span className="text-xs text-amber-700 font-semibold">Mild Drift</span>
             </div>
             <div className="p-3 rounded-xl bg-white border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 uppercase block">Block 4: Sustained</span>
+              <span className="text-xs font-bold text-slate-500 uppercase block">Block 4: Sustained</span>
               <span className="text-base font-extrabold text-slate-900 font-mono mt-0.5 block">RT ~ {420 + bio.vigilanceSlopeMs} ms</span>
-              <span className="text-[10px] text-slate-600 font-semibold">{bio.vigilanceDecayTier}</span>
+              <span className="text-xs text-slate-600 font-semibold">{bio.vigilanceDecayTier}</span>
             </div>
           </div>
         </div>
@@ -1958,7 +1959,7 @@ export function DifferentialDiagnosisSection({record, name}: {record: ReportReco
 
               {/* Supporting Biometric Indicators */}
               <div className="my-3 rounded-xl bg-white/80 border border-slate-200 p-3.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
                   Supporting Laboratory Evidence & Clinical Findings:
                 </span>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-slate-700">
@@ -2146,7 +2147,7 @@ export function SchoolAccommodationLetterSection({record, name}: {record: Report
                   <span>Book 1-on-1 Clinical Call (Included)</span>
                   <span>→</span>
                 </a>
-                <span className="text-[11px] font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-slate-500">
                   Zero extra fee • Included in your assessment
                 </span>
               </div>
@@ -2167,7 +2168,7 @@ export function SchoolAccommodationLetterSection({record, name}: {record: Report
               <p className="font-bold text-slate-900 text-sm">Lead Clinical Psychologist & Developmental Specialist</p>
               <p className="text-slate-600">Manas Healthcare & Neurodevelopmental Centre</p>
               <p className="text-slate-500 font-mono mt-1">RCI Registration License: RCI-DL-CLIN-2026</p>
-              <p className="text-[11px] text-amber-800 font-semibold mt-1">
+              <p className="text-sm text-amber-800 font-semibold mt-1">
                 Status: Pending 1-on-1 Consultation Sign-Off (Click button above to schedule)
               </p>
             </div>
@@ -2383,6 +2384,15 @@ export default function ReportTabs({record, name, roadmap}: {record: ReportRecor
         >
           🗓️ 4-Week Plan
         </button>
+
+        <Link
+          href="/team/iep-planner"
+          className="min-h-[44px] rounded-full border-2 border-teal-500 bg-teal-50 px-4 py-2 text-xs sm:text-sm font-bold text-teal-800 hover:bg-teal-100 shadow-sm cursor-pointer flex items-center gap-1.5 transition-all"
+          title="Open Clinical Decision Support IEP & 60-Minute Session Planner"
+        >
+          <span>⚡</span>
+          <span>Generate Clinical IEP & 60-Min Plan</span>
+        </Link>
 
         <button
           type="button"

@@ -14,7 +14,7 @@ export default function MiloPage() {
         <div className="leading-tight">
           <div className="flex items-center gap-1.5">
             <p className="font-bold text-lg leading-none">Milo</p>
-            <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Learning Guide</span>
+            <span className="rounded-full bg-white/25 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">Learning Guide</span>
           </div>
           <p className="text-xs text-white/90">Ask me anything · Here to help</p>
         </div>

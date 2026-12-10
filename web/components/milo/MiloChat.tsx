@@ -536,7 +536,7 @@ export default function MiloChat() {
         <button
           type="button"
           onClick={() => setSoundEnabled((s) => !s)}
-          className="flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-emerald-800 transition hover:bg-emerald-100/60"
+          className="flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100/60"
           aria-label={soundEnabled ? 'Mute owl hoot sound' : 'Enable owl hoot sound'}
         >
           {soundEnabled ? (
@@ -591,7 +591,7 @@ export default function MiloChat() {
                     >
                       <span>{nav.label}</span>
                       {nav.badge && (
-                        <span className="rounded bg-emerald-200/80 px-1.5 py-0.2 text-[10px] text-emerald-900">
+                        <span className="rounded bg-emerald-200/80 px-1.5 py-0.2 text-xs text-emerald-900">
                           {nav.badge}
                         </span>
                       )}
@@ -629,7 +629,7 @@ export default function MiloChat() {
               )}
               {m.role === 'milo' && m.logId && (
                 <div className="mt-1 flex items-center gap-1 text-xs">
-                  <span className="text-gray-400 text-[11px] mr-1">Helpful?</span>
+                  <span className="text-gray-400 text-xs mr-1">Helpful?</span>
                   <button
                     onClick={() => vote(i, 'up')}
                     aria-label="Helpful"
@@ -687,13 +687,13 @@ export default function MiloChat() {
       </div>
 
       <div className="flex items-center gap-1.5 border-t border-black/5 bg-[#faf8f4] px-3 py-1.5 text-xs text-foreground/70">
-        <span className="text-[11px] font-medium text-foreground/50 mr-1">Language:</span>
+        <span className="text-xs font-medium text-foreground/50 mr-1">Language:</span>
         {LANGUAGES.map((l) => (
           <button
             key={l.code}
             type="button"
             onClick={() => { setSelectedLang(l); try { sessionStorage.setItem(LANG_KEY, l.code) } catch {} }}
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${
               selectedLang.code === l.code
                 ? 'bg-card-green text-white shadow-xs'
                 : 'bg-white border border-black/10 text-foreground/70 hover:bg-emerald-50 hover:text-emerald-800'

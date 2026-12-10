@@ -8,7 +8,9 @@ node_modules/
 .venv/
 venv/
 __pycache__/
-web/data/
+web/data/db.json
+web/data/outbox/
+!web/data/clinical/
 .env
 .env.*
 !.env.example

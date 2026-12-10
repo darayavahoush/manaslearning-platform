@@ -1,0 +1,1610 @@
+{
+  "decision_codes": [
+    {
+      "Code": "LEVEL_UP",
+      "Decision": "Level up: move to the next level of the same skill",
+      "Why": "Accuracy and participation are high, the child is engaged, and the result is confirmed.",
+      "What the agent changes in the IEP": "Replace the goal with the next-level goal in the same domain (Goal_Progression_Map). Run the next-level version of the activity (Activity Bank Level_Variants). Set the provisional placement for the domain to the new level. Therapist approves."
+    },
+    {
+      "Code": "CONFIRM_NEXT",
+      "Decision": "Level-up candidate: confirm next week",
+      "Why": "Results look ready but there is only one session or rater this week.",
+      "What the agent changes in the IEP": "Keep the same goal and activity. Add a short set of next-level trials next week. Level up if the criteria are met again."
+    },
+    {
+      "Code": "CONTINUE_NEW_MATERIALS",
+      "Decision": "Continue the same activity with different materials",
+      "Why": "Accuracy is in the middle band (40% to 65%).",
+      "What the agent changes in the IEP": "Keep the goal, level and activity. Change one thing: the manipulatives or the presentation (Manipulative_Variations). Keep the prompts the same."
+    },
+    {
+      "Code": "SWITCH",
+      "Decision": "Switch to a different activity at the same level",
+      "Why": "The child is not engaged or interested, or accuracy is below 40%.",
+      "What the agent changes in the IEP": "Keep the goal and level. Choose another activity linked to the same goal at the same level (Goal_Alternatives). Log the old activity as not suitable for 4 weeks."
+    },
+    {
+      "Code": "REPLACE",
+      "Decision": "Re-place the skill level",
+      "Why": "Low accuracy persisted after two activity switches.",
+      "What the agent changes in the IEP": "Therapist re-assesses the domain with the skill ladder and checks barriers (sensory, health, comprehension, access, pain). The level may drop by one."
+    },
+    {
+      "Code": "HOLD_PARTICIPATION",
+      "Decision": "Hold: accuracy good but participation low",
+      "Why": "The child attempted fewer than 75% of the planned trials.",
+      "What the agent changes in the IEP": "Keep the goal and activity. Shorten the activity, add choice or motivation, and aim for at least 75% of planned trials attempted."
+    },
+    {
+      "Code": "HOLD_NO_THERAPIST",
+      "Decision": "Hold: no therapist data this week",
+      "Why": "Only parent or teacher data was received.",
+      "What the agent changes in the IEP": "Keep the plan. Schedule a therapist observation before any level change."
+    },
+    {
+      "Code": "HOLD_RETENTION",
+      "Decision": "Hold: skill not retained",
+      "Why": "The skill was not present at the start of the next session.",
+      "What the agent changes in the IEP": "Keep the plan. Check retention at the start of the next session and add spaced practice."
+    },
+    {
+      "Code": "HOLD_INVALID",
+      "Decision": "Hold: week not representative",
+      "Why": "Illness, poor sleep, seizure, major disruption or technical failure.",
+      "What the agent changes in the IEP": "Repeat next week with no change. Note the reason."
+    },
+    {
+      "Code": "INSUFFICIENT",
+      "Decision": "Not enough trials",
+      "Why": "Fewer than 5 attempted trials.",
+      "What the agent changes in the IEP": "Repeat. Aim for 5 to 10 trials per activity per session."
+    },
+    {
+      "Code": "PLATEAU_REVIEW",
+      "Decision": "Plateau: therapist review",
+      "Why": "Four weeks in the middle band with no upward trend.",
+      "What the agent changes in the IEP": "Therapist reviews: change the activity, adjust the support level, or re-place the skill."
+    },
+    {
+      "Code": "TOP_LEVEL",
+      "Decision": "Top of the bank: generalise or move on",
+      "Why": "The child is at L4 and meets the criteria.",
+      "What the agent changes in the IEP": "Move to generalisation goals (new people, places, materials) or to the next skill or grade curriculum (for spelling, the Grade Map)."
+    },
+    {
+      "Code": "REFER",
+      "Decision": "Pause and refer",
+      "Why": "A safety event, red flag or regression was reported.",
+      "What the agent changes in the IEP": "Pause the goal. Therapist reviews; refer to the doctor or specialist if indicated. Resume only after sign-off."
+    }
+  ],
+  "decision_rules": [
+    {
+      "Rule": "1",
+      "Title": "Safety first",
+      "What to do": "If any source reports a seizure, injury, loss of a skill, a choking or feeding event, severe distress or another red flag, the decision is REFER. Nothing else is applied."
+    },
+    {
+      "Rule": "2",
+      "Title": "Check the week is valid",
+      "What to do": "Illness, poor sleep, medication change, a seizure, major disruption or a technical failure makes the week not representative: HOLD_INVALID."
+    },
+    {
+      "Rule": "3",
+      "Title": "Enough data",
+      "What to do": "At least 5 attempted trials are needed (planned 5 to 10). Fewer gives INSUFFICIENT."
+    },
+    {
+      "Rule": "4",
+      "Title": "Engagement",
+      "What to do": "If mean engagement is below 2 on the 0 to 4 scale, or the child refused or was distressed, the decision is SWITCH to a different activity at the same level, even when accuracy is high. If accuracy stays high with the new activity, level up the next week."
+    },
+    {
+      "Rule": "5",
+      "Title": "Low accuracy",
+      "What to do": "Accuracy below 40%: SWITCH to a different activity at the same level. After 2 consecutive weeks of low-accuracy switches, REPLACE (therapist re-places the skill)."
+    },
+    {
+      "Rule": "6",
+      "Title": "Middle band",
+      "What to do": "Accuracy from 40% to 65% (inclusive): CONTINUE the same activity with different materials, level unchanged. After 4 weeks in the band with no upward trend: PLATEAU_REVIEW."
+    },
+    {
+      "Rule": "7",
+      "Title": "High accuracy",
+      "What to do": "Accuracy above 65%: check participation (at least 75% of planned trials attempted), therapist data present, at least 2 occasions, and retention. If all pass, LEVEL_UP (or TOP_LEVEL at L4). If participation is low: HOLD_PARTICIPATION. If no therapist data: HOLD_NO_THERAPIST. If one occasion: CONFIRM_NEXT. If not retained: HOLD_RETENTION."
+    },
+    {
+      "Rule": "8",
+      "Title": "Level up means the same skill",
+      "What to do": "Level up keeps the same domain and skill and moves to the next level (L1 to L2, L2 to L3, L3 to L4), using the next-level goal and the next-level version of the activity."
+    },
+    {
+      "Rule": "9",
+      "Title": "Accuracy definition",
+      "What to do": "A trial is correct if the child gives the target response at the planned prompt level or a lower prompt level. A trial that needed more help than planned counts as incorrect. Accuracy = correct divided by attempted."
+    },
+    {
+      "Rule": "10",
+      "Title": "Participation definition",
+      "What to do": "Participation = attempted trials divided by planned trials. Refused or missed trials count as not attempted."
+    },
+    {
+      "Rule": "11",
+      "Title": "Combine sources",
+      "What to do": "The therapist's data is the base. Teacher and parent data add to the number of occasions and are used to check generalisation. If their accuracy differs from the therapist's by more than 20 points, flag a generalisation gap. Parent or teacher data alone never triggers a level-up."
+    },
+    {
+      "Rule": "12",
+      "Title": "Several domains in one activity",
+      "What to do": "Each activity trains 3 to 4 domains, so decide for each goal and domain separately. Resolve conflicts: (a) REFER, HOLD or engagement SWITCH applies to the whole activity; (b) if goals diverge on level, run the activity at the lowest level among its active goals and give the upgraded goal a separate activity or step at the higher level."
+    },
+    {
+      "Rule": "13",
+      "Title": "Learning trends",
+      "What to do": "Compare with last week. A rise of 10 points or more is noted as learning. A fall of more than 15 points is flagged for fatigue, health or regression checks. A change of more than 40 points is flagged for the therapist to check data."
+    },
+    {
+      "Rule": "14",
+      "Title": "Goal met",
+      "What to do": "Separately from the weekly decision, a goal is marked 'met' when its own criterion (in the Goal Bank) is reached on 3 consecutive sessions. Then choose the next goal in the domain."
+    },
+    {
+      "Rule": "15",
+      "Title": "Therapist approval",
+      "What to do": "The agent proposes. The therapist can accept, edit or override any decision, with a reason. Nothing is shared with parents or teachers until approved."
+    }
+  ],
+  "goal_progression": [
+    {
+      "Goal ID": "SI-01",
+      "Domain": "SI",
+      "Sub-domain": "Tactile",
+      "Level": "L1",
+      "Next level, same sub-domain": "SI-02",
+      "Next level, same domain (alternatives)": "SI-04, SI-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SI-02",
+      "Domain": "SI",
+      "Sub-domain": "Tactile",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SI-07, SI-08",
+      "Lower level, same domain (for re-placement)": "SI-01, SI-03, SI-05"
+    },
+    {
+      "Goal ID": "SI-03",
+      "Domain": "SI",
+      "Sub-domain": "Vestibular",
+      "Level": "L1",
+      "Next level, same sub-domain": "SI-04",
+      "Next level, same domain (alternatives)": "SI-02, SI-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SI-04",
+      "Domain": "SI",
+      "Sub-domain": "Vestibular",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SI-07, SI-08",
+      "Lower level, same domain (for re-placement)": "SI-01, SI-03, SI-05"
+    },
+    {
+      "Goal ID": "SI-05",
+      "Domain": "SI",
+      "Sub-domain": "Proprioceptive",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SI-02, SI-04, SI-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SI-06",
+      "Domain": "SI",
+      "Sub-domain": "Auditory and Visual",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SI-07, SI-08",
+      "Lower level, same domain (for re-placement)": "SI-01, SI-03, SI-05"
+    },
+    {
+      "Goal ID": "SI-07",
+      "Domain": "SI",
+      "Sub-domain": "Self-regulation",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "SI-02, SI-04, SI-06"
+    },
+    {
+      "Goal ID": "SI-08",
+      "Domain": "SI",
+      "Sub-domain": "Stimming (support, not removal)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "SI-02, SI-04, SI-06"
+    },
+    {
+      "Goal ID": "RFX-01",
+      "Domain": "RFX",
+      "Sub-domain": "Fear Paralysis / Moro (startle and regulation)",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-02, RFX-03, RFX-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "RFX-02",
+      "Domain": "RFX",
+      "Sub-domain": "Palmar (hand control)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-05, RFX-06, RFX-07",
+      "Lower level, same domain (for re-placement)": "RFX-01"
+    },
+    {
+      "Goal ID": "RFX-03",
+      "Domain": "RFX",
+      "Sub-domain": "Plantar (feet and balance)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-05, RFX-06, RFX-07",
+      "Lower level, same domain (for re-placement)": "RFX-01"
+    },
+    {
+      "Goal ID": "RFX-04",
+      "Domain": "RFX",
+      "Sub-domain": "Rooting / Suckling (oral and face)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-05, RFX-06, RFX-07",
+      "Lower level, same domain (for re-placement)": "RFX-01"
+    },
+    {
+      "Goal ID": "RFX-05",
+      "Domain": "RFX",
+      "Sub-domain": "Spinal Galant (sitting tolerance)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-08",
+      "Lower level, same domain (for re-placement)": "RFX-02, RFX-03, RFX-04"
+    },
+    {
+      "Goal ID": "RFX-06",
+      "Domain": "RFX",
+      "Sub-domain": "Landau (postural extension)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-08",
+      "Lower level, same domain (for re-placement)": "RFX-02, RFX-03, RFX-04"
+    },
+    {
+      "Goal ID": "RFX-07",
+      "Domain": "RFX",
+      "Sub-domain": "Cross-body patterning",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "RFX-08",
+      "Lower level, same domain (for re-placement)": "RFX-02, RFX-03, RFX-04"
+    },
+    {
+      "Goal ID": "RFX-08",
+      "Domain": "RFX",
+      "Sub-domain": "Review (therapist)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "RFX-05, RFX-06, RFX-07"
+    },
+    {
+      "Goal ID": "GM-01",
+      "Domain": "GM",
+      "Sub-domain": "Balance",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-03, GM-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "GM-02",
+      "Domain": "GM",
+      "Sub-domain": "Jumping",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-03, GM-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "GM-03",
+      "Domain": "GM",
+      "Sub-domain": "Motor planning",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-05, GM-06",
+      "Lower level, same domain (for re-placement)": "GM-01, GM-02"
+    },
+    {
+      "Goal ID": "GM-04",
+      "Domain": "GM",
+      "Sub-domain": "Ball skills",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-05, GM-06",
+      "Lower level, same domain (for re-placement)": "GM-01, GM-02"
+    },
+    {
+      "Goal ID": "GM-05",
+      "Domain": "GM",
+      "Sub-domain": "Balance",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-07",
+      "Lower level, same domain (for re-placement)": "GM-03, GM-04"
+    },
+    {
+      "Goal ID": "GM-06",
+      "Domain": "GM",
+      "Sub-domain": "Midline and bilateral",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "GM-07",
+      "Lower level, same domain (for re-placement)": "GM-03, GM-04"
+    },
+    {
+      "Goal ID": "GM-07",
+      "Domain": "GM",
+      "Sub-domain": "Endurance and coordination",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "GM-05, GM-06"
+    },
+    {
+      "Goal ID": "FM-01",
+      "Domain": "FM",
+      "Sub-domain": "Grasp and release",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-03, FM-04, FM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "FM-02",
+      "Domain": "FM",
+      "Sub-domain": "Hand strength",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-03, FM-04, FM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "FM-03",
+      "Domain": "FM",
+      "Sub-domain": "Pre-writing strokes",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-06, FM-07",
+      "Lower level, same domain (for re-placement)": "FM-01, FM-02"
+    },
+    {
+      "Goal ID": "FM-04",
+      "Domain": "FM",
+      "Sub-domain": "Scissors",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-06, FM-07",
+      "Lower level, same domain (for re-placement)": "FM-01, FM-02"
+    },
+    {
+      "Goal ID": "FM-05",
+      "Domain": "FM",
+      "Sub-domain": "Pencil grasp",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-06, FM-07",
+      "Lower level, same domain (for re-placement)": "FM-01, FM-02"
+    },
+    {
+      "Goal ID": "FM-06",
+      "Domain": "FM",
+      "Sub-domain": "Bimanual",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-08",
+      "Lower level, same domain (for re-placement)": "FM-03, FM-04, FM-05"
+    },
+    {
+      "Goal ID": "FM-07",
+      "Domain": "FM",
+      "Sub-domain": "Shoulder stability",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "FM-08",
+      "Lower level, same domain (for re-placement)": "FM-03, FM-04, FM-05"
+    },
+    {
+      "Goal ID": "FM-08",
+      "Domain": "FM",
+      "Sub-domain": "Dexterity",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "FM-06, FM-07"
+    },
+    {
+      "Goal ID": "OM-01",
+      "Domain": "OM",
+      "Sub-domain": "Oral tactile",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "OM-03, OM-04, OM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "OM-02",
+      "Domain": "OM",
+      "Sub-domain": "Blowing",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "OM-03, OM-04, OM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "OM-03",
+      "Domain": "OM",
+      "Sub-domain": "Lips",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "OM-06, OM-07",
+      "Lower level, same domain (for re-placement)": "OM-01, OM-02"
+    },
+    {
+      "Goal ID": "OM-04",
+      "Domain": "OM",
+      "Sub-domain": "Tongue",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "OM-06, OM-07",
+      "Lower level, same domain (for re-placement)": "OM-01, OM-02"
+    },
+    {
+      "Goal ID": "OM-05",
+      "Domain": "OM",
+      "Sub-domain": "Jaw and chewing",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "OM-06, OM-07",
+      "Lower level, same domain (for re-placement)": "OM-01, OM-02"
+    },
+    {
+      "Goal ID": "OM-06",
+      "Domain": "OM",
+      "Sub-domain": "Breath support",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "OM-03, OM-04, OM-05"
+    },
+    {
+      "Goal ID": "OM-07",
+      "Domain": "OM",
+      "Sub-domain": "Lip closure",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "OM-03, OM-04, OM-05"
+    },
+    {
+      "Goal ID": "SP-01",
+      "Domain": "SP",
+      "Sub-domain": "Early sounds",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-04, SP-05, SP-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SP-02",
+      "Domain": "SP",
+      "Sub-domain": "Syllable shapes",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-04, SP-05, SP-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SP-03",
+      "Domain": "SP",
+      "Sub-domain": "Motor speech planning (suspected CAS)",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-04, SP-05, SP-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "SP-04",
+      "Domain": "SP",
+      "Sub-domain": "Target sound (word level)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-07",
+      "Lower level, same domain (for re-placement)": "SP-01, SP-02, SP-03"
+    },
+    {
+      "Goal ID": "SP-05",
+      "Domain": "SP",
+      "Sub-domain": "Final consonants",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-07",
+      "Lower level, same domain (for re-placement)": "SP-01, SP-02, SP-03"
+    },
+    {
+      "Goal ID": "SP-06",
+      "Domain": "SP",
+      "Sub-domain": "Syllable retention",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-07",
+      "Lower level, same domain (for re-placement)": "SP-01, SP-02, SP-03"
+    },
+    {
+      "Goal ID": "SP-07",
+      "Domain": "SP",
+      "Sub-domain": "Target sound (sentence level)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "SP-08",
+      "Lower level, same domain (for re-placement)": "SP-04, SP-05, SP-06"
+    },
+    {
+      "Goal ID": "SP-08",
+      "Domain": "SP",
+      "Sub-domain": "Conversation carryover",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "SP-07"
+    },
+    {
+      "Goal ID": "LRC-01",
+      "Domain": "LRC",
+      "Sub-domain": "Orienting",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-03, LRC-04, LRC-05, LRC-09",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LRC-02",
+      "Domain": "LRC",
+      "Sub-domain": "One-step directions",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-03, LRC-04, LRC-05, LRC-09",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LRC-03",
+      "Domain": "LRC",
+      "Sub-domain": "Two-step directions",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-06, LRC-07",
+      "Lower level, same domain (for re-placement)": "LRC-01, LRC-02"
+    },
+    {
+      "Goal ID": "LRC-04",
+      "Domain": "LRC",
+      "Sub-domain": "Vocabulary",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-06, LRC-07",
+      "Lower level, same domain (for re-placement)": "LRC-01, LRC-02"
+    },
+    {
+      "Goal ID": "LRC-05",
+      "Domain": "LRC",
+      "Sub-domain": "Concepts",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-06, LRC-07",
+      "Lower level, same domain (for re-placement)": "LRC-01, LRC-02"
+    },
+    {
+      "Goal ID": "LRC-06",
+      "Domain": "LRC",
+      "Sub-domain": "Wh-questions",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-08",
+      "Lower level, same domain (for re-placement)": "LRC-03, LRC-04, LRC-05, LRC-09"
+    },
+    {
+      "Goal ID": "LRC-07",
+      "Domain": "LRC",
+      "Sub-domain": "Auditory discrimination",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-08",
+      "Lower level, same domain (for re-placement)": "LRC-03, LRC-04, LRC-05, LRC-09"
+    },
+    {
+      "Goal ID": "LRC-08",
+      "Domain": "LRC",
+      "Sub-domain": "Complex directions",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "LRC-06, LRC-07"
+    },
+    {
+      "Goal ID": "LRC-09",
+      "Domain": "LRC",
+      "Sub-domain": "Active listening",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LRC-06, LRC-07",
+      "Lower level, same domain (for re-placement)": "LRC-01, LRC-02"
+    },
+    {
+      "Goal ID": "LEX-01",
+      "Domain": "LEX",
+      "Sub-domain": "Requesting",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-03, LEX-04, LEX-05, LEX-09",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LEX-02",
+      "Domain": "LEX",
+      "Sub-domain": "Word imitation",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-03, LEX-04, LEX-05, LEX-09",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LEX-03",
+      "Domain": "LEX",
+      "Sub-domain": "Two-word combinations",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-06, LEX-07",
+      "Lower level, same domain (for re-placement)": "LEX-01, LEX-02"
+    },
+    {
+      "Goal ID": "LEX-04",
+      "Domain": "LEX",
+      "Sub-domain": "Labelling",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-06, LEX-07",
+      "Lower level, same domain (for re-placement)": "LEX-01, LEX-02"
+    },
+    {
+      "Goal ID": "LEX-05",
+      "Domain": "LEX",
+      "Sub-domain": "AAC use",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-06, LEX-07",
+      "Lower level, same domain (for re-placement)": "LEX-01, LEX-02"
+    },
+    {
+      "Goal ID": "LEX-06",
+      "Domain": "LEX",
+      "Sub-domain": "Sentences",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-08",
+      "Lower level, same domain (for re-placement)": "LEX-03, LEX-04, LEX-05, LEX-09"
+    },
+    {
+      "Goal ID": "LEX-07",
+      "Domain": "LEX",
+      "Sub-domain": "Asking questions",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-08",
+      "Lower level, same domain (for re-placement)": "LEX-03, LEX-04, LEX-05, LEX-09"
+    },
+    {
+      "Goal ID": "LEX-08",
+      "Domain": "LEX",
+      "Sub-domain": "Narrative",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "LEX-06, LEX-07"
+    },
+    {
+      "Goal ID": "LEX-09",
+      "Domain": "LEX",
+      "Sub-domain": "Graded speaking exposure (selective profile)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LEX-06, LEX-07",
+      "Lower level, same domain (for re-placement)": "LEX-01, LEX-02"
+    },
+    {
+      "Goal ID": "PRAG-01",
+      "Domain": "PRAG",
+      "Sub-domain": "Joint attention",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-03, PRAG-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "PRAG-02",
+      "Domain": "PRAG",
+      "Sub-domain": "Turn-taking",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-03, PRAG-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "PRAG-03",
+      "Domain": "PRAG",
+      "Sub-domain": "Greetings",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-05, PRAG-06, PRAG-07",
+      "Lower level, same domain (for re-placement)": "PRAG-01, PRAG-02"
+    },
+    {
+      "Goal ID": "PRAG-04",
+      "Domain": "PRAG",
+      "Sub-domain": "Play",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-05, PRAG-06, PRAG-07",
+      "Lower level, same domain (for re-placement)": "PRAG-01, PRAG-02"
+    },
+    {
+      "Goal ID": "PRAG-05",
+      "Domain": "PRAG",
+      "Sub-domain": "Conversation",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-08",
+      "Lower level, same domain (for re-placement)": "PRAG-03, PRAG-04"
+    },
+    {
+      "Goal ID": "PRAG-06",
+      "Domain": "PRAG",
+      "Sub-domain": "Emotions",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-08",
+      "Lower level, same domain (for re-placement)": "PRAG-03, PRAG-04"
+    },
+    {
+      "Goal ID": "PRAG-07",
+      "Domain": "PRAG",
+      "Sub-domain": "Peer interaction",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "PRAG-08",
+      "Lower level, same domain (for re-placement)": "PRAG-03, PRAG-04"
+    },
+    {
+      "Goal ID": "PRAG-08",
+      "Domain": "PRAG",
+      "Sub-domain": "Non-literal language",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "PRAG-05, PRAG-06, PRAG-07"
+    },
+    {
+      "Goal ID": "BEH-01",
+      "Domain": "BEH",
+      "Sub-domain": "Transitions",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-03, BEH-04, BEH-05, BEH-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "BEH-02",
+      "Domain": "BEH",
+      "Sub-domain": "Waiting",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-03, BEH-04, BEH-05, BEH-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "BEH-03",
+      "Domain": "BEH",
+      "Sub-domain": "Flexibility",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-07",
+      "Lower level, same domain (for re-placement)": "BEH-01, BEH-02"
+    },
+    {
+      "Goal ID": "BEH-04",
+      "Domain": "BEH",
+      "Sub-domain": "Redirection",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-07",
+      "Lower level, same domain (for re-placement)": "BEH-01, BEH-02"
+    },
+    {
+      "Goal ID": "BEH-05",
+      "Domain": "BEH",
+      "Sub-domain": "Replacement behaviour",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-07",
+      "Lower level, same domain (for re-placement)": "BEH-01, BEH-02"
+    },
+    {
+      "Goal ID": "BEH-06",
+      "Domain": "BEH",
+      "Sub-domain": "Reward system",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-07",
+      "Lower level, same domain (for re-placement)": "BEH-01, BEH-02"
+    },
+    {
+      "Goal ID": "BEH-07",
+      "Domain": "BEH",
+      "Sub-domain": "Frustration",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "BEH-08",
+      "Lower level, same domain (for re-placement)": "BEH-03, BEH-04, BEH-05, BEH-06"
+    },
+    {
+      "Goal ID": "BEH-08",
+      "Domain": "BEH",
+      "Sub-domain": "Self-monitoring",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "BEH-07"
+    },
+    {
+      "Goal ID": "ATT-01",
+      "Domain": "ATT",
+      "Sub-domain": "Sustained attention",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-03, ATT-04, ATT-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "ATT-02",
+      "Domain": "ATT",
+      "Sub-domain": "Table tasks",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-03, ATT-04, ATT-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "ATT-03",
+      "Domain": "ATT",
+      "Sub-domain": "Selective attention",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-06, ATT-07, ATT-08",
+      "Lower level, same domain (for re-placement)": "ATT-01, ATT-02"
+    },
+    {
+      "Goal ID": "ATT-04",
+      "Domain": "ATT",
+      "Sub-domain": "Routine checklist",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-06, ATT-07, ATT-08",
+      "Lower level, same domain (for re-placement)": "ATT-01, ATT-02"
+    },
+    {
+      "Goal ID": "ATT-05",
+      "Domain": "ATT",
+      "Sub-domain": "Inhibition",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-06, ATT-07, ATT-08",
+      "Lower level, same domain (for re-placement)": "ATT-01, ATT-02"
+    },
+    {
+      "Goal ID": "ATT-06",
+      "Domain": "ATT",
+      "Sub-domain": "Sustained attention",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-09",
+      "Lower level, same domain (for re-placement)": "ATT-03, ATT-04, ATT-05"
+    },
+    {
+      "Goal ID": "ATT-07",
+      "Domain": "ATT",
+      "Sub-domain": "Task initiation",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-09",
+      "Lower level, same domain (for re-placement)": "ATT-03, ATT-04, ATT-05"
+    },
+    {
+      "Goal ID": "ATT-08",
+      "Domain": "ATT",
+      "Sub-domain": "Shifting",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ATT-09",
+      "Lower level, same domain (for re-placement)": "ATT-03, ATT-04, ATT-05"
+    },
+    {
+      "Goal ID": "ATT-09",
+      "Domain": "ATT",
+      "Sub-domain": "Organisation",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "ATT-06, ATT-07, ATT-08"
+    },
+    {
+      "Goal ID": "MEM-01",
+      "Domain": "MEM",
+      "Sub-domain": "Visual recall",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-03, MEM-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "MEM-02",
+      "Domain": "MEM",
+      "Sub-domain": "Action imitation",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-03, MEM-04",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "MEM-03",
+      "Domain": "MEM",
+      "Sub-domain": "Visual memory",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-05, MEM-06, MEM-07",
+      "Lower level, same domain (for re-placement)": "MEM-01, MEM-02"
+    },
+    {
+      "Goal ID": "MEM-04",
+      "Domain": "MEM",
+      "Sub-domain": "Auditory memory",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-05, MEM-06, MEM-07",
+      "Lower level, same domain (for re-placement)": "MEM-01, MEM-02"
+    },
+    {
+      "Goal ID": "MEM-05",
+      "Domain": "MEM",
+      "Sub-domain": "Auditory span",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-08",
+      "Lower level, same domain (for re-placement)": "MEM-03, MEM-04"
+    },
+    {
+      "Goal ID": "MEM-06",
+      "Domain": "MEM",
+      "Sub-domain": "Working memory",
+      "Level": "L3",
+      "Next level, same sub-domain": "MEM-08",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "MEM-03, MEM-04"
+    },
+    {
+      "Goal ID": "MEM-07",
+      "Domain": "MEM",
+      "Sub-domain": "Strategy use",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "MEM-08",
+      "Lower level, same domain (for re-placement)": "MEM-03, MEM-04"
+    },
+    {
+      "Goal ID": "MEM-08",
+      "Domain": "MEM",
+      "Sub-domain": "Working memory",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "MEM-05, MEM-06, MEM-07"
+    },
+    {
+      "Goal ID": "COG-01",
+      "Domain": "COG",
+      "Sub-domain": "Matching and sorting",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-03, COG-04, COG-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "COG-02",
+      "Domain": "COG",
+      "Sub-domain": "Problem solving",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-03, COG-04, COG-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "COG-03",
+      "Domain": "COG",
+      "Sub-domain": "Categorising",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-06, COG-07",
+      "Lower level, same domain (for re-placement)": "COG-01, COG-02"
+    },
+    {
+      "Goal ID": "COG-04",
+      "Domain": "COG",
+      "Sub-domain": "Sequencing",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-06, COG-07",
+      "Lower level, same domain (for re-placement)": "COG-01, COG-02"
+    },
+    {
+      "Goal ID": "COG-05",
+      "Domain": "COG",
+      "Sub-domain": "Visual perception",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-06, COG-07",
+      "Lower level, same domain (for re-placement)": "COG-01, COG-02"
+    },
+    {
+      "Goal ID": "COG-06",
+      "Domain": "COG",
+      "Sub-domain": "Reasoning",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-08",
+      "Lower level, same domain (for re-placement)": "COG-03, COG-04, COG-05"
+    },
+    {
+      "Goal ID": "COG-07",
+      "Domain": "COG",
+      "Sub-domain": "Visual discrimination",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "COG-08",
+      "Lower level, same domain (for re-placement)": "COG-03, COG-04, COG-05"
+    },
+    {
+      "Goal ID": "COG-08",
+      "Domain": "COG",
+      "Sub-domain": "Logical problem solving",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "COG-06, COG-07"
+    },
+    {
+      "Goal ID": "LIT-01",
+      "Domain": "LIT",
+      "Sub-domain": "Pre-phonics listening",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LIT-02",
+      "Domain": "LIT",
+      "Sub-domain": "Syllables and rhyme",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "LIT-03",
+      "Domain": "LIT",
+      "Sub-domain": "Initial sounds",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-04",
+      "Domain": "LIT",
+      "Sub-domain": "Letter-sound knowledge",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-05",
+      "Domain": "LIT",
+      "Sub-domain": "Blending",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-06",
+      "Domain": "LIT",
+      "Sub-domain": "Segmenting",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-07",
+      "Domain": "LIT",
+      "Sub-domain": "Word families and sight words",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-08",
+      "Domain": "LIT",
+      "Sub-domain": "Vowel patterns",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-09",
+      "Domain": "LIT",
+      "Sub-domain": "Syllable division",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-10",
+      "Domain": "LIT",
+      "Sub-domain": "Fluency and comprehension",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15"
+    },
+    {
+      "Goal ID": "LIT-11",
+      "Domain": "LIT",
+      "Sub-domain": "Syllable counting (chin and clap)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-12",
+      "Domain": "LIT",
+      "Sub-domain": "Sight words (weekly set)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15",
+      "Lower level, same domain (for re-placement)": "LIT-01, LIT-02"
+    },
+    {
+      "Goal ID": "LIT-13",
+      "Domain": "LIT",
+      "Sub-domain": "Sight words (fluency)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-14",
+      "Domain": "LIT",
+      "Sub-domain": "Short and long vowel patterns",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-15",
+      "Domain": "LIT",
+      "Sub-domain": "Vocabulary",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-16",
+      "Domain": "LIT",
+      "Sub-domain": "Dictionary, synonyms and antonyms",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-17",
+      "Domain": "LIT",
+      "Sub-domain": "Root words and word stems",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-18",
+      "Domain": "LIT",
+      "Sub-domain": "Greek and Latin roots",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15"
+    },
+    {
+      "Goal ID": "LIT-19",
+      "Domain": "LIT",
+      "Sub-domain": "Describe a picture",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-20",
+      "Domain": "LIT",
+      "Sub-domain": "Read and retell",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "LIT-10, LIT-18, LIT-21",
+      "Lower level, same domain (for re-placement)": "LIT-03, LIT-04, LIT-05, LIT-06, LIT-11, LIT-12"
+    },
+    {
+      "Goal ID": "LIT-21",
+      "Domain": "LIT",
+      "Sub-domain": "Story burger (comprehension organiser)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "LIT-07, LIT-08, LIT-09, LIT-13, LIT-14, LIT-15"
+    },
+    {
+      "Goal ID": "WRI-01",
+      "Domain": "WRI",
+      "Sub-domain": "Name writing",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "WRI-02",
+      "Domain": "WRI",
+      "Sub-domain": "Letter formation",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13",
+      "Lower level, same domain (for re-placement)": "WRI-01, WRI-09"
+    },
+    {
+      "Goal ID": "WRI-03",
+      "Domain": "WRI",
+      "Sub-domain": "Spacing",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13",
+      "Lower level, same domain (for re-placement)": "WRI-01, WRI-09"
+    },
+    {
+      "Goal ID": "WRI-04",
+      "Domain": "WRI",
+      "Sub-domain": "CVC spelling",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13",
+      "Lower level, same domain (for re-placement)": "WRI-01, WRI-09"
+    },
+    {
+      "Goal ID": "WRI-05",
+      "Domain": "WRI",
+      "Sub-domain": "Letter size and closure",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-08, WRI-14, WRI-15, WRI-16, WRI-17",
+      "Lower level, same domain (for re-placement)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11"
+    },
+    {
+      "Goal ID": "WRI-06",
+      "Domain": "WRI",
+      "Sub-domain": "Sentence writing",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-08, WRI-14, WRI-15, WRI-16, WRI-17",
+      "Lower level, same domain (for re-placement)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11"
+    },
+    {
+      "Goal ID": "WRI-07",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling patterns",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-08, WRI-14, WRI-15, WRI-16, WRI-17",
+      "Lower level, same domain (for re-placement)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11"
+    },
+    {
+      "Goal ID": "WRI-08",
+      "Domain": "WRI",
+      "Sub-domain": "Paragraph",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13"
+    },
+    {
+      "Goal ID": "WRI-09",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: oral foundations (Map Level 1)",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "WRI-10",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: CVC and early rules (Map Level 2)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13",
+      "Lower level, same domain (for re-placement)": "WRI-01, WRI-09"
+    },
+    {
+      "Goal ID": "WRI-11",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: short and long vowel phase (Map Level 3)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13",
+      "Lower level, same domain (for re-placement)": "WRI-01, WRI-09"
+    },
+    {
+      "Goal ID": "WRI-12",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: suffix and magic E phase (Map Level 4)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-08, WRI-14, WRI-15, WRI-16, WRI-17",
+      "Lower level, same domain (for re-placement)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11"
+    },
+    {
+      "Goal ID": "WRI-13",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: Y-rules and diphthong positions (Map Level 5)",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "WRI-08, WRI-14, WRI-15, WRI-16, WRI-17",
+      "Lower level, same domain (for re-placement)": "WRI-02, WRI-03, WRI-04, WRI-10, WRI-11"
+    },
+    {
+      "Goal ID": "WRI-14",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: affixes and /sh/ (Map Level 6)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13"
+    },
+    {
+      "Goal ID": "WRI-15",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: all rules in real writing (Map Level 7)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13"
+    },
+    {
+      "Goal ID": "WRI-16",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: Latin and Greek roots (Map Levels 8 and 9)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13"
+    },
+    {
+      "Goal ID": "WRI-17",
+      "Domain": "WRI",
+      "Sub-domain": "Spelling rules: independent proofreading (Map Levels 10 to 12)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "WRI-05, WRI-06, WRI-07, WRI-12, WRI-13"
+    },
+    {
+      "Goal ID": "NUM-01",
+      "Domain": "NUM",
+      "Sub-domain": "Counting",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-03, NUM-04, NUM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "NUM-02",
+      "Domain": "NUM",
+      "Sub-domain": "Number recognition",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-03, NUM-04, NUM-05",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "NUM-03",
+      "Domain": "NUM",
+      "Sub-domain": "Quantity and order",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-06, NUM-07, NUM-08",
+      "Lower level, same domain (for re-placement)": "NUM-01, NUM-02"
+    },
+    {
+      "Goal ID": "NUM-04",
+      "Domain": "NUM",
+      "Sub-domain": "Add and subtract (to 10)",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-06, NUM-07, NUM-08",
+      "Lower level, same domain (for re-placement)": "NUM-01, NUM-02"
+    },
+    {
+      "Goal ID": "NUM-05",
+      "Domain": "NUM",
+      "Sub-domain": "Patterns",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-06, NUM-07, NUM-08",
+      "Lower level, same domain (for re-placement)": "NUM-01, NUM-02"
+    },
+    {
+      "Goal ID": "NUM-06",
+      "Domain": "NUM",
+      "Sub-domain": "Place value and skip counting",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-09",
+      "Lower level, same domain (for re-placement)": "NUM-03, NUM-04, NUM-05"
+    },
+    {
+      "Goal ID": "NUM-07",
+      "Domain": "NUM",
+      "Sub-domain": "Operations and word problems",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-09",
+      "Lower level, same domain (for re-placement)": "NUM-03, NUM-04, NUM-05"
+    },
+    {
+      "Goal ID": "NUM-08",
+      "Domain": "NUM",
+      "Sub-domain": "Time and money",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "NUM-09",
+      "Lower level, same domain (for re-placement)": "NUM-03, NUM-04, NUM-05"
+    },
+    {
+      "Goal ID": "NUM-09",
+      "Domain": "NUM",
+      "Sub-domain": "Multiplication and fractions",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "NUM-06, NUM-07, NUM-08"
+    },
+    {
+      "Goal ID": "ADL-01",
+      "Domain": "ADL",
+      "Sub-domain": "Hand washing",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-03, ADL-04, ADL-05, ADL-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "ADL-02",
+      "Domain": "ADL",
+      "Sub-domain": "Face washing",
+      "Level": "L1",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-03, ADL-04, ADL-05, ADL-06",
+      "Lower level, same domain (for re-placement)": ""
+    },
+    {
+      "Goal ID": "ADL-03",
+      "Domain": "ADL",
+      "Sub-domain": "Tooth brushing",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-07, ADL-08",
+      "Lower level, same domain (for re-placement)": "ADL-01, ADL-02"
+    },
+    {
+      "Goal ID": "ADL-04",
+      "Domain": "ADL",
+      "Sub-domain": "Dressing",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-07, ADL-08",
+      "Lower level, same domain (for re-placement)": "ADL-01, ADL-02"
+    },
+    {
+      "Goal ID": "ADL-05",
+      "Domain": "ADL",
+      "Sub-domain": "Self-feeding",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-07, ADL-08",
+      "Lower level, same domain (for re-placement)": "ADL-01, ADL-02"
+    },
+    {
+      "Goal ID": "ADL-06",
+      "Domain": "ADL",
+      "Sub-domain": "Toileting routine",
+      "Level": "L2",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-07, ADL-08",
+      "Lower level, same domain (for re-placement)": "ADL-01, ADL-02"
+    },
+    {
+      "Goal ID": "ADL-07",
+      "Domain": "ADL",
+      "Sub-domain": "Grooming",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-09",
+      "Lower level, same domain (for re-placement)": "ADL-03, ADL-04, ADL-05, ADL-06"
+    },
+    {
+      "Goal ID": "ADL-08",
+      "Domain": "ADL",
+      "Sub-domain": "Home routines",
+      "Level": "L3",
+      "Next level, same sub-domain": "None in same sub-domain",
+      "Next level, same domain (alternatives)": "ADL-09",
+      "Lower level, same domain (for re-placement)": "ADL-03, ADL-04, ADL-05, ADL-06"
+    },
+    {
+      "Goal ID": "ADL-09",
+      "Domain": "ADL",
+      "Sub-domain": "Personal care (individual)",
+      "Level": "L4",
+      "Next level, same sub-domain": "Top of bank: generalise or move to next skill",
+      "Next level, same domain (alternatives)": "",
+      "Lower level, same domain (for re-placement)": "ADL-07, ADL-08"
+    }
+  ]
+}

@@ -395,15 +395,15 @@ const CSS = `
 .cr-btn{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid #3F6F5C;background:#3F6F5C;color:#fff;font-weight:700;cursor:pointer}
 .cr-btn.ghost{background:transparent;color:#1F1B16;border-color:#8A7F6E}
 .cr-btn:focus-visible{outline:3px solid #1F1B16;outline-offset:3px}
-.cr-paper{max-width:820px;margin:18px auto;padding:34px 38px;background:#fff;box-shadow:0 2px 18px rgba(60,50,30,.15);font-size:14px}
+.cr-paper{max-width:820px;margin:18px auto;padding:34px 38px;background:#fff;box-shadow:0 2px 18px rgba(60,50,30,.15);font-size:15px}
 .cr-paper h1{font-size:24px;margin:2px 0 12px;line-height:1.25}
 .cr-paper h2{font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:#3F6F5C}
 .cr-kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6F4A1F;margin:0}
 .cr-sec{margin:0 0 22px}
 .cr-box{border:1.5px solid #8A7F6E;border-radius:10px;padding:14px 18px;background:#FBF8F1}
 .cr-paper ul{margin:0;padding-left:20px}.cr-paper li{margin:0 0 5px}
-.cr-small{font-size:12px;color:#51493E;margin:6px 0 0}
-.cr-note{font-size:12px;color:#51493E;margin-top:3px;font-style:italic}
+.cr-small{font-size:13px;color:#51493E;margin:6px 0 0}
+.cr-note{font-size:13px;color:#51493E;margin-top:3px;font-style:italic}
 .cr-none{color:#6F665A;font-style:italic}
 .cr-table,.cr-meta{width:100%;border-collapse:collapse}
 .cr-table th,.cr-table td,.cr-meta th,.cr-meta td{border:1px solid #CFC5AE;padding:7px 10px;text-align:left;vertical-align:top}
@@ -414,13 +414,13 @@ const CSS = `
 .cr-wrap{width:100%;border-collapse:collapse}
 .cr-wrap>tbody>tr>td,.cr-wrap>tfoot>tr>td{padding:0;border:0;vertical-align:top}
 .cr-wrap>tfoot{display:none}
-.cr-pfoot{font-size:10px;color:#51493E;border-top:1px solid #CFC5AE!important;padding-top:6px!important}
+.cr-pfoot{font-size:12px;color:#51493E;border-top:1px solid #CFC5AE!important;padding-top:6px!important}
 .cr-paper h2{break-after:avoid}
 .cr-inline{display:inline-block;width:170px;border-bottom:1px solid #1F1B16}
 .cr-lines span{display:block;height:28px;border-bottom:1px solid #8A7F6E}
 .cr-appx h3,.cr-game h3{font-size:13px;margin:14px 0 4px}
 .cr-game{break-inside:avoid}
-.cr-mini{width:100%;border-collapse:collapse;font-size:12px}
+.cr-mini{width:100%;border-collapse:collapse;font-size:13px}
 .cr-mini th,.cr-mini td{border:1px solid #CFC5AE;padding:4px 8px;text-align:left;vertical-align:top}
 .cr-mini th{background:#F4ECDC}
 @media (max-width:640px){.cr-paper{padding:20px 16px;margin:0}}

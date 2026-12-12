@@ -1,9 +1,11 @@
+import { requireTeam } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { parseKidAssessmentPdf } from '@/lib/iep/pdf-parser'
 
 const MAX_PDF_BYTES = 20 * 1024 * 1024 // 20 MB
 
 export async function POST(req: NextRequest) {
+  if (!(await requireTeam(req))) return NextResponse.json({ error: 'Please sign in on the team page first.' }, { status: 401 })
   try {
     const formData = await req.formData()
     const file = formData.get('file')

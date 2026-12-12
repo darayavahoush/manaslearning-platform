@@ -1,3 +1,4 @@
+import { requireTeam } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import goalBankData from '@/data/clinical/goal_bank.json'
 import activityBankData from '@/data/clinical/activity_bank.json'
@@ -24,6 +25,7 @@ You strictly ground your answers in the M.A.N.A.S Clinical Repository:
 Always provide concise, empathetic, actionable clinical recommendations. Always position your suggestions as clinical decision support for therapist review.`
 
 export async function POST(req: NextRequest) {
+  if (!(await requireTeam(req))) return NextResponse.json({ error: 'Please sign in on the team page first.' }, { status: 401 })
   try {
     const { message, childContext, conversationHistory } = await req.json()
     if (!message) {

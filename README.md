@@ -61,7 +61,7 @@
 - **Language**: TypeScript & React 19
 - **Styling**: Tailwind CSS + Bespoke Custom Design System (`InTheirWorld.css`)
 - **Audio Synthesis**: Native Web Audio API (custom multi-frequency sine/saw oscillators & white-noise filters)
-- **Deployment**: Vercel Production (`edge` & `serverless` runtime)
+- **Deployment**: Netlify (web app) and Azure Container Apps (Milo backend)
 - **RAG Backend**: Azure OpenAI (`gpt-5.4-nano`) + Azure AI Search (`vaakbot-docs`)
 
 ---
@@ -239,14 +239,8 @@ npm run build
 ```
 Generates 18/18 static pages with zero type or lint errors.
 
-### Vercel Deployment
-Deploy from the repository root:
-```bash
-cd ..
-vercel --prod --yes
-```
-- **Live Production URL**: [web-vert-nu-vcsh56lv8l.vercel.app](https://web-vert-nu-vcsh56lv8l.vercel.app)
-- **Direct ITW Experience**: [web-vert-nu-vcsh56lv8l.vercel.app/experience](https://web-vert-nu-vcsh56lv8l.vercel.app/experience)
+### Netlify Deployment
+Netlify builds from GitHub using `netlify.toml`. Set the environment variables listed in `web/.env.example`, plus `LIVE_ORIGIN` (the site being proxied, never this app's own domain).
 
 ---
 

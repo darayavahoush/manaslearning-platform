@@ -1,5 +1,5 @@
 // Data layer. One JSON document, stored in Azure Blob Storage when AZURE_STORAGE_CONNECTION_STRING is set
-// (required on Vercel, whose disk is read-only) and in a local file otherwise (development).
+// (required in production, whose disk is read-only) and in a local file otherwise (development).
 // Writes are checked against the blob's ETag, so two simultaneous requests can never overwrite each other:
 // the loser re-reads and retries. Change data with updateDB(); readDB() is for read-only paths.
 import fs from 'node:fs'
@@ -130,7 +130,8 @@ function fileSave(db: DB) {
 }
 
 function requireBackend() {
-  if (!CONN && process.env.VERCEL) throw new Error('AZURE_STORAGE_CONNECTION_STRING is not set. Vercel\'s disk is read-only, so the app needs Azure Blob Storage.')
+  // Netlify functions run on AWS Lambda, where local files do not persist.
+  if (!CONN && process.env.AWS_LAMBDA_FUNCTION_NAME) throw new Error('AZURE_STORAGE_CONNECTION_STRING is not set, so the app has nowhere to keep bookings.')
 }
 
 async function load(): Promise<Loaded> {

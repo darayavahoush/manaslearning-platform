@@ -191,6 +191,15 @@ const INITIAL_CALLS: IEPCallRecord[] = [
   },
 ]
 
+// The IEP APIs are team-only: send the token saved by the /team sign-in.
+function teamKey(): string {
+  try {
+    return JSON.parse(sessionStorage.getItem('team-auth-session') || '{}').token || ''
+  } catch {
+    return ''
+  }
+}
+
 export default function IEPPlannerPage() {
   // Intake State
   const [profile, setProfile] = useState<ChildProfile>({
@@ -350,6 +359,7 @@ export default function IEPPlannerPage() {
       fd.append('file', file)
       const res = await fetch('/api/iep/parse-pdf', {
         method: 'POST',
+        headers: { 'x-team-key': teamKey() },
         body: fd,
       })
       const data = await res.json()
@@ -460,7 +470,7 @@ export default function IEPPlannerPage() {
     try {
       const res = await fetch('/api/iep/export-docx', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-team-key': teamKey() },
         body: JSON.stringify({ iep: iepDoc, sessionPlan }),
       })
       if (!res.ok) throw new Error('Export failed')
@@ -507,7 +517,7 @@ export default function IEPPlannerPage() {
     try {
       const res = await fetch('/api/iep/calls', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-team-key': teamKey() },
         body: JSON.stringify({
           childName: profile.childName,
           callType: newCallType,
@@ -572,7 +582,7 @@ export default function IEPPlannerPage() {
     try {
       const res = await fetch('/api/iep/copilot', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-team-key': teamKey() },
         body: JSON.stringify({
           message: userText,
           childContext: {

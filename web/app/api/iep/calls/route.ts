@@ -1,3 +1,4 @@
+import { requireTeam } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import type { IEPCallRecord, IEPCallGoalProgress, IEPCallActionItem } from '@/lib/iep/types'
 
@@ -122,6 +123,7 @@ function fallbackClinicalSummarizer(transcript: string, childName: string, callT
 }
 
 export async function POST(req: NextRequest) {
+  if (!(await requireTeam(req))) return NextResponse.json({ error: 'Please sign in on the team page first.' }, { status: 401 })
   try {
     const contentType = req.headers.get('content-type') || ''
     let childName = 'Child'

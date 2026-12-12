@@ -2,17 +2,14 @@
 import ItwLeaves from './ItwLeaves'
 import {Component, useEffect, useState, type ComponentType, type ReactNode} from 'react'
 
-const ORIGINAL = 'https://intheirworld.vercel.app'
-
 function Problem({message}: {message: string}) {
   return (
     <div className="mx-auto max-w-3xl p-6 text-lg">
       <p className="font-semibold text-red-700">The experience could not start here.</p>
       <p className="mt-1 break-words text-black/70">{message}</p>
       <p className="mt-3">
-        <a className="text-primary underline" href={ORIGINAL} target="_blank" rel="noopener noreferrer">Open the original in a new tab</a>
+        <a className="text-primary underline" href="/experience">Reload the experience</a>
       </p>
-      <iframe title="In Their World (original)" src={ORIGINAL} className="mt-4 h-[80vh] w-full rounded-xl border-0" />
     </div>
   )
 }

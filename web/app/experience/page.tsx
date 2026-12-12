@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: 'In Their World — Experience What They Feel | Manas Learning',
     description:
       'First-person interactive simulations and illustrated storybooks of autism, ADHD, dyslexia, and speech differences. Evidence-grounded, empathetic and paired with practical accommodations.',
-    url: 'https://web-vert-nu-vcsh56lv8l.vercel.app/experience',
+    url: 'https://www.manaslearning.com/experience',
     siteName: 'Manas Learning',
     images: [
       {

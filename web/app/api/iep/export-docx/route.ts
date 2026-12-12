@@ -1,9 +1,11 @@
+import { requireTeam } from '@/lib/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { Packer } from 'docx'
 import { buildIEPWordDocument } from '@/lib/iep/docx-builder'
 import type { IEPDocument, ReadySessionPlan } from '@/lib/iep/types'
 
 export async function POST(req: NextRequest) {
+  if (!(await requireTeam(req))) return NextResponse.json({ error: 'Please sign in on the team page first.' }, { status: 401 })
   try {
     const body = await req.json()
     const { iep, sessionPlan } = body as { iep: IEPDocument; sessionPlan: ReadySessionPlan }

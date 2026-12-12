@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root { --background: #fffaec; --foreground: #222; }
+/* Larger base text (rem-based sizes scale with this) */
+html { font-size: 112.5%; }
 
 @theme inline {
   --color-background: var(--background);
@@ -111,4 +113,10 @@ body.itw-dark .itw-main-footer .itw-footer-sub a {
 html.dark .itw-main-footer .itw-footer-sub a:hover,
 body.itw-dark .itw-main-footer .itw-footer-sub a:hover {
   color: #0a66c2 !important;
+}
+
+/* Print / save-as-PDF of the report: hide controls, drop dark backdrops */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
 }

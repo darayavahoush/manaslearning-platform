@@ -27,6 +27,8 @@ export type ItemResult = {
   /** Times the child pressed "Read to me" on this question. */
   audio: number
   skipped: boolean
+  /** The child went back and answered this question again. Reaction time is not recorded for these. */
+  revisited?: boolean
 }
 
 function speakable(item: QuizItem): string {
@@ -59,6 +61,8 @@ export default function QuizRunner({ items, onFinish, accent = '#9DC3AE' }: { it
   const firstMs = useRef<number | null>(null)
   const audio = useRef(0)
   const finished = useRef(false)
+  const restored = useRef<string | null>(null)
+  const revisited = useRef<Set<string>>(new Set())
   const heading = useRef<HTMLHeadingElement>(null)
   const item = items[i]
   const sections = useMemo(() => Array.from(new Set(items.map((x) => x.section))), [items])
@@ -68,7 +72,8 @@ export default function QuizRunner({ items, onFinish, accent = '#9DC3AE' }: { it
 
   // reset per question
   useEffect(() => {
-    setPicked(null)
+    setPicked(restored.current)
+    restored.current = null
     firstMs.current = null
     audio.current = 0
     shownAt.current = performance.now()
@@ -106,15 +111,28 @@ export default function QuizRunner({ items, onFinish, accent = '#9DC3AE' }: { it
       section: item.section,
       chosenId: chosen,
       correct: item.correctId !== undefined && chosen !== null ? chosen === item.correctId : null,
-      ms: skipped ? null : firstMs.current,
+      // reaction time would be distorted on a second look, so it is not recorded for revisited questions
+      ms: skipped || revisited.current.has(item.id) ? null : firstMs.current,
       audio: audio.current,
       skipped,
+      ...(revisited.current.has(item.id) ? { revisited: true } : {}),
     })
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
     if (i + 1 >= items.length) {
       finished.current = true
       onFinish(results.current.slice())
     } else setI(i + 1)
+  }
+
+  function goBack() {
+    if (i === 0 || finished.current) return
+    const prev = results.current.pop()
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    if (prev) {
+      revisited.current.add(prev.id)
+      restored.current = prev.chosenId
+    }
+    setI(i - 1)
   }
 
   const last = i + 1 >= items.length
@@ -167,6 +185,9 @@ export default function QuizRunner({ items, onFinish, accent = '#9DC3AE' }: { it
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
+            {i > 0 && (
+              <button type="button" className="qr-pill" style={{ minHeight: 48 }} onClick={goBack}>← Previous</button>
+            )}
             {speechOk && (
               <button type="button" className="qr-pill" style={{ minHeight: 48 }} onClick={() => { audio.current += 1; say(speakable(item)) }}>
                 🔊 Read to me

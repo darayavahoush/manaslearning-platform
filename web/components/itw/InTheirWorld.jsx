@@ -2793,6 +2793,8 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
   const [running, setRunning] = useState(true);
   const [paused, setPaused] = useState(false);
   const [focusSpotlight, setFocusSpotlight] = useState(mode === "supported");
+  // Focus Shield support: pings that would have arrived are caught and counted instead of shown
+  const [blockedPings, setBlockedPings] = useState([]);
 
   const startTimeRef = useRef(0);
   const timerIntervalRef = useRef(null);
@@ -2931,6 +2933,21 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
       }
     } catch {}
   }, [soundOn]);
+
+  // Focus Shield (supported run): the same pings as the Distraction Storm arrive, but are silently caught
+  useEffect(() => {
+    if (mode !== "supported" || supportType !== "filter" || paused || !running) return undefined;
+    const pings = [
+      { delay: 800, label: "Discord • #study-buddies" },
+      { delay: 2400, label: "Calendar reminder" },
+      { delay: 4800, label: "Delivery alert" },
+      { delay: 7200, label: "WhatsApp • Family Group" },
+      { delay: 9800, label: "Spotify now playing" },
+      { delay: 12500, label: "Trending news" },
+    ];
+    const timers = pings.map((x) => setTimeout(() => setBlockedPings((prev) => [...prev, x.label]), x.delay));
+    return () => timers.forEach(clearTimeout);
+  }, [mode, supportType, paused, running]);
 
   // Dynamic Distraction Generator for interrupted mode: Multi-font, multi-color pop-ins
   useEffect(() => {
@@ -3149,16 +3166,51 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
           )}
         </div>
 
+        {/* What the chosen support actually does */}
+        {mode === "supported" && supportType === "checklist" && (
+          <div style={{ border: "2px solid var(--itw-adhd)", borderRadius: 12, padding: "10px 14px", marginBottom: 14, background: "var(--itw-adhd-soft)" }} aria-label="Pinned checklist">
+            <div style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--itw-adhd)", marginBottom: 6 }}>📌 Pinned checklist</div>
+            <div style={{ fontSize: 14, color: "var(--itw-text)", lineHeight: 1.7 }}>
+              <div>✅ Read the brief</div>
+              {currentTask.targets.map((t, i) => (
+                <div key={t}>{selectedKeywords.includes(t) ? "✅" : "⬜"} Find concept {i + 1}{selectedKeywords.includes(t) ? `: ${t}` : ""}</div>
+              ))}
+              <div>{selectedKeywords.length === 3 ? "✅" : "⬜"} Done</div>
+            </div>
+          </div>
+        )}
+        {mode === "supported" && supportType === "filter" && (
+          <div style={{ border: "2px solid var(--itw-adhd)", borderRadius: 12, padding: "10px 14px", marginBottom: 14, background: "var(--itw-adhd-soft)" }} aria-live="polite">
+            <div style={{ fontSize: 14, fontWeight: 800, color: "var(--itw-adhd)" }}>🛡️ Focus Shield on: {blockedPings.length} {blockedPings.length === 1 ? "ping" : "pings"} blocked</div>
+            <div style={{ fontSize: 13, color: "var(--itw-muted)", marginTop: 2 }}>
+              {blockedPings.length === 0 ? "Nothing has tried to interrupt you yet." : `Held back for later: ${blockedPings.slice(-3).join(", ")}${blockedPings.length > 3 ? " …" : ""}`}
+            </div>
+          </div>
+        )}
+        {mode === "supported" && supportType === "chunking" && (
+          <div style={{ border: "2px solid var(--itw-adhd)", borderRadius: 12, padding: "10px 14px", marginBottom: 14, background: "var(--itw-adhd-soft)" }}>
+            <div style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--itw-adhd)" }}>🧩 One step at a time</div>
+            <div style={{ fontSize: 18, fontWeight: 800, color: "var(--itw-text)", marginTop: 2 }}>
+              {selectedKeywords.length >= 3 ? "All steps done" : `Now: find concept ${selectedKeywords.length + 1} of 3`}
+            </div>
+          </div>
+        )}
+
         <p style={{ fontSize: 16, lineHeight: 1.7, color: "var(--itw-text)", marginBottom: 18 }}>
           {currentTask.text}
         </p>
 
         <div style={{ borderTop: "1px solid var(--itw-border)", paddingTop: 14 }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: "var(--itw-muted)", marginBottom: 8 }}>
-            {currentTask.instruction} ({selectedKeywords.length} of 3 selected):
+            {mode === "supported" && supportType === "chunking"
+              ? "Pick just the next concept from the list:"
+              : `${currentTask.instruction} (${selectedKeywords.length} of 3 selected):`}
           </div>
           <div className="itw-adhd-keywords">
-            {currentTask.options.map((kw) => {
+            {(mode === "supported" && supportType === "chunking"
+              ? currentTask.options.filter((o) => !selectedKeywords.includes(o))
+              : currentTask.options
+            ).map((kw) => {
               const isSelected = selectedKeywords.includes(kw);
               return (
                 <button
@@ -3196,7 +3248,11 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
       <div style={{ fontSize: 13, color: "var(--itw-muted)", textAlign: "center", marginTop: 12 }}>
         {mode === "interrupted"
           ? "Notice how notifications and wandering thoughts pull your eyes away from finishing a 15-second task."
-          : "With competing pulls filtered out, holding continuous focus requires a fraction of the mental energy."}
+          : supportType === "checklist"
+            ? "The pinned list holds the plan for you, so an interruption never makes you lose your place."
+            : supportType === "chunking"
+              ? "Seeing only the very next step makes the whole task feel smaller and easier to start."
+              : "With competing pulls filtered out, holding continuous focus requires a fraction of the mental energy."}
       </div>
     </div>
   );

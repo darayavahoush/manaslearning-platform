@@ -533,7 +533,7 @@ function McInner() {
 
       <header className="dq-head relative z-10">
         <div className="w-full flex items-center justify-between text-xs mb-3 max-w-4xl mx-auto px-4">
-          <a href="/gamified-assessments" className="font-bold text-amber-300 hover:text-amber-200 hover:underline flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/30 shadow-sm">
+          <a href="/gamified-assessments" className="font-bold text-amber-300 hover:text-amber-200 hover:underline flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/30 shadow-sm" onClick={(e) => { if (stage !== "welcome" && stage !== "end" && !window.confirm("Leave this game? Your progress so far will be lost.")) e.preventDefault() }}>
             ← Gamified Assessments
           </a>
           <span className="rounded-full bg-black/40 backdrop-blur-md px-3.5 py-1.5 font-bold text-amber-200 border border-amber-400/40 shadow-sm">

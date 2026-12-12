@@ -525,6 +525,20 @@
       fetch(API + '/feedback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({log_id: m.logId, tier: m.tier, vote: v})}).catch(function () {});
     }
 
+    // Short follow-ups ("explain more clearly", "say it in Hindi") only make sense with the previous answer, which the
+    // server does not have when that answer was an instant in-browser one. Send it along as context.
+    var FOLLOW_UP = /\b(explain|clear|clearly|more|detail|details|simple|simpler|again|elaborate|hindi|tamil|telugu|samjh\w*|batao|bolo|bol|aur|why|how|example)\b|हिंदी|தமிழ்|తెలుగు/i;
+    function followUpPayload(q) {
+      var words = q.split(/\s+/).length;
+      if (words > 10 || !FOLLOW_UP.test(q)) return {message: q, lang: activeLang.code};
+      var prev = ''; for (var i = state.msgs.length - 2; i >= 0; i--) { if (state.msgs[i].r === 'm' && state.msgs[i].t) { prev = state.msgs[i].t; break; } }
+      var lang = activeLang.code;
+      if (/hindi|हिंदी/i.test(q)) lang = 'hi-IN'; else if (/tamil|தமிழ்/i.test(q)) lang = 'ta-IN'; else if (/telugu|తెలుగు/i.test(q)) lang = 'te-IN';
+      if (!prev) return {message: q, lang: lang};
+      var room = 500 - q.length - 45;
+      return {message: q + '\n\n(About your earlier answer: ' + prev.replace(/\s+/g, ' ').slice(0, Math.max(0, room)) + ')', lang: lang};
+    }
+
     function ask(q) {
       q = (q || '').trim(); if (!q || state.busy) return;
       input.value = ''; state.busy = true; state.msgs.push({r: 'u', t: q}); render();
@@ -567,7 +581,7 @@
 
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 28000) : null;
-      fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({session_id: state.sid, message: q, lang: activeLang.code}), signal: ctrl ? ctrl.signal : undefined})
+      fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.assign({session_id: state.sid}, followUpPayload(q))), signal: ctrl ? ctrl.signal : undefined})
         .then(function (r) {
           if (r.status === 429) {
             return r.json().catch(function () { return {}; }).then(function (lim) {

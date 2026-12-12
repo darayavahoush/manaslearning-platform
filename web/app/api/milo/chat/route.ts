@@ -87,12 +87,16 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({session_id, message, lang}),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
-  } catch {
+  } catch (e) {
+    console.error('[milo] backend unreachable or timed out:', (e as Error).name, (e as Error).message)
     return NextResponse.json({error: 'timeout'}, {status: 504})
   }
 
   if (upstream.status === 429) return NextResponse.json({error: 'slow'}, {status: 429})
-  if (!upstream.ok) return NextResponse.json({error: 'upstream'}, {status: 502})
+  if (!upstream.ok) {
+    console.error('[milo] backend returned', upstream.status, (await upstream.text().catch(() => '')).slice(0, 300))
+    return NextResponse.json({error: 'upstream'}, {status: 502})
+  }
 
   const data = await upstream.json()
   ipBump(ip)

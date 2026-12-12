@@ -60,6 +60,21 @@ function polishMiloReply(text: string): string {
     .trim()
 }
 
+const FOLLOW_UP = /\b(explain|clear|clearly|more|detail|details|simple|simpler|again|elaborate|hindi|tamil|telugu|samjh\w*|batao|bolo|bol|aur|why|how|example)\b|हिंदी|தமிழ்|తెలుగు/i
+
+// Short follow-ups ("explain more clearly", "say it in Hindi") only make sense with the previous answer, which the
+// server does not have when that answer was an instant in-browser one. Send it along as context.
+function followUpPayload(q: string, prevMiloText: string, lang: string): {message: string; lang: string} {
+  if (q.split(/\s+/).length > 10 || !FOLLOW_UP.test(q)) return {message: q, lang}
+  let l = lang
+  if (/hindi|हिंदी/i.test(q)) l = 'hi-IN'
+  else if (/tamil|தமிழ்/i.test(q)) l = 'ta-IN'
+  else if (/telugu|తెలుగు/i.test(q)) l = 'te-IN'
+  if (!prevMiloText) return {message: q, lang: l}
+  const room = 500 - q.length - 45
+  return {message: `${q}\n\n(About your earlier answer: ${prevMiloText.replace(/\s+/g, ' ').slice(0, Math.max(0, room))})`, lang: l}
+}
+
 const MSGS_KEY = 'milo-msgs'
 const LANG_KEY = 'milo-lang'
 
@@ -408,7 +423,10 @@ export default function MiloChat() {
       const r = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({session_id: sid, message: q, lang: selectedLang.code}),
+        body: JSON.stringify({
+          session_id: sid,
+          ...followUpPayload(q, [...msgs].reverse().find((x) => x.role === 'milo')?.text || '', selectedLang.code),
+        }),
         signal: ctrl.signal,
       })
       if (r.status === 429) {

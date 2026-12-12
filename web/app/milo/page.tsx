@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import MiloChat from '../../components/milo/MiloChat'
 import MiloAvatar from '../../components/milo/MiloAvatar'
 
@@ -18,6 +19,7 @@ export default function MiloPage() {
           <p className="text-xs text-white/90">Ask me anything · Here to help</p>
         </div>
         <a href="https://calendar.app.google/Exsr5Uj7nEH67iKC6" className="ml-auto rounded-full bg-white/20 px-3 py-1 text-sm font-medium hover:bg-white/30 transition">Book a consultation</a>
+        <Link href="/" aria-label="Close Milo" title="Close" className="rounded-full p-1.5 text-white transition hover:bg-white/20">✕</Link>
       </header>
       <div className="min-h-0 flex-1"><MiloChat /></div>
     </main>

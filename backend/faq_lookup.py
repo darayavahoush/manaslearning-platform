@@ -27,13 +27,21 @@ def _normalize(text: str) -> str:
 
 
 def _faq_scorer(s1: str, s2: str, **kwargs) -> float:
+    """Score a user message (s1) against an FAQ question (s2).
+
+    token_set_ratio returns 100 whenever every word of the short message also appears in the (longer) FAQ question,
+    e.g. "what is adhd" vs "Screen time is a huge battle with my ADHD child. What should I do?". That made generic
+    definition questions return an unrelated answer, so the subset-friendly score is only used when both sides are
+    of comparable length.
+    """
     r_sort = fuzz.token_sort_ratio(s1, s2, processor=utils.default_process)
-    r_set = fuzz.token_set_ratio(s1, s2, processor=utils.default_process)
-    # If the user query is very short, avoid matching a very long FAQ just on one common word
-    len1 = len(s1.split())
-    len2 = len(s2.split())
-    if len1 <= 2 and len2 >= 6:
+    len1 = len(utils.default_process(s1).split())
+    len2 = len(utils.default_process(s2).split())
+    if len1 == 0 or len2 == 0:
         return float(r_sort)
+    if min(len1, len2) / max(len1, len2) < 0.6:
+        return float(r_sort)
+    r_set = fuzz.token_set_ratio(s1, s2, processor=utils.default_process)
     return float(max(r_sort, r_set))
 
 

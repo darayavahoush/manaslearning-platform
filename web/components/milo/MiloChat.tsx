@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from 'react'
 import {useRouter} from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import MiloAvatar from './MiloAvatar'
+import {MILO_DEFINITIONS} from '../../lib/milo-definitions'
 
 const API = process.env.NEXT_PUBLIC_MILO_API || '/api/milo'
 const HUMAN_URL = 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'
@@ -57,6 +58,61 @@ function polishMiloReply(text: string): string {
     .replace(/\bVaakSiddhi\b/g, 'Vaaksudhi')
     .replace(/\bVaksudhi\b/g, 'Vaaksudhi')
     .trim()
+}
+
+const MSGS_KEY = 'milo-msgs'
+const LANG_KEY = 'milo-lang'
+
+// Replies are written by the server in the parent's language. Instant English answers below must not
+// intercept Hindi / Tamil / Telugu (or Hinglish) questions.
+const NON_ENGLISH_HINT =
+  /[\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F]|\b(kya|kaise|kyun|nahi|nahin|hai|hain|hota|hoti|mera|meri|baccha|bacha|bachha|bachhe|bolta|bolti|karoon|karun|karein|batao|madad|enna|eppadi|solla|pesala|cheppandi|emiti|matladadu)\b/i
+
+const DEF_LEAD = /\b(what\s+is|what's|whats|what\s+are|define|explain|meaning\s+of|tell\s+me\s+about)\b/i
+
+type Definition = (typeof MILO_DEFINITIONS)[string]
+
+function findDefinition(q: string): Definition | null {
+  for (const d of Object.values(MILO_DEFINITIONS)) {
+    if (!new RegExp(d.pattern, 'i').test(q)) continue
+    const short = (q.match(/\w+/g) || []).length <= 3
+    if (short || DEF_LEAD.test(q)) return d
+  }
+  return null
+}
+
+const ACTION_TARGETS: Record<string, NavTarget> = {
+  consult: {label: 'Book a Free Consultation', url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6', badge: 'Free'},
+  assessment: {label: 'Take a Free Assessment', url: '/assessments', badge: 'Free'},
+}
+
+function actionsToTargets(actions: string[] | undefined): NavTarget[] {
+  const out: NavTarget[] = []
+  for (const a of actions || []) {
+    if (ACTION_TARGETS[a]) out.push(ACTION_TARGETS[a])
+    else if (a === 'experience:dyslexia') {
+      const slug = a.slice('experience:'.length)
+      const d = Object.values(MILO_DEFINITIONS).find((x) => x.experience === slug)
+      out.push({label: d ? d.experience_label : 'Try the Experience', url: `/experience?module=${slug}`, badge: 'Interactive'})
+    }
+  }
+  return out
+}
+
+// Source chips: real documents are downloaded (no extra tab); site pages open in the same tab.
+function sourceHref(s: {doc_url: string}): string {
+  const u = String(s.doc_url || '')
+  if (/^https?:\/\//i.test(u)) return u
+  if (u.startsWith('/api/')) return `${API}${u.replace(/^\/api/, '')}`
+  return u || '/'
+}
+function isDocSource(s: {source: string}): boolean {
+  return /\.(docx?|pdf)$/i.test(s.source)
+}
+function sourceLabel(s: {source: string}): string {
+  const name = s.source.replace(/\.[a-z]+$/i, '')
+  // "683 FAQs on Stimming and Sensory Integration Activities" -> "Download FAQs on Stimming and Sensory Integration Activities"
+  return isDocSource(s) ? `Download ${name.replace(/^\d+\s+/, '')}` : name
 }
 
 const FAST_ANSWERS = [
@@ -199,6 +255,7 @@ export default function MiloChat() {
   const [busy, setBusy] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [selectedLang, setSelectedLang] = useState(LANGUAGES[0])
+  const [restored, setRestored] = useState(false)
   const [isRecording, setIsRecording] = useState(false)
   const recognitionRef = useRef<any>(null)
   const [sid, setSid] = useState<string | null>(() => {
@@ -210,6 +267,31 @@ export default function MiloChat() {
     }
   })
   const end = useRef<HTMLDivElement>(null)
+
+  // Keep the conversation (and language) for the whole browser session so it survives page changes.
+  // Restored after mount (not in the initial state) so server and client markup match.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(MSGS_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) setMsgs(parsed)
+      }
+      const lang = sessionStorage.getItem(LANG_KEY)
+      const found = LANGUAGES.find((l) => l.code === lang)
+      if (found) setSelectedLang(found)
+    } catch {}
+    setRestored(true)
+  }, [])
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (!restored) return
+    try {
+      sessionStorage.setItem(MSGS_KEY, JSON.stringify(msgs.slice(-60)))
+    } catch {}
+  }, [msgs, restored])
 
   useEffect(() => {
     end.current?.scrollIntoView({behavior: 'smooth', block: 'end'})
@@ -272,8 +354,33 @@ export default function MiloChat() {
     setBusy(true)
     setMsgs((m) => [...m, {role: 'user', text: q}])
 
-    // Check fast instant responses first (<180ms)
-    for (const f of FAST_ANSWERS) {
+    const nonEnglish = selectedLang.code !== 'en-IN' || NON_ENGLISH_HINT.test(q)
+
+    // Definitions ("What is dyslexia?"): answer first, then suggest the matching simulator (instant, English)
+    const def = nonEnglish ? null : findDefinition(q)
+    if (def) {
+      setTimeout(() => {
+        setMsgs((m) => [
+          ...m,
+          {
+            role: 'milo',
+            text: [def.answer, def.simulator_line].filter(Boolean).join('\n\n'),
+            tier: 'tier0',
+            declined: false,
+            navTargets: [
+              ...(def.experience ? [{label: def.experience_label, url: '/experience', badge: 'Interactive'}] : []),
+              ACTION_TARGETS.consult,
+            ],
+          },
+        ])
+        if (soundEnabled) playMiloHoot()
+        setBusy(false)
+      }, 180)
+      return
+    }
+
+    // Check fast instant responses first (<180ms), English only
+    for (const f of nonEnglish ? [] : FAST_ANSWERS) {
       if (f.match.test(q)) {
         setTimeout(() => {
           const targets = findNavTargets(`${q} ${f.reply}`)
@@ -299,7 +406,7 @@ export default function MiloChat() {
       const r = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({session_id: sid, message: q}),
+        body: JSON.stringify({session_id: sid, message: q, lang: selectedLang.code}),
       })
       if (r.status === 429) throw new Error('slow')
       if (!r.ok) throw new Error('fail')
@@ -307,12 +414,13 @@ export default function MiloChat() {
       try { sessionStorage.setItem('milo-sid', j.session_id) } catch {}
       setSid(j.session_id)
 
-      let raw = j.reply || ''
+      let raw: string = (j.reply || '').replace(/\n*To [^\n]*simulation below\./g, (m: string) => (/dyslexi/i.test(m) ? m : ''))
       if (raw.includes("I don't have solid enough") || raw.includes("check with a human")) {
         raw = "I want to make sure you get the most accurate, thoughtful guidance on that. For specific clinical questions like this, it's best to consult directly with a pediatric specialist or therapist. You can always book a consultation with our team right here on the site!"
       }
 
-      const targets = findNavTargets(`${q} ${raw}`)
+      const fromServer = actionsToTargets(j.actions)
+      const targets = fromServer.length > 0 ? fromServer : findNavTargets(`${q} ${raw}`)
       setMsgs((m) => [
         ...m,
         {
@@ -339,7 +447,7 @@ export default function MiloChat() {
           text: fallbackReply,
           navTargets: targets.length > 0 ? targets : [
             {label: 'In Their World Experiences', url: '/experience'},
-            {label: 'Consultation Booking', url: '/consult'},
+            {label: 'Consultation Booking', url: 'https://calendar.app.google/Exsr5Uj7nEH67iKC6'},
           ],
         },
       ])
@@ -446,16 +554,15 @@ export default function MiloChat() {
                   {m.sources.slice(0, 2).map((s, k) => (
                     <a
                       key={k}
-                      href={`${API}${s.doc_url.replace(/^\/api/, '')}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={sourceHref(s)}
+                      {...(isDocSource(s) ? {download: ''} : {})}
                       className="inline-flex items-center gap-1 max-w-full truncate rounded-full border border-card-green/20 bg-card-green/10 px-2.5 py-0.5 text-xs text-foreground/80 hover:bg-card-green/25"
                     >
                       <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                       </svg>
-                      <span className="truncate">{s.source.replace(/\.[a-z]+$/i, '')}</span>
+                      <span className="truncate">{sourceLabel(s)}</span>
                     </a>
                   ))}
                 </div>
@@ -533,8 +640,8 @@ export default function MiloChat() {
           <button
             key={l.code}
             type="button"
-            onClick={() => setSelectedLang(l)}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${
+            onClick={() => { setSelectedLang(l); try { sessionStorage.setItem(LANG_KEY, l.code) } catch {} }}
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition ${
               selectedLang.code === l.code
                 ? 'bg-card-green text-white shadow-xs'
                 : 'bg-white border border-black/10 text-foreground/70 hover:bg-emerald-50 hover:text-emerald-800'

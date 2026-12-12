@@ -565,11 +565,22 @@
         }
       }
 
-      fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({session_id: state.sid, message: q, lang: activeLang.code})})
-        .then(function (r) { if (r.status === 429) throw new Error('slow'); if (!r.ok) throw new Error('fail'); return r.json(); })
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 28000) : null;
+      fetch(API + '/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({session_id: state.sid, message: q, lang: activeLang.code}), signal: ctrl ? ctrl.signal : undefined})
+        .then(function (r) {
+          if (r.status === 429) {
+            return r.json().catch(function () { return {}; }).then(function (lim) {
+              if (lim && lim.error === 'login_required') { var e = new Error('limit'); e.lim = lim; throw e; }
+              throw new Error('slow');
+            });
+          }
+          if (!r.ok) throw new Error('fail');
+          return r.json();
+        })
         .then(function (j) {
           state.sid = j.session_id; try { sessionStorage.setItem('milo-sid', j.session_id); } catch (e) {}
-          var raw = (j.reply || '').replace(/\n*To [^\n]*simulation below\./g, function (m) { return (/dyslexi/i.test(m) ? m : ''; });
+          var raw = (j.reply || '').replace(/\n*To [^\n]*simulation below\./g, function (m) { return /dyslexi/i.test(m) ? m : ''; });
           if (raw.indexOf("I don't have solid enough") !== -1 || raw.indexOf("check with a human") !== -1) {
             raw = "I want to make sure you get the most accurate, thoughtful guidance on that. For specific clinical questions, it's best to consult directly with a pediatric specialist or therapist. You can always book a consultation with our team right here on the site!";
           }
@@ -585,6 +596,18 @@
           });
         })
         .catch(function (e) {
+          if (e.message === 'limit') {
+            state.msgs.push({
+              r: 'm',
+              t: e.lim.message || 'Please log in to keep chatting.',
+              nav: e.lim.logged_in ? [ACTION_TARGETS.consult] : [{label: 'Log in to keep chatting', url: e.lim.login_url || '/login', badge: 'Free'}]
+            });
+            return;
+          }
+          if (e.name === 'AbortError') {
+            state.msgs.push({r: 'm', t: 'Hoo-hoo! That took longer than expected. Please try asking again in a moment.'});
+            return;
+          }
           state.msgs.push({
             r: 'm',
             t: e.message === 'slow'
@@ -593,7 +616,7 @@
             nav: e.message === 'slow' ? undefined : [ACTION_TARGETS.consult]
           });
         })
-        .then(function () { state.busy = false; render(); input.focus(); });
+        .then(function () { if (timer) clearTimeout(timer); state.busy = false; render(); input.focus(); });
     }
 
     form.onsubmit = function (e) { e.preventDefault(); ask(input.value); };

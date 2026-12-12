@@ -26,7 +26,7 @@ const owns = (p: string) => {
   return false
 }
 
-const BOOKING = /https:(?:\\?\/){2}(?:calendly\.com\/manasivalluri\/expert-consultation|calendar\.app\.google\/Exsr5Uj7nEH67iKC6)[^"'\\<\s)]*/g
+const BOOKING = /https:(?:\\?\/){2}(?:calendly\.com\/manasivalluri[^"'\\<\s)]*|calendar\.app\.google\/[A-Za-z0-9_-]+)/g
 const SKIP_REQ = ['host', 'connection', 'content-length', 'accept-encoding', 'origin', 'referer']
 const SKIP_RES = ['content-encoding', 'content-length', 'transfer-encoding', 'connection', 'content-security-policy', 'strict-transport-security', 'set-cookie']
 
@@ -67,8 +67,14 @@ export async function proxy(req: NextRequest) {
         b = b.includes('</body>') ? b.replace('</body>', () => inj + '</body>') : b + inj
       }
       b = b.replace(BOOKING, '/consult')
+      b = b.replace(/Gamified Quests/g, 'Gamified Assessments')
       b = b.replace(/(["'(])\/experience-what-they-feel(?![\w-])/g, '$1/experience')
       return new Response(b, {status: r.status, headers: out})
+    }
+    // The live site's own scripts can open the old calendar link directly, so rewrite it inside JS chunks too
+    if (type.includes('javascript')) {
+      const js = await r.text()
+      return new Response(js.replace(BOOKING, '/consult'), {status: r.status, headers: out})
     }
     return new Response(r.body, {status: r.status, headers: out})
   } catch {

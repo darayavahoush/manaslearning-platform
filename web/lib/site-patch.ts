@@ -10,7 +10,9 @@ export const SITE_PATCH = '<script>' + String.raw`
     'book a consultation': '/consult',
     'book expert consultation': '/consult',
     'gamified quests': '/gamified-assessments',
-    'play gamified quests': '/gamified-assessments'
+    'play gamified quests': '/gamified-assessments',
+    'gamified assessments': '/gamified-assessments',
+    'play gamified assessments': '/gamified-assessments'
   };
 
   function ownPath(href) {
@@ -95,7 +97,7 @@ export const SITE_PATCH = '<script>' + String.raw`
           '<p style="margin:4px 0 0;font-size:13.5px;color:#78350F;line-height:1.4;">Try our new 100% gamified pediatric quests (ADHD, Autism, Dyslexia) with pure visual & tactile games and zero reading questions.</p>' +
         '</div>' +
       '</div>' +
-      '<span style="background:linear-gradient(135deg,#D97706,#B45309);color:#FFF;font-size:13.5px;font-weight:700;padding:10px 20px;border-radius:9999px;white-space:nowrap;box-shadow:0 2px 8px rgba(180,83,9,0.3);flex-shrink:0;">Play Gamified Quests →</span>' +
+      '<span style="background:linear-gradient(135deg,#D97706,#B45309);color:#FFF;font-size:13.5px;font-weight:700;padding:10px 20px;border-radius:9999px;white-space:nowrap;box-shadow:0 2px 8px rgba(180,83,9,0.3);flex-shrink:0;">Play Gamified Assessments →</span>' +
     '</a>';
     target.parentNode.insertBefore(banner, target);
   }

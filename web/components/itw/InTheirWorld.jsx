@@ -1549,6 +1549,15 @@ const AUTISM_REFLECT_QS = [
   },
 ];
 
+const SUPPORT_CAPTIONS = {
+  ear_defenders: "What this shows: the background sounds are turned down, like noise-cancelling headphones. Loud, layered noise is tiring for many autistic children, and quieter sound leaves more energy for the task.",
+  visual_calm: "What this shows: flashing light and extra moving shapes are removed, so there is less to look at. A tidier visual space makes it easier to spot what matters.",
+  quiet_corner: "What this shows: a calm, plain space with no video, soft light and no time pressure. The screen is plain on purpose. The red dots are still the task, and the calm background is the support.",
+  checklist: "What this shows: a visible list of steps shows what is done and what is left, so you do not have to hold it all in your head. It helps children who lose their place when interrupted.",
+  filter: "What this shows: pop-ups and chat pings are switched off, like 'Do Not Disturb'. Notice how much attention normally goes into dismissing distractions.",
+  chunking: "What this shows: only the very next step is shown, so the whole task feels smaller. It helps children who feel overwhelmed by seeing everything at once.",
+};
+
 const AUTISM_SUPPORT_CHOICES = [
   {
     id: "ear_defenders",
@@ -2470,6 +2479,7 @@ function AutismModule({ onBack, onNavigate }) {
                     </div>
                     {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
                     <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
+                    {SUPPORT_CAPTIONS[s.id] && <div style={{ fontSize: 14, color: "var(--itw-text)", lineHeight: 1.5, marginTop: 6, fontWeight: 600 }}>{SUPPORT_CAPTIONS[s.id]}</div>}
                   </div>
                 </div>
                 <input
@@ -3134,7 +3144,7 @@ function AdhdWorkspaceSim({ mode = "baseline", intensity = "moderate", supportTy
           </span>
           {mode === "supported" && (
             <span style={{ fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 999, background: "var(--itw-adhd-soft)", color: "var(--itw-adhd)" }}>
-              ✨ Focus Spotlight Active
+              ✨ {(ADHD_SUPPORT_CHOICES.find((x) => x.id === supportType) || {}).title || "Focus Spotlight"} Active
             </span>
           )}
         </div>
@@ -3495,6 +3505,7 @@ function AdhdModule({ onBack, onNavigate }) {
                     </div>
                     {s.subtitle && <div style={{ fontSize: 13, fontWeight: 700, color: "var(--itw-muted)", marginBottom: 4 }}>{s.subtitle}</div>}
                     <div style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>{s.desc}</div>
+                    {SUPPORT_CAPTIONS[s.id] && <div style={{ fontSize: 14, color: "var(--itw-text)", lineHeight: 1.5, marginTop: 6, fontWeight: 600 }}>{SUPPORT_CAPTIONS[s.id]}</div>}
                   </div>
                 </div>
                 <input
@@ -4336,60 +4347,57 @@ function DyslexiaModule({ onBack, onNavigate }) {
   const [floatMode, setFloatMode] = useState("vibrate"); // vibrate | drift | wave | chaos
 
   // --- Tab 2: Timed Reading Challenge State ---
-  const [challengeRunning, setChallengeRunning] = useState(false);
-  const [normalDone, setNormalDone] = useState(false);
-  const [dyslexiaDone, setDyslexiaDone] = useState(false);
+  // Sequential flow: Dyslexia simulation first (one timer), then the standard text (its own timer),
+  // then both reading times are compared. Each passage is timed separately so the measurement is accurate.
+  // stage: "idle" -> "dyslexia" -> "between" -> "standard" -> "done"
+  const [challengeStage, setChallengeStage] = useState("idle");
   const [normalTime, setNormalTime] = useState(0);
   const [dyslexiaTime, setDyslexiaTime] = useState(0);
   const [challengeDyslexiaText, setChallengeDyslexiaText] = useState(DYS_CHALLENGE_PASSAGE);
   const challengeStartRef = useRef(0);
 
   const startChallenge = () => {
-    setChallengeRunning(true);
-    setNormalDone(false);
-    setDyslexiaDone(false);
     setNormalTime(0);
     setDyslexiaTime(0);
     challengeStartRef.current = performance.now();
-  };
-
-  const finishNormal = () => {
-    if (!challengeRunning || normalDone) return;
-    const elapsedSec = ((performance.now() - challengeStartRef.current) / 1000).toFixed(1);
-    setNormalTime(parseFloat(elapsedSec));
-    setNormalDone(true);
-    if (dyslexiaDone) {
-      setChallengeRunning(false);
-    }
+    setChallengeStage("dyslexia");
   };
 
   const finishDyslexia = () => {
-    if (!challengeRunning || dyslexiaDone) return;
-    const elapsedSec = ((performance.now() - challengeStartRef.current) / 1000).toFixed(1);
-    setDyslexiaTime(parseFloat(elapsedSec));
-    setDyslexiaDone(true);
-    if (normalDone) {
-      setChallengeRunning(false);
-    }
+    if (challengeStage !== "dyslexia") return;
+    const elapsedSec = (performance.now() - challengeStartRef.current) / 1000;
+    setDyslexiaTime(parseFloat(elapsedSec.toFixed(1)));
+    setChallengeStage("between");
   };
 
-  // Timer loop for challenge
-  useEffect(() => {
-    if (!challengeRunning || (normalDone && dyslexiaDone)) return undefined;
+  const startStandardReading = () => {
+    if (challengeStage !== "between") return;
+    challengeStartRef.current = performance.now();
+    setNormalTime(0);
+    setChallengeStage("standard");
+  };
 
+  const finishNormal = () => {
+    if (challengeStage !== "standard") return;
+    const elapsedSec = (performance.now() - challengeStartRef.current) / 1000;
+    setNormalTime(parseFloat(elapsedSec.toFixed(1)));
+    setChallengeStage("done");
+  };
+
+  // Single live timer: only the passage currently being read is timed.
+  useEffect(() => {
+    if (challengeStage !== "dyslexia" && challengeStage !== "standard") return undefined;
     const timer = setInterval(() => {
-      const now = performance.now();
-      const currentElapsed = ((now - challengeStartRef.current) / 1000).toFixed(1);
-      if (!normalDone) setNormalTime(parseFloat(currentElapsed));
-      if (!dyslexiaDone) setDyslexiaTime(parseFloat(currentElapsed));
+      const elapsed = parseFloat(((performance.now() - challengeStartRef.current) / 1000).toFixed(1));
+      if (challengeStage === "dyslexia") setDyslexiaTime(elapsed);
+      else setNormalTime(elapsed);
     }, 100);
-
     return () => clearInterval(timer);
-  }, [challengeRunning, normalDone, dyslexiaDone]);
+  }, [challengeStage]);
 
-  // Dyslexia text live scrambler in challenge
+  // Dyslexia text live scrambler (only while the simulation passage is being read)
   useEffect(() => {
-    if (!challengeRunning || dyslexiaDone) {
+    if (challengeStage !== "dyslexia") {
       return undefined;
     }
     const interval = setInterval(() => {
@@ -4397,9 +4405,9 @@ function DyslexiaModule({ onBack, onNavigate }) {
       setChallengeDyslexiaText(scrambleDyslexicText(confused));
     }, 160);
     return () => clearInterval(interval);
-  }, [challengeRunning, dyslexiaDone]);
+  }, [challengeStage]);
 
-  const displayChallengeDyslexiaText = (!challengeRunning || dyslexiaDone) ? DYS_CHALLENGE_PASSAGE : challengeDyslexiaText;
+  const displayChallengeDyslexiaText = challengeStage === "dyslexia" ? challengeDyslexiaText : DYS_CHALLENGE_PASSAGE;
 
   // --- Tab 3: Sandbox State ---
   const [sandboxInput, setSandboxInput] = useState(DYS_SANDBOX_PRESETS[0]);
@@ -5014,13 +5022,13 @@ function DyslexiaModule({ onBack, onNavigate }) {
             />
             <div style={{ textAlign: "center", maxWidth: 650, margin: "0 auto 20px" }}>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.5rem", marginBottom: 8, color: "var(--itw-text)" }}>
-                Side-by-Side Reading Challenge
+                Two-Step Reading Challenge
               </h3>
-              <p style={{ fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.5 }}>
-                Test your own reading speed: read the standard text on the left, then try to read the active dyslexia simulation on the right. Compare the exact millisecond delay and cognitive overhead.
+              <p style={{ fontSize: 15, color: "var(--itw-muted)", lineHeight: 1.55 }}>
+                Step 1: read the dyslexia simulation. Step 2: read the standard text. Each passage has its own timer, and at the end the two reading times are compared.
               </p>
 
-              {!challengeRunning && !normalDone && !dyslexiaDone && (
+              {challengeStage === "idle" && (
                 <button
                   type="button"
                   className="itw-dys-btn-primary"
@@ -5030,11 +5038,11 @@ function DyslexiaModule({ onBack, onNavigate }) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
-                  <span>Start Reading Challenge</span>
+                  <span>Start Step 1: Dyslexia Simulation</span>
                 </button>
               )}
 
-              {(normalDone && dyslexiaDone) && (
+              {challengeStage === "done" && (
                 <button
                   type="button"
                   className="itw-dys-btn-secondary"
@@ -5046,53 +5054,13 @@ function DyslexiaModule({ onBack, onNavigate }) {
               )}
             </div>
 
-            {/* Side-by-side columns */}
-            <div className="itw-dys-compare-grid">
-              {/* Normal Column */}
-              <div className="itw-dys-compare-col">
+            {/* Step 1: Dyslexia simulation (shown first) */}
+            {challengeStage === "dyslexia" && (
+              <div className="itw-dys-compare-col" style={{ maxWidth: 760, margin: "0 auto" }}>
                 <div className="itw-dys-col-header">
                   <div>
-                    <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "var(--itw-text)" }}>Standard Text</h4>
-                    <span style={{ fontSize: 12, color: "var(--itw-muted)" }}>Clean serif typography</span>
-                  </div>
-                  <div className="itw-dys-timer-pill">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                    <span>{normalTime.toFixed(1)}s</span>
-                  </div>
-                </div>
-
-                <div className="itw-dys-passage-box">
-                  <p>{DYS_CHALLENGE_PASSAGE}</p>
-                </div>
-
-                <div style={{ marginTop: 16 }}>
-                  {challengeRunning && !normalDone && (
-                    <button
-                      type="button"
-                      className="itw-dys-btn-primary"
-                      style={{ width: "100%", justifyContent: "center" }}
-                      onClick={finishNormal}
-                    >
-                      I've Finished Reading Standard Text ✓
-                    </button>
-                  )}
-                  {normalDone && (
-                    <div style={{ textAlign: "center", fontSize: 13, fontWeight: 700, color: "#1e755d", padding: "10px 0" }}>
-                      ✓ Finished in {normalTime.toFixed(1)}s
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Dyslexia Simulation Column */}
-              <div className="itw-dys-compare-col">
-                <div className="itw-dys-col-header">
-                  <div>
-                    <h4 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "var(--itw-text)" }}>Dyslexia Simulation</h4>
-                    <span style={{ fontSize: 12, color: "var(--itw-muted)" }}>Live scramble & mirror drift</span>
+                    <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: "var(--itw-text)" }}>Step 1 of 2: Dyslexia Simulation</h4>
+                    <span style={{ fontSize: 13, color: "var(--itw-muted)" }}>Live scramble & mirror drift</span>
                   </div>
                   <div className="itw-dys-timer-pill">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -5102,49 +5070,101 @@ function DyslexiaModule({ onBack, onNavigate }) {
                     <span>{dyslexiaTime.toFixed(1)}s</span>
                   </div>
                 </div>
-
                 <div className="itw-dys-passage-box">
                   <p translate="no">{displayChallengeDyslexiaText}</p>
                 </div>
-
                 <div style={{ marginTop: 16 }}>
-                  {challengeRunning && !dyslexiaDone && (
-                    <button
-                      type="button"
-                      className="itw-dys-btn-primary"
-                      style={{ width: "100%", justifyContent: "center" }}
-                      onClick={finishDyslexia}
-                    >
-                      I've Finished Reading Dyslexia Text ✓
-                    </button>
-                  )}
-                  {dyslexiaDone && (
-                    <div style={{ textAlign: "center", fontSize: 13, fontWeight: 700, color: "#1e755d", padding: "10px 0" }}>
-                      ✓ Finished in {dyslexiaTime.toFixed(1)}s
-                    </div>
-                  )}
+                  <button
+                    type="button"
+                    className="itw-dys-btn-primary"
+                    style={{ width: "100%", justifyContent: "center" }}
+                    onClick={finishDyslexia}
+                  >
+                    I've Finished Reading Dyslexia Text ✓
+                  </button>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Result Scorecard */}
-            {normalDone && dyslexiaDone && (
+            {/* Between steps: timer is stopped until the reader is ready */}
+            {challengeStage === "between" && (
+              <div className="itw-dys-result-box" style={{ maxWidth: 760, margin: "0 auto", textAlign: "center" }}>
+                <div className="itw-dys-result-title">Step 1 complete ✓</div>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", margin: "0 0 14px" }}>
+                  You read the dyslexia simulation in <span className="itw-dys-result-highlight">{dyslexiaTime.toFixed(1)}s</span>.
+                  Take a breath. When you are ready, read the same passage as clean standard text. The timer starts when you press the button.
+                </p>
+                <button
+                  type="button"
+                  className="itw-dys-btn-primary"
+                  style={{ padding: "12px 28px", fontSize: 15 }}
+                  onClick={startStandardReading}
+                >
+                  Start Step 2: Standard Text
+                </button>
+              </div>
+            )}
+
+            {/* Step 2: Standard text */}
+            {challengeStage === "standard" && (
+              <div className="itw-dys-compare-col" style={{ maxWidth: 760, margin: "0 auto" }}>
+                <div className="itw-dys-col-header">
+                  <div>
+                    <h4 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: "var(--itw-text)" }}>Step 2 of 2: Standard Text</h4>
+                    <span style={{ fontSize: 13, color: "var(--itw-muted)" }}>Clean serif typography</span>
+                  </div>
+                  <div className="itw-dys-timer-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span>{normalTime.toFixed(1)}s</span>
+                  </div>
+                </div>
+                <div className="itw-dys-passage-box">
+                  <p>{DYS_CHALLENGE_PASSAGE}</p>
+                </div>
+                <div style={{ marginTop: 16 }}>
+                  <button
+                    type="button"
+                    className="itw-dys-btn-primary"
+                    style={{ width: "100%", justifyContent: "center" }}
+                    onClick={finishNormal}
+                  >
+                    I've Finished Reading Standard Text ✓
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Result Scorecard: both reading times compared */}
+            {challengeStage === "done" && (
               <div className="itw-dys-result-box">
                 <div className="itw-dys-result-title">
                   Performance & Cognitive Overhead Analysis
                 </div>
+                <div className="itw-dys-compare-grid" style={{ marginBottom: 14 }}>
+                  <div className="itw-dys-compare-col" style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>Dyslexia simulation</div>
+                    <div style={{ fontSize: 28, fontWeight: 800, color: "var(--itw-text)" }}>{dyslexiaTime.toFixed(1)}s</div>
+                  </div>
+                  <div className="itw-dys-compare-col" style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: 13, color: "var(--itw-muted)" }}>Standard text</div>
+                    <div style={{ fontSize: 28, fontWeight: 800, color: "var(--itw-text)" }}>{normalTime.toFixed(1)}s</div>
+                  </div>
+                </div>
                 <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--itw-text)", margin: 0 }}>
-                  You read the standard text in <span className="itw-dys-result-highlight">{normalTime.toFixed(1)}s</span> and the dyslexia simulation in <span className="itw-dys-result-highlight">{dyslexiaTime.toFixed(1)}s</span>.
+                  You read the dyslexia simulation in <span className="itw-dys-result-highlight">{dyslexiaTime.toFixed(1)}s</span> and the standard text in <span className="itw-dys-result-highlight">{normalTime.toFixed(1)}s</span>.
                   {dyslexiaTime > normalTime ? (
                     <>
-                      {" "}That is <span className="itw-dys-result-highlight">{(dyslexiaTime - normalTime).toFixed(1)} seconds slower</span> (a <span className="itw-dys-result-highlight">+{Math.round(((dyslexiaTime - normalTime) / Math.max(1, normalTime)) * 100)}% cognitive penalty</span>).
+                      {" "}The simulation took <span className="itw-dys-result-highlight">{(dyslexiaTime - normalTime).toFixed(1)} seconds longer</span> (a <span className="itw-dys-result-highlight">+{Math.round(((dyslexiaTime - normalTime) / Math.max(1, normalTime)) * 100)}% cognitive penalty</span>).
                     </>
                   ) : (
-                    <> You read both in similar time — notice how much harder your working memory worked to verify the scrambled words!</>
+                    <> Your two times were similar. Notice how much harder your working memory worked to verify the scrambled words!</>
                   )}
                 </p>
-                <div style={{ marginTop: 12, fontSize: 13.5, color: "var(--itw-muted)", lineHeight: 1.55 }}>
-                  Now imagine enduring this 2.5× cognitive friction across every single paragraph, exam question, and textbook chapter every single school day. Dyslexia is never a measure of intellect — it is the exhaustive fatigue of visual decoding.
+                <div style={{ marginTop: 12, fontSize: 14, color: "var(--itw-muted)", lineHeight: 1.55 }}>
+                  Now imagine enduring this extra friction across every paragraph, exam question, and textbook chapter, every school day. Dyslexia is never a measure of intellect. It is the exhaustive fatigue of visual decoding.
                 </div>
               </div>
             )}

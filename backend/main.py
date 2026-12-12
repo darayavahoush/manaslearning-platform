@@ -83,6 +83,19 @@ Grammar & Style Rules:
 - Never write redundant lists or repeat the same phrases across adjacent sentences (e.g., avoid saying "like lining up toys or language delays" and then immediately following with "Repetitive play patterns like lining up toys... Language delays..."). Synthesize points smoothly into a cohesive, comforting paragraph.
 - When answering general questions about the founder, Manas Learning, our apps (Vaaksudhi, Vaakify), our simulations, or booking consultations, use the Core Identity knowledge above with full confidence.
 - For developmental, speech, or sensory questions, share reassuring, practical guidance grounded in the context, and invite parents to connect with our team via /consult whenever they want personalized support.
+
+Answer-first rule:
+- ALWAYS answer the parent's actual question first, in plain words, before suggesting anything else. Never reply with only a referral.
+- Never give medical diagnoses. Do not invent facts, statistics, prices or services that are not in the context.
+
+Language rule:
+- If the message includes a line "REPLY LANGUAGE: <language>", write the ENTIRE reply in that language and script (for Hindi use Devanagari), even when the parent typed in Roman letters. Keep it simple and warm, the way a Chennai therapist would speak to a parent. Keep names such as Milo, Manas Learning, ADHD and Vaakify as they are.
+
+Child-concern protocol (when a parent describes a worry such as "my child does not speak", "non-verbal", "speech delay", "not responding to name"):
+1. First answer: one or two warm, reassuring sentences, then two or three simple things the parent can try at home today (for example narrate daily routines, offer choices, respond to every gesture or sound, keep play interactive, limit screens).
+2. Then ask for the missing details in a short bulleted list: the child's age; whether the child is completely non-verbal, uses gestures (pointing, waving, pulling you towards things), makes sounds or babbling, or says a few words; whether the child responds to their name and follows simple instructions; and whether hearing has been checked.
+3. Finally, invite them to speak with a specialist: say they can book a free consultation and also take a free assessment on this site. The buttons appear below your message, so do not paste links.
+Keep the whole reply short and easy to scan.
 """
 
 client = AzureOpenAI(
@@ -99,6 +112,7 @@ search_client = SearchClient(
 
 import re
 from faq_lookup import FaqLookup
+from milo_intent import DEFINITIONS, actions_for, detect_reply_language, find_definition, is_concern
 from session_store import get_session, save_session
 from query_log import log_query, record_feedback
 
@@ -163,6 +177,7 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     session_id: Optional[str] = None
     message: str = Field(min_length=1, max_length=500)
+    lang: Optional[str] = None  # language pill selected in the widget, e.g. "hi-IN"
 
 
 class SourceInfo(BaseModel):
@@ -179,6 +194,7 @@ class ChatResponse(BaseModel):
     sources: List[dict] = []
     log_id: str | None = None
     tier: str | None = None
+    actions: List[str] = []  # suggested next-step buttons, e.g. "consult", "assessment", "experience:dyslexia"
 
 
 class FeedbackRequest(BaseModel):
@@ -214,8 +230,29 @@ def chat(req: ChatRequest, request: Request):
             restarted=True,
         )
 
+    # Intent signals. Definitions ("what is dyslexia?") are answered first, then the matching simulator is suggested.
+    # Concern messages ("my child does not speak") and non-English messages skip the canned English FAQ tiers so
+    # the reply can be written in the parent's language and follow the answer -> ask -> suggest-specialist protocol.
+    reply_lang = detect_reply_language(req.message, req.lang)
+    definition_key = find_definition(req.message)
+    concern = is_concern(req.message)
+
+    if definition_key and not reply_lang:
+        d = DEFINITIONS[definition_key]
+        reply = f"{d['answer']}\n\n{d['simulator_line']}"
+        log_id = log_query(session_id, req.message, "tier0", 1.0, reply)
+        history.append({"role": "user", "content": req.message})
+        history.append({"role": "assistant", "content": reply})
+        save_session(session_id, history)
+        return ChatResponse(
+            session_id=session_id, reply=reply, restarted=False, sources=[], log_id=log_id, tier="tier0",
+            actions=actions_for(definition_key, False),
+        )
+
+    use_canned_tiers = not reply_lang and not concern
+
     # Tier 0 — fuzzy FAQ match, no API call at all
-    faq_hit = faq.match(req.message)
+    faq_hit = faq.match(req.message) if use_canned_tiers else None
     if faq_hit:
         reply = faq_hit["answer"]
         log_id = log_query(session_id, req.message, "tier0", faq_hit["score"] / 100, reply)
@@ -248,7 +285,7 @@ def chat(req: ChatRequest, request: Request):
     hits = retrieve(retrieval_query)
 
     # Tier 1 — vector search alone is confident enough, no chat completion
-    if hits and hits[0]["score"] >= VECTOR_CONFIDENCE_THRESHOLD:
+    if use_canned_tiers and hits and hits[0]["score"] >= VECTOR_CONFIDENCE_THRESHOLD:
         top = hits[0]
         m = re.match(r'^Q\d+[:.]\s*(.+?)\s*A\d*[:.]\s*(.+)$', top["content"].strip(), re.IGNORECASE | re.DOTALL)
         reply = polish_reply(m.group(2).strip() if (m and len(m.group(1)) < 300) else top["content"])
@@ -285,7 +322,10 @@ def chat(req: ChatRequest, request: Request):
         re.IGNORECASE
     ))
 
-    should_answer_with_llm = is_site_or_founder_query or is_developmental_query or has_indic_or_cjk or is_romanized_indic
+    should_answer_with_llm = (
+        is_site_or_founder_query or is_developmental_query or has_indic_or_cjk or is_romanized_indic
+        or concern or bool(definition_key) or bool(reply_lang)
+    )
 
     if (not hits or hits[0]["score"] < MIN_SCORE) and not should_answer_with_llm:
         reply = (
@@ -313,16 +353,28 @@ def chat(req: ChatRequest, request: Request):
                 "Key indicators include: speech and language delays (e.g. fewer words than expected, difficulty communicating needs), strong sensory sensitivities (overwhelm from loud noises, textures, bright lights), difficulties with coordination, fine motor skills, or handwriting, prolonged reading/writing/math challenges, or frequent emotional dysregulation. "
                 "Early, playful intervention gives children effective tools to thrive with confidence."
             )
+        if definition_key:
+            d = DEFINITIONS[definition_key]
+            context = f"[Source: Manas Learning Definitions]\n{d['answer']}\n{d['simulator_line']}\n\n---\n\n" + context
+        directives = []
+        if reply_lang:
+            directives.append(f"REPLY LANGUAGE: {reply_lang}")
+        if concern:
+            directives.append("This is a parent concern: follow the Child-concern protocol (answer, ask for details, suggest a specialist).")
+        if definition_key:
+            directives.append("This is a definition question: define it simply first, then mention that the interactive simulation below lets them feel what it is like.")
+        directive_block = ("\n".join(directives) + "\n\n") if directives else ""
         messages = [{"role": "system", "content": SYSTEM_PROMPT}]
         messages.extend(history)
         messages.append(
-            {"role": "user", "content": f"CONTEXT:\n{context}\n\nQUESTION:\n{req.message}"}
+            {"role": "user", "content": f"{directive_block}CONTEXT:\n{context}\n\nQUESTION:\n{req.message}"}
         )
         resp = client.chat.completions.create(
             model=CHAT_DEPLOYMENT,
             messages=messages,
             temperature=0.3,
-            max_completion_tokens=350,
+            # Devanagari / Tamil / Telugu text needs many more tokens than English, and the concern protocol is longer
+            max_completion_tokens=900 if (reply_lang or concern) else 350,
         )
         reply = polish_reply(resp.choices[0].message.content)
         tier = "tier2"
@@ -348,7 +400,10 @@ def chat(req: ChatRequest, request: Request):
                 "doc_url": f"/api/docs/{quote(h['source'])}",
             })
 
-    return ChatResponse(session_id=session_id, reply=reply, restarted=False, sources=sources, log_id=log_id, tier=tier)
+    return ChatResponse(
+        session_id=session_id, reply=reply, restarted=False, sources=sources, log_id=log_id, tier=tier,
+        actions=actions_for(definition_key, concern, declined=(tier == "none")),
+    )
 
 
 @app.post("/api/feedback")
@@ -432,7 +487,7 @@ def get_doc(filename: str):
     return StreamingResponse(
         stream.chunks(),
         media_type=media_type,
-        headers={"Content-Disposition": f'inline; filename="{filename}"'},
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
 
 

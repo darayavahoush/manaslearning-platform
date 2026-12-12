@@ -18,7 +18,6 @@ const SERVICES = [
 const CONSULTS = [
   {title: 'Free consultation', tag: 'Free', text: 'A short first conversation to share your concerns and find out what support fits.'},
   {title: 'Expert consultation', tag: 'Specialist', text: 'A deeper session with a specialist to look at your child’s needs in detail.'},
-  {title: 'IEP consultation', tag: 'School support', text: 'Help planning an Individualised Education Programme (IEP) together with your child’s school.'},
 ]
 
 const h2 = 'font-poppins text-3xl font-bold text-black md:text-4xl'
@@ -78,7 +77,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {CONSULTS.map((c) => (
             <a key={c.title} href="/consult" className={`${card} border-black/10 group`}>
               <span className="rounded-full bg-card-green/15 px-3 py-1 text-base text-card-green">{c.tag}</span>

@@ -64,7 +64,7 @@ export default function KeeperFeedback({ quest, nickname, age, observations, det
           {keepName(res.legend.slice(0, shown), nickname)}
         </div>
       ) : (
-        <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 20, padding: 24, fontSize: 16 }}>
+        <div style={{ background: "#ffffff", color: "#0F172A", border: "2px solid #CBD5E1", boxShadow: "0 4px 16px rgba(15,23,42,0.08)", borderRadius: 20, padding: 24, fontSize: 17 }}>
           {mode === "focus" && <h2 style={{ margin: "0 0 12px", fontSize: 20 }}>Session summary</h2>}
           <p style={{ fontWeight: 700 }}>This is not a diagnosis. One play session cannot show whether a child has a learning difference. If you have concerns, please talk to a pediatrician, teacher or qualified clinician.</p>
           {quest === "dyslexia" && <SessionRecord obs={observations} detail={detail ?? {}} />}

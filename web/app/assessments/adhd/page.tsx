@@ -1346,7 +1346,7 @@ function McInner() {
         {/* Navigation & Realm Indicator */}
         <div className="mb-4 flex items-center justify-between text-xs">
           <Link href="/gamified-assessments" prefetch={false} className="font-bold text-amber-300 hover:text-amber-200 hover:underline flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-300/30 shadow-sm">
-            ← Gamified Quests
+            ← Gamified Assessments
           </Link>
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-black/50 backdrop-blur-md px-3.5 py-1.5 font-bold text-amber-200 border border-amber-400/40 shadow-sm">

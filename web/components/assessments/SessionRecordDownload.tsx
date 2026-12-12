@@ -34,14 +34,25 @@ export default function SessionRecordDownload({record}: {record: SessionRecord})
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
+  // Parents see one simple button. The raw .json file and the record viewer are clinician tools,
+  // shown only with ?preview=team (the same flag the team report preview uses).
+  const team = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'team'
+
   return (
-    <span className="inline-flex flex-wrap items-center justify-center gap-3">
-      <button type="button" onClick={download} style={pill}>
-        Download session record (.json)
+    <span className="no-print inline-flex flex-wrap items-center justify-center gap-3">
+      <button type="button" onClick={() => window.print()} style={pill}>
+        Download report (PDF)
       </button>
-      <a href="/assessments/record" target="_blank" rel="noopener" style={pill}>
-        Open record viewer
-      </a>
+      {team && (
+        <>
+          <button type="button" onClick={download} style={pill}>
+            Team: session record (.json)
+          </button>
+          <a href="/assessments/record" target="_blank" rel="noopener" style={pill}>
+            Team: open record viewer
+          </a>
+        </>
+      )}
     </span>
   )
 }

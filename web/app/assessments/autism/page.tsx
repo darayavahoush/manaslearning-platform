@@ -1599,7 +1599,7 @@ function __McInner() {
         {/* Navigation & Realm Indicator */}
         <div className="mb-6 flex items-center justify-between text-xs">
           <Link href="/gamified-assessments" prefetch={false} className="font-bold text-teal-300 hover:text-teal-200 hover:underline flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-teal-300/30 shadow-sm">
-            ← Gamified Quests
+            ← Gamified Assessments
           </Link>
           <div className="flex items-center gap-2">
             {isTaskScreen && (

@@ -167,26 +167,6 @@ export default function Consult() {
           {t?.requiresLogin && (
             <p className="mt-4 rounded-2xl bg-cream px-4 py-3 text-sm text-text-brown">{t.title} needs a login. {parent ? <>You’re logged in as <b>{parent}</b>.</> : 'You’ll be asked to log in with an email code after you pick a time.'} Free counselling doesn’t need one.</p>
           )}
-
-          {!isIepUnlocked && (
-            <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-200/80 bg-[#f4faf6] p-4 text-sm text-text-brown">
-              <div className="flex items-start gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">i</span>
-                <div>
-                  <span className="font-semibold text-emerald-950">Looking for an IEP Consultation?</span>
-                  <p className="mt-0.5 text-text-brown/80">
-                    Individualised Education Programme (IEP) planning sessions are unlocked from your parent dashboard once you complete a comprehensive paid assessment.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="https://www.manaslearning.com/login"
-                className="shrink-0 inline-flex items-center justify-center rounded-full bg-emerald-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-emerald-800 shadow-sm"
-              >
-                Parent Login →
-              </a>
-            </div>
-          )}
         </Step>
 
         <Step n={2} title="Pick a day and time">

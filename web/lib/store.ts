@@ -33,8 +33,8 @@ const hoursStandard = [1, 2, 3, 4, 5].map((day) => ({day, start: '10:30', end: '
 const CONFIG_VERSION = 2
 const seed: DB = {
   consultTypes: [
-    {id: 'free-counselling', title: 'Free Counselling', description: 'A first conversation about your child and how we can help.', durationMins: 15, bufferMins: 0, priceINR: 0, minNoticeHours: 1, maxDaysAhead: 30, active: true},
-    {id: 'expert-consultation', title: 'Expert Consultation', description: 'One-to-one session with a specialist.', durationMins: 45, bufferMins: 15, priceINR: 999, minNoticeHours: 1, maxDaysAhead: 30, active: true},
+    {id: 'free-counselling', title: 'Free Counselling', description: 'A first conversation about your child and how we can help.', durationMins: 15, bufferMins: 0, priceINR: 0, minNoticeHours: 1, maxDaysAhead: 60, active: true},
+    {id: 'expert-consultation', title: 'Expert Consultation', description: 'One-to-one session with a specialist.', durationMins: 45, bufferMins: 15, priceINR: 999, minNoticeHours: 1, maxDaysAhead: 60, active: true},
     {id: 'iep-consultation', title: 'IEP Consultation', description: 'Plan an Individualised Education Programme for your child.', durationMins: 45, bufferMins: 15, priceINR: 0, minNoticeHours: 1, maxDaysAhead: 30, active: true},
   ],
   staff: [

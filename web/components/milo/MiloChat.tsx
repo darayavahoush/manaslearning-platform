@@ -402,13 +402,34 @@ export default function MiloChat() {
       }
     }
 
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 28000)
     try {
       const r = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({session_id: sid, message: q, lang: selectedLang.code}),
+        signal: ctrl.signal,
       })
-      if (r.status === 429) throw new Error('slow')
+      if (r.status === 429) {
+        const lim = await r.json().catch(() => ({}))
+        if (lim && lim.error === 'login_required') {
+          setMsgs((m) => [
+            ...m,
+            {
+              role: 'milo',
+              text: lim.message || 'Please log in to keep chatting.',
+              navTargets: lim.logged_in
+                ? [ACTION_TARGETS.consult]
+                : [{label: 'Log in to keep chatting', url: lim.login_url || '/login', badge: 'Free'}],
+            },
+          ])
+          clearTimeout(timer)
+          setBusy(false)
+          return
+        }
+        throw new Error('slow')
+      }
       if (!r.ok) throw new Error('fail')
       const j = await r.json()
       try { sessionStorage.setItem('milo-sid', j.session_id) } catch {}
@@ -436,7 +457,10 @@ export default function MiloChat() {
       if (soundEnabled) playMiloHoot()
     } catch (e) {
       const isSlow = (e as Error).message === 'slow'
-      const fallbackReply = isSlow
+      const timedOut = (e as Error).name === 'AbortError'
+      const fallbackReply = timedOut
+        ? 'Hoo-hoo! That took longer than expected. Please try asking again in a moment.'
+        : isSlow
         ? 'Let me catch my breath for a moment. Please try again in a minute.'
         : 'Hoo-hoo! I couldn’t reach the server right now, but I can still guide you around the site. Where would you like to go?'
       const targets = findNavTargets(q)
@@ -453,11 +477,14 @@ export default function MiloChat() {
       ])
       if (soundEnabled) playMiloHoot()
     }
+    clearTimeout(timer)
     setBusy(false)
   }
 
   function handleNavigate(url: string) {
-    router.push(url)
+    // /experience and /milo belong to this app; every other path is served by the live site, so load it fully.
+    if (url.startsWith('/') && !url.startsWith('/experience') && !url.startsWith('/milo')) window.location.assign(url)
+    else router.push(url)
   }
 
   function vote(i: number, v: 'up' | 'down') {
